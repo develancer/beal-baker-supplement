@@ -1,0 +1,1290 @@
+{
+  "240": [
+    {
+      "argv": [
+        "artifacts/m2/t240-genus3-boundary-census-v1/checker.py",
+        "--input",
+        "artifacts/m2/t240-genus3-boundary-census-v1/input.json",
+        "--output",
+        "artifacts/m2/t240-genus3-boundary-census-v1/runs/v1/full-checker",
+        "--mode",
+        "full",
+        "--producer",
+        "artifacts/m2/t240-genus3-boundary-census-v1/runs/v1/full-checker/certificate.json"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t240-genus3-boundary-census-v1/runs/v1/full-checker",
+      "source": "artifacts/m2/t240-genus3-boundary-census-v1/runs/v1/full-checker-stage/command.json",
+      "timeout": 300
+    }
+  ],
+  "241": [
+    {
+      "argv": [
+        "artifacts/m2/t241-infinity-basepoints-v1/checker.py",
+        "--input",
+        "artifacts/m2/t241-infinity-basepoints-v1/input.json",
+        "--output",
+        "artifacts/m2/t241-infinity-basepoints-v1/runs/v1/full-checker",
+        "--mode",
+        "full",
+        "--producer",
+        "artifacts/m2/t241-infinity-basepoints-v1/runs/v1/full-checker/certificate.json"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t241-infinity-basepoints-v1/runs/v1/full-checker",
+      "source": "artifacts/m2/t241-infinity-basepoints-v1/runs/v1/full-checker-stage/command.json",
+      "timeout": 1800
+    }
+  ],
+  "242": [
+    {
+      "argv": [
+        "artifacts/m2/t242-jacobian-reduction-v1/obstruction-sage.py",
+        "--input",
+        "artifacts/m2/t242-jacobian-reduction-v1/input.json",
+        "--diagnostic",
+        "artifacts/m2/t242-jacobian-reduction-v1/runs/v1/obstruction-stdlib/obstruction.json",
+        "--output",
+        "artifacts/m2/t242-jacobian-reduction-v1/runs/v1/obstruction-sage"
+      ],
+      "engine": "sage",
+      "exact": [],
+      "name": "obstruction-sage",
+      "output": "artifacts/m2/t242-jacobian-reduction-v1/runs/v1/obstruction-sage",
+      "source": "artifacts/m2/t242-jacobian-reduction-v1/runs/v1/obstruction-sage-stage/command.json",
+      "timeout": 120
+    },
+    {
+      "argv": [
+        "artifacts/m2/t242-jacobian-reduction-v1/obstruction-check.py",
+        "--input",
+        "artifacts/m2/t242-jacobian-reduction-v1/input.json",
+        "--output",
+        "artifacts/m2/t242-jacobian-reduction-v1/runs/v1/obstruction-stdlib"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "obstruction-stdlib",
+      "output": "artifacts/m2/t242-jacobian-reduction-v1/runs/v1/obstruction-stdlib",
+      "source": "artifacts/m2/t242-jacobian-reduction-v1/runs/v1/obstruction-stdlib-stage/command.json",
+      "timeout": 120
+    }
+  ],
+  "243": [
+    {
+      "argv": [
+        "artifacts/m2/t243-certified-jacobian-reductions-v1/checker.py",
+        "--input",
+        "artifacts/m2/t243-certified-jacobian-reductions-v1/input.json",
+        "--output",
+        "artifacts/m2/t243-certified-jacobian-reductions-v1/runs/v2/full-checker",
+        "--mode",
+        "full",
+        "--producer",
+        "artifacts/m2/t243-certified-jacobian-reductions-v1/runs/v2/full-checker/certificate.json"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t243-certified-jacobian-reductions-v1/runs/v2/full-checker",
+      "source": "artifacts/m2/t243-certified-jacobian-reductions-v1/runs/v2/full-checker-stage/command.json",
+      "timeout": 7200
+    }
+  ],
+  "244": [
+    {
+      "argv": [
+        "artifacts/m2/t244-ninefold-specialization-v1/filter-checker.py",
+        "--input",
+        "artifacts/m2/t244-ninefold-specialization-v1/input.json",
+        "--mode",
+        "full",
+        "--producer",
+        "artifacts/m2/t244-ninefold-specialization-v1/runs/v1/full-filter-producer/certificate.json",
+        "--output",
+        "artifacts/m2/t244-ninefold-specialization-v1/runs/v1/full-filter-checker"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "full-filter-checker",
+      "output": "artifacts/m2/t244-ninefold-specialization-v1/runs/v1/full-filter-checker",
+      "source": "artifacts/m2/t244-ninefold-specialization-v1/runs/v1/full-filter-checker-stage/command.json",
+      "timeout": 300
+    },
+    {
+      "argv": [
+        "artifacts/m2/t244-ninefold-specialization-v1/matrix-checker.py",
+        "--input",
+        "artifacts/m2/t244-ninefold-specialization-v1/matrix-input.json",
+        "--mode",
+        "full",
+        "--producer",
+        "artifacts/m2/t244-ninefold-specialization-v1/runs/v1/full-matrix-producer/certificate.json",
+        "--output",
+        "artifacts/m2/t244-ninefold-specialization-v1/runs/v1/full-matrix-checker"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "full-matrix-checker",
+      "output": "artifacts/m2/t244-ninefold-specialization-v1/runs/v1/full-matrix-checker",
+      "source": "artifacts/m2/t244-ninefold-specialization-v1/runs/v1/full-matrix-checker-stage/command.json",
+      "timeout": 1800
+    }
+  ],
+  "245": [
+    {
+      "argv": [
+        "artifacts/m2/t245-complete-bitangents-v1/checker.py",
+        "--input",
+        "artifacts/m2/t245-complete-bitangents-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t245-complete-bitangents-v1/runs/v1/full-checker/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t245-complete-bitangents-v1/runs/v1/full-checker",
+        "--models",
+        "0,1"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t245-complete-bitangents-v1/runs/v1/full-checker",
+      "source": "artifacts/m2/t245-complete-bitangents-v1/runs/v1/full-checker-stage/command.json",
+      "timeout": 3600
+    }
+  ],
+  "246": [
+    {
+      "argv": [
+        "artifacts/m2/t246-bitangent-factorization-v1/checker.py",
+        "--input",
+        "artifacts/m2/t246-bitangent-factorization-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t246-bitangent-factorization-v1/runs/v1/full-producer/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t246-bitangent-factorization-v1/runs/v1/full-checker",
+        "--models",
+        "0,1"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "full-checker",
+      "output": "artifacts/m2/t246-bitangent-factorization-v1/runs/v1/full-checker",
+      "source": "artifacts/m2/t246-bitangent-factorization-v1/runs/v1/full-checker-stage/command.json",
+      "timeout": 3600
+    }
+  ],
+  "247": [
+    {
+      "argv": [
+        "artifacts/m2/t247-absolute-field-model-v1/checker.py",
+        "--input",
+        "artifacts/m2/t247-absolute-field-model-v1/input.json",
+        "--out-dir",
+        "artifacts/m2/t247-absolute-field-model-v1/runs/v1/core-checker",
+        "--phase",
+        "core",
+        "--certificate",
+        "artifacts/m2/t247-absolute-field-model-v1/runs/v1/core-producer/certificate.json"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "core-checker",
+      "output": "artifacts/m2/t247-absolute-field-model-v1/runs/v1/core-checker",
+      "source": "artifacts/m2/t247-absolute-field-model-v1/runs/v1/core-checker-stage/command.json",
+      "timeout": 300
+    },
+    {
+      "argv": [
+        "artifacts/m2/t247-absolute-field-model-v1/checker.py",
+        "--input",
+        "artifacts/m2/t247-absolute-field-model-v1/input.json",
+        "--out-dir",
+        "artifacts/m2/t247-absolute-field-model-v1/runs/v1/full-checker",
+        "--phase",
+        "full",
+        "--certificate",
+        "artifacts/m2/t247-absolute-field-model-v1/runs/v1/full-checker/certificate.json"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t247-absolute-field-model-v1/runs/v1/full-checker",
+      "source": "artifacts/m2/t247-absolute-field-model-v1/runs/v1/full-checker-stage/command.json",
+      "timeout": 3600
+    }
+  ],
+  "248": [
+    {
+      "argv": [
+        "artifacts/m2/t248-bitangent-ramification-v1/checker.py",
+        "--input",
+        "artifacts/m2/t248-bitangent-ramification-v1/input.json",
+        "--out-dir",
+        "artifacts/m2/t248-bitangent-ramification-v1/runs/v1/checker",
+        "--certificate",
+        "artifacts/m2/t248-bitangent-ramification-v1/runs/v1/producer/certificate.json"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "checker",
+      "output": "artifacts/m2/t248-bitangent-ramification-v1/runs/v1/checker",
+      "source": "artifacts/m2/t248-bitangent-ramification-v1/runs/v1/checker-stage/command.json",
+      "timeout": 300
+    }
+  ],
+  "249": [
+    {
+      "argv": [
+        "artifacts/m2/t249-bitangent-prime-support-v1/checker.py",
+        "--input",
+        "artifacts/m2/t249-bitangent-prime-support-v1/input.json",
+        "--out-dir",
+        "artifacts/m2/t249-bitangent-prime-support-v1/runs/v1/checker",
+        "--certificate",
+        "artifacts/m2/t249-bitangent-prime-support-v1/runs/v1/producer/certificate.json"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "checker",
+      "output": "artifacts/m2/t249-bitangent-prime-support-v1/runs/v1/checker",
+      "source": "artifacts/m2/t249-bitangent-prime-support-v1/runs/v1/checker-stage/command.json",
+      "timeout": 300
+    }
+  ],
+  "250": [
+    {
+      "argv": [
+        "artifacts/m2/t250-canonical-zero-points-v1/checker.py",
+        "--package",
+        "artifacts/m2/t250-canonical-zero-points-v1",
+        "--certificate",
+        "artifacts/m2/t250-canonical-zero-points-v1/runs/v1/checker/certificate.json",
+        "--out",
+        "artifacts/m2/t250-canonical-zero-points-v1/runs/v1/checker"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "checker",
+      "output": "artifacts/m2/t250-canonical-zero-points-v1/runs/v1/checker",
+      "source": "artifacts/m2/t250-canonical-zero-points-v1/runs/v1/checker-run/command.json",
+      "timeout": 600
+    }
+  ],
+  "251": [
+    {
+      "argv": [
+        "artifacts/m2/t251-bitangent-evaluation-v1/checker.py",
+        "--package",
+        "artifacts/m2/t251-bitangent-evaluation-v1",
+        "--certificate",
+        "artifacts/m2/t251-bitangent-evaluation-v1/runs/v1/producer/certificate.json",
+        "--out",
+        "artifacts/m2/t251-bitangent-evaluation-v1/runs/v1/checker"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "checker",
+      "output": "artifacts/m2/t251-bitangent-evaluation-v1/runs/v1/checker",
+      "source": "artifacts/m2/t251-bitangent-evaluation-v1/runs/v1/stage-checker/command.json",
+      "timeout": 1800
+    }
+  ],
+  "252": [
+    {
+      "argv": [
+        "artifacts/m2/t252-bitangent-local-squareclasses-v1/checker.py",
+        "--package",
+        "artifacts/m2/t252-bitangent-local-squareclasses-v1",
+        "--certificate",
+        "artifacts/m2/t252-bitangent-local-squareclasses-v1/runs/v1/producer/certificate.json",
+        "--out",
+        "artifacts/m2/t252-bitangent-local-squareclasses-v1/runs/v1/checker"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "checker",
+      "output": "artifacts/m2/t252-bitangent-local-squareclasses-v1/runs/v1/checker",
+      "source": "artifacts/m2/t252-bitangent-local-squareclasses-v1/runs/v1/stage-checker/command.json",
+      "timeout": 300
+    }
+  ],
+  "253": [
+    {
+      "argv": [
+        "artifacts/m2/t253-remaining-boundary-points-v1/checker.py",
+        "--package",
+        "artifacts/m2/t253-remaining-boundary-points-v1",
+        "--certificate",
+        "artifacts/m2/t253-remaining-boundary-points-v1/runs/v1/checker/certificate.json",
+        "--out",
+        "artifacts/m2/t253-remaining-boundary-points-v1/runs/v1/checker"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "checker",
+      "output": "artifacts/m2/t253-remaining-boundary-points-v1/runs/v1/checker",
+      "source": "artifacts/m2/t253-remaining-boundary-points-v1/runs/v1/checker-stage/command.json",
+      "timeout": 300
+    }
+  ],
+  "254": [
+    {
+      "argv": [
+        "artifacts/m2/t254-boundary-subgroup-images-v1/checker.py",
+        "--package",
+        "artifacts/m2/t254-boundary-subgroup-images-v1",
+        "--certificate",
+        "artifacts/m2/t254-boundary-subgroup-images-v1/runs/v1/checker/certificate.json",
+        "--out",
+        "artifacts/m2/t254-boundary-subgroup-images-v1/runs/v1/checker"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "checker",
+      "output": "artifacts/m2/t254-boundary-subgroup-images-v1/runs/v1/checker",
+      "source": "artifacts/m2/t254-boundary-subgroup-images-v1/runs/v1/checker-stage/command.json",
+      "timeout": 300
+    }
+  ],
+  "255": [
+    {
+      "argv": [
+        "artifacts/m2/t255-complete-local-characters-v1/checker.py",
+        "--package",
+        "artifacts/m2/t255-complete-local-characters-v1",
+        "--certificate",
+        "artifacts/m2/t255-complete-local-characters-v1/runs/v1/producer/certificate.json",
+        "--out",
+        "artifacts/m2/t255-complete-local-characters-v1/runs/v1/checker"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "checker",
+      "output": "artifacts/m2/t255-complete-local-characters-v1/runs/v1/checker",
+      "source": "artifacts/m2/t255-complete-local-characters-v1/runs/v1/checker-stage/command.json",
+      "timeout": 300
+    }
+  ],
+  "256": [
+    {
+      "argv": [
+        "artifacts/m2/t256-boundary-canonical-line-v1/checker.py",
+        "--package",
+        "artifacts/m2/t256-boundary-canonical-line-v1",
+        "--certificate",
+        "artifacts/m2/t256-boundary-canonical-line-v1/runs/v1/producer/certificate.json",
+        "--out",
+        "artifacts/m2/t256-boundary-canonical-line-v1/runs/v1/checker"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "checker",
+      "output": "artifacts/m2/t256-boundary-canonical-line-v1/runs/v1/checker",
+      "source": "artifacts/m2/t256-boundary-canonical-line-v1/runs/v1/stage-checker/command.json",
+      "timeout": 300
+    }
+  ],
+  "259": [
+    {
+      "argv": [
+        "artifacts/m2/t259-global-scalar-candidates-v1/check-full.py",
+        "--full",
+        "--package",
+        "artifacts/m2/t259-global-scalar-candidates-v1",
+        "--support",
+        "artifacts/m2/t259-global-scalar-candidates-v1/runs/intersection-v1/pilot-checker/certificate.json",
+        "--candidate",
+        "artifacts/m2/t259-global-scalar-candidates-v1/runs/intersection-v1/full-producer/certificate.json",
+        "--out",
+        "artifacts/m2/t259-global-scalar-candidates-v1/runs/intersection-v1/full-checker"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "full-checker",
+      "output": "artifacts/m2/t259-global-scalar-candidates-v1/runs/intersection-v1/full-checker",
+      "source": "artifacts/m2/t259-global-scalar-candidates-v1/runs/intersection-v1/full-checker-stage/command.json",
+      "timeout": 600
+    }
+  ],
+  "260": [
+    {
+      "argv": [
+        "artifacts/m2/t260-additional-local-scalars-v1/check.py",
+        "--package",
+        "artifacts/m2/t260-additional-local-scalars-v1",
+        "--mode",
+        "full",
+        "--out",
+        "artifacts/m2/t260-additional-local-scalars-v1/runs/v1/full-checker",
+        "--candidate",
+        "artifacts/m2/t260-additional-local-scalars-v1/runs/v1/full-producer/certificate.json"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "full-checker",
+      "output": "artifacts/m2/t260-additional-local-scalars-v1/runs/v1/full-checker",
+      "source": "artifacts/m2/t260-additional-local-scalars-v1/runs/v1/full-checker-stage/command.json",
+      "timeout": 600
+    }
+  ],
+  "261": [
+    {
+      "argv": [
+        "artifacts/m2/t261-boundary-lattice-v1/check.py",
+        "--package",
+        "artifacts/m2/t261-boundary-lattice-v1",
+        "--candidate",
+        "artifacts/m2/t261-boundary-lattice-v1/runs/v1/producer/certificate.json",
+        "--out",
+        "artifacts/m2/t261-boundary-lattice-v1/runs/v1/checker"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "checker",
+      "output": "artifacts/m2/t261-boundary-lattice-v1/runs/v1/checker",
+      "source": "artifacts/m2/t261-boundary-lattice-v1/runs/v1/checker-stage/command.json",
+      "timeout": 120
+    }
+  ],
+  "262": [
+    {
+      "argv": [
+        "artifacts/m2/t262-fake-descent-kernel-v1/check.py",
+        "--input",
+        "artifacts/m2/t262-fake-descent-kernel-v1/target-input.json",
+        "--pins",
+        "artifacts/m2/t262-fake-descent-kernel-v1/input-pins.json",
+        "--mode",
+        "full",
+        "--out",
+        "artifacts/m2/t262-fake-descent-kernel-v1/runs/v1/full-checker",
+        "--candidate",
+        "artifacts/m2/t262-fake-descent-kernel-v1/runs/v1/full-checker/certificate.json"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t262-fake-descent-kernel-v1/runs/v1/full-checker",
+      "source": "artifacts/m2/t262-fake-descent-kernel-v1/runs/v1/full-checker-stage/command.json",
+      "timeout": 300
+    }
+  ],
+  "265": [
+    {
+      "argv": [
+        "artifacts/m2/t265-four-prime-local-orders-v1/check.py",
+        "--aggregate",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p2-checker/certificate.json",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p3-checker/certificate.json",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p5-checker/certificate.json",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p7-checker/certificate.json",
+        "--local-check-runs",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p2-checker-stage",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p3-checker-stage",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p5-checker-stage",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p7-checker-stage",
+        "--input",
+        "artifacts/m2/t265-four-prime-local-orders-v1/input.json",
+        "--out-dir",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/aggregate-checker"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "aggregate-checker",
+      "output": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/aggregate-checker",
+      "source": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/aggregate-checker-stage/command.json",
+      "timeout": 300
+    },
+    {
+      "argv": [
+        "artifacts/m2/t265-four-prime-local-orders-v1/check.py",
+        "--input",
+        "artifacts/m2/t265-four-prime-local-orders-v1/input.json",
+        "--prime",
+        "2",
+        "--certificate",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p2-checker/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p2-checker"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "p2-checker",
+      "output": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p2-checker",
+      "source": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p2-checker-stage/command.json",
+      "timeout": 1800
+    },
+    {
+      "argv": [
+        "artifacts/m2/t265-four-prime-local-orders-v1/check.py",
+        "--input",
+        "artifacts/m2/t265-four-prime-local-orders-v1/input.json",
+        "--prime",
+        "3",
+        "--certificate",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p3-checker/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p3-checker"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "p3-checker",
+      "output": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p3-checker",
+      "source": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p3-checker-stage/command.json",
+      "timeout": 1800
+    },
+    {
+      "argv": [
+        "artifacts/m2/t265-four-prime-local-orders-v1/check.py",
+        "--input",
+        "artifacts/m2/t265-four-prime-local-orders-v1/input.json",
+        "--prime",
+        "5",
+        "--certificate",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p5-checker/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p5-checker"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "p5-checker",
+      "output": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p5-checker",
+      "source": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p5-checker-stage/command.json",
+      "timeout": 1800
+    },
+    {
+      "argv": [
+        "artifacts/m2/t265-four-prime-local-orders-v1/check.py",
+        "--input",
+        "artifacts/m2/t265-four-prime-local-orders-v1/input.json",
+        "--prime",
+        "7",
+        "--certificate",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p7-checker/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p7-checker"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "p7-checker",
+      "output": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p7-checker",
+      "source": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p7-checker-stage/command.json",
+      "timeout": 1800
+    }
+  ],
+  "266": [
+    {
+      "argv": [
+        "artifacts/m2/t266-global-integral-basis-v1/check.py",
+        "--input",
+        "artifacts/m2/t266-global-integral-basis-v1/input.json",
+        "--producer-certificate",
+        "artifacts/m2/t266-global-integral-basis-v1/runs/v1/producer/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t266-global-integral-basis-v1/runs/v1/checker"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "checker",
+      "output": "artifacts/m2/t266-global-integral-basis-v1/runs/v1/checker",
+      "source": "artifacts/m2/t266-global-integral-basis-v1/runs/v1/checker-stage/command.json",
+      "timeout": 600
+    }
+  ],
+  "269": [
+    {
+      "argv": [
+        "artifacts/m2/t269-actual-octad-fields-v1/check.py",
+        "--package",
+        "artifacts/m2/t269-actual-octad-fields-v1",
+        "--stage",
+        "full",
+        "--certificate",
+        "artifacts/m2/t269-actual-octad-fields-v1/runs/v2/full-checker/output/certificate.json",
+        "--output",
+        "artifacts/m2/t269-actual-octad-fields-v1/runs/v2/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t269-actual-octad-fields-v1/runs/v2/full-checker/output",
+      "source": "artifacts/m2/t269-actual-octad-fields-v1/runs/v2/full-checker/run/command.json",
+      "timeout": 1800
+    },
+    {
+      "argv": [
+        "artifacts/m2/t269-actual-octad-fields-v1/check.py",
+        "--package",
+        "artifacts/m2/t269-actual-octad-fields-v1",
+        "--stage",
+        "matrix",
+        "--certificate",
+        "artifacts/m2/t269-actual-octad-fields-v1/runs/v2/matrix/output/certificate.json",
+        "--output",
+        "artifacts/m2/t269-actual-octad-fields-v1/runs/v2/matrix-checker/output"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "matrix-checker",
+      "output": "artifacts/m2/t269-actual-octad-fields-v1/runs/v2/matrix-checker/output",
+      "source": "artifacts/m2/t269-actual-octad-fields-v1/runs/v2/matrix-checker/run/command.json",
+      "timeout": 1800
+    }
+  ],
+  "270": [
+    {
+      "argv": [
+        "artifacts/m2/t270-octad-order-v1/check.py",
+        "--input",
+        "artifacts/m2/t270-octad-order-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t270-octad-order-v1/runs/v1/full-checker/output/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t270-octad-order-v1/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t270-octad-order-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t270-octad-order-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 1800
+    },
+    {
+      "argv": [
+        "artifacts/m2/t270-octad-order-v1/check.py",
+        "--input",
+        "artifacts/m2/t270-octad-order-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t270-octad-order-v1/runs/v1/reduction/output/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t270-octad-order-v1/runs/v1/reduction-checker/output"
+      ],
+      "engine": "python",
+      "exact": [],
+      "name": "reduction-checker",
+      "output": "artifacts/m2/t270-octad-order-v1/runs/v1/reduction-checker/output",
+      "source": "artifacts/m2/t270-octad-order-v1/runs/v1/reduction-checker/run/command.json",
+      "timeout": 1800
+    }
+  ],
+  "271": [
+    {
+      "argv": [
+        "artifacts/m2/t271-class2-v1/check.py",
+        "--input",
+        "artifacts/m2/t271-class2-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t271-class2-v1/runs/v3/full-checker/output/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t271-class2-v1/runs/v3/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t271-class2-v1/runs/v3/full-checker/output",
+      "source": "artifacts/m2/t271-class2-v1/runs/v3/full-checker/run/command.json",
+      "timeout": 600
+    }
+  ],
+  "272": [
+    {
+      "argv": [
+        "artifacts/m2/t272-supported-squareclasses-v1/check.py",
+        "--input",
+        "artifacts/m2/t272-supported-squareclasses-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t272-supported-squareclasses-v1/runs/v1/full-checker/output/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t272-supported-squareclasses-v1/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t272-supported-squareclasses-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t272-supported-squareclasses-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 1800
+    }
+  ],
+  "273": [
+    {
+      "argv": [
+        "artifacts/m2/t273-ground-norm-v1/check.py",
+        "--input",
+        "artifacts/m2/t273-ground-norm-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t273-ground-norm-v1/runs/v1/full-checker/output/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t273-ground-norm-v1/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t273-ground-norm-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t273-ground-norm-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 1800
+    }
+  ],
+  "275": [
+    {
+      "argv": [
+        "artifacts/m2/t275-conic-local-pairing-v1/check.py",
+        "--input",
+        "artifacts/m2/t275-conic-local-pairing-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t275-conic-local-pairing-v1/runs/v1/full-checker/output/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t275-conic-local-pairing-v1/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t275-conic-local-pairing-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t275-conic-local-pairing-v1/runs/v1/full-checker/command.json",
+      "timeout": 180
+    }
+  ],
+  "276": [
+    {
+      "argv": [
+        "artifacts/m2/t276-dyadic-pairing-v2/check.py",
+        "--input",
+        "artifacts/m2/t276-dyadic-pairing-v2/input.json",
+        "--certificate",
+        "artifacts/m2/t276-dyadic-pairing-v2/runs/v1/full-checker/output/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t276-dyadic-pairing-v2/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t276-dyadic-pairing-v2/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t276-dyadic-pairing-v2/runs/v1/full-checker/run/command.json",
+      "timeout": 180
+    }
+  ],
+  "277": [
+    {
+      "argv": [
+        "artifacts/m2/t277-odd-kernel-pairing-v1/check.py",
+        "--input",
+        "artifacts/m2/t277-odd-kernel-pairing-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t277-odd-kernel-pairing-v1/runs/v1/full-checker/output/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t277-odd-kernel-pairing-v1/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t277-odd-kernel-pairing-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t277-odd-kernel-pairing-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 300
+    }
+  ],
+  "278": [
+    {
+      "argv": [
+        "artifacts/m2/t278-dyadic-kernel-pairing-v2/check.py",
+        "--input",
+        "artifacts/m2/t278-dyadic-kernel-pairing-v2/input.json",
+        "--certificate",
+        "artifacts/m2/t278-dyadic-kernel-pairing-v2/runs/v1/full-checker/output/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t278-dyadic-kernel-pairing-v2/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t278-dyadic-kernel-pairing-v2/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t278-dyadic-kernel-pairing-v2/runs/v1/full-checker/run/command.json",
+      "timeout": 300
+    }
+  ],
+  "279": [
+    {
+      "argv": [
+        "artifacts/m2/t279-common-isotropic-v1/check.py",
+        "--input",
+        "artifacts/m2/t279-common-isotropic-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t279-common-isotropic-v1/runs/v1/full-checker/output/certificate.json.gz",
+        "--out-dir",
+        "artifacts/m2/t279-common-isotropic-v1/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json.gz"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t279-common-isotropic-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t279-common-isotropic-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 600
+    }
+  ],
+  "280": [
+    {
+      "argv": [
+        "artifacts/m2/t280-boundary-characters-v1/check.py",
+        "--input",
+        "artifacts/m2/t280-boundary-characters-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t280-boundary-characters-v1/runs/v1/full-checker/output/certificate.json.gz",
+        "--out-dir",
+        "artifacts/m2/t280-boundary-characters-v1/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json.gz"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t280-boundary-characters-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t280-boundary-characters-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 600
+    }
+  ],
+  "281": [
+    {
+      "argv": [
+        "artifacts/m2/t281-local3-boundary-image-v2/check.py",
+        "--input",
+        "artifacts/m2/t281-local3-boundary-image-v2/input.json",
+        "--certificate",
+        "artifacts/m2/t281-local3-boundary-image-v2/runs/v1/full/output/certificate.json.gz",
+        "--out-dir",
+        "artifacts/m2/t281-local3-boundary-image-v2/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json.gz"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t281-local3-boundary-image-v2/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t281-local3-boundary-image-v2/runs/v1/full-checker/run/command.json",
+      "timeout": 900
+    }
+  ],
+  "282": [
+    {
+      "argv": [
+        "artifacts/m2/t282-quadratic-incidence-v3/check.py",
+        "--input",
+        "artifacts/m2/t282-quadratic-incidence-v3/input.json",
+        "--certificate",
+        "artifacts/m2/t282-quadratic-incidence-v3/runs/v1/full-checker/output/certificate.json.gz",
+        "--out-dir",
+        "artifacts/m2/t282-quadratic-incidence-v3/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json.gz"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t282-quadratic-incidence-v3/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t282-quadratic-incidence-v3/runs/v1/full-checker/run/command.json",
+      "timeout": 900
+    }
+  ],
+  "284": [
+    {
+      "argv": [
+        "artifacts/m2/t284-local7-kernel-image-v2/check.py",
+        "--input",
+        "artifacts/m2/t284-local7-kernel-image-v2/input.json",
+        "--certificate",
+        "artifacts/m2/t284-local7-kernel-image-v2/runs/v1/full/output/certificate.json.gz",
+        "--out-dir",
+        "artifacts/m2/t284-local7-kernel-image-v2/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json.gz"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t284-local7-kernel-image-v2/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t284-local7-kernel-image-v2/runs/v1/full-checker/run/command.json",
+      "timeout": 900
+    }
+  ],
+  "285": [
+    {
+      "argv": [
+        "artifacts/m2/t285-local7-image-dimension-v1/check.py",
+        "--input",
+        "artifacts/m2/t285-local7-image-dimension-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t285-local7-image-dimension-v1/runs/v1/full/output/certificate.json.gz",
+        "--out-dir",
+        "artifacts/m2/t285-local7-image-dimension-v1/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json.gz"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t285-local7-image-dimension-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t285-local7-image-dimension-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 120
+    }
+  ],
+  "286": [
+    {
+      "argv": [
+        "artifacts/m2/t286-local7-common-characters-v1/check.py",
+        "--input",
+        "artifacts/m2/t286-local7-common-characters-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t286-local7-common-characters-v1/runs/v1/full-checker/output/certificate.json.gz",
+        "--out-dir",
+        "artifacts/m2/t286-local7-common-characters-v1/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json.gz"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t286-local7-common-characters-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t286-local7-common-characters-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 120
+    }
+  ],
+  "287": [
+    {
+      "argv": [
+        "artifacts/m2/t287-local5-kernel-image-v1/check.py",
+        "--input",
+        "artifacts/m2/t287-local5-kernel-image-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t287-local5-kernel-image-v1/runs/v1/full/output/certificate.json.gz",
+        "--out-dir",
+        "artifacts/m2/t287-local5-kernel-image-v1/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json.gz"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t287-local5-kernel-image-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t287-local5-kernel-image-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 900
+    }
+  ],
+  "288": [
+    {
+      "argv": [
+        "artifacts/m2/t288-dyadic-common-characters-v1/check.py",
+        "--input",
+        "artifacts/m2/t288-dyadic-common-characters-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t288-dyadic-common-characters-v1/runs/v1/full-checker/output/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t288-dyadic-common-characters-v1/runs/v1/full-checker/output",
+        "--previous-dir",
+        "artifacts/m2/t288-dyadic-common-characters-v1/runs/v1/pilot-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t288-dyadic-common-characters-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t288-dyadic-common-characters-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 120
+    }
+  ],
+  "290": [
+    {
+      "argv": [
+        "artifacts/m2/t290-dyadic-full-image-v1/check.py",
+        "--input",
+        "artifacts/m2/t290-dyadic-full-image-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t290-dyadic-full-image-v1/runs/v1/full-checker/output/certificate.json.gz",
+        "--out-dir",
+        "artifacts/m2/t290-dyadic-full-image-v1/runs/v1/full-checker/output",
+        "--previous-dir",
+        "artifacts/m2/t290-dyadic-full-image-v1/runs/v1/pilot-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json.gz"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t290-dyadic-full-image-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t290-dyadic-full-image-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 900
+    }
+  ],
+  "291": [
+    {
+      "argv": [
+        "artifacts/m2/t291-dyadic-image-dimension-v1/check.py",
+        "--input",
+        "artifacts/m2/t291-dyadic-image-dimension-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t291-dyadic-image-dimension-v1/runs/v1/full/output/certificate.json.gz",
+        "--out-dir",
+        "artifacts/m2/t291-dyadic-image-dimension-v1/runs/v1/full-checker/output",
+        "--previous-dir",
+        "artifacts/m2/t291-dyadic-image-dimension-v1/runs/v1/pilot-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json.gz"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t291-dyadic-image-dimension-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t291-dyadic-image-dimension-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 120
+    }
+  ],
+  "292": [
+    {
+      "argv": [
+        "artifacts/m2/t292-dyadic-known-boundary-kernel-v1/check.py",
+        "--input",
+        "artifacts/m2/t292-dyadic-known-boundary-kernel-v1/input.json",
+        "--stage",
+        "full",
+        "--certificate",
+        "artifacts/m2/t292-dyadic-known-boundary-kernel-v1/runs/v1/full/output/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t292-dyadic-known-boundary-kernel-v1/runs/v1/full-checker/output",
+        "--previous-dir",
+        "artifacts/m2/t292-dyadic-known-boundary-kernel-v1/runs/v1/pilot-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t292-dyadic-known-boundary-kernel-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t292-dyadic-known-boundary-kernel-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 120
+    }
+  ],
+  "293": [
+    {
+      "argv": [
+        "artifacts/m2/t293-local7-known-boundary-kernel-v1/check.py",
+        "--input",
+        "artifacts/m2/t293-local7-known-boundary-kernel-v1/input.json",
+        "--stage",
+        "full",
+        "--certificate",
+        "artifacts/m2/t293-local7-known-boundary-kernel-v1/runs/v1/full/output/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t293-local7-known-boundary-kernel-v1/runs/v1/full-checker/output",
+        "--previous-dir",
+        "artifacts/m2/t293-local7-known-boundary-kernel-v1/runs/v1/pilot-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t293-local7-known-boundary-kernel-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t293-local7-known-boundary-kernel-v1",
+      "timeout": 120
+    }
+  ],
+  "295": [
+    {
+      "argv": [
+        "artifacts/m2/t295-dyadic-boundary-containment-v1/check.py",
+        "--input",
+        "artifacts/m2/t295-dyadic-boundary-containment-v1/input.json",
+        "--out-dir",
+        "artifacts/m2/t295-dyadic-boundary-containment-v1/runs/v1/full-checker/output",
+        "--certificate",
+        "artifacts/m2/t295-dyadic-boundary-containment-v1/runs/v1/full/output/certificate.json",
+        "--previous-dir",
+        "artifacts/m2/t295-dyadic-boundary-containment-v1/runs/v1/pilot-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t295-dyadic-boundary-containment-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t295-dyadic-boundary-containment-v1",
+      "timeout": 120
+    }
+  ],
+  "297": [
+    {
+      "argv": [
+        "artifacts/m2/t297-fourspace-augmented-image-v1/check.py",
+        "--input",
+        "artifacts/m2/t297-fourspace-augmented-image-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t297-fourspace-augmented-image-v1/runs/v1/full-checker/output/certificate.json.gz",
+        "--out-dir",
+        "artifacts/m2/t297-fourspace-augmented-image-v1/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json.gz"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t297-fourspace-augmented-image-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t297-fourspace-augmented-image-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 1800
+    }
+  ],
+  "298": [
+    {
+      "argv": [
+        "artifacts/m2/t298-two4-boundary-cross-orthogonality-v1/check.py",
+        "--input",
+        "artifacts/m2/t298-two4-boundary-cross-orthogonality-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t298-two4-boundary-cross-orthogonality-v1/runs/v1/full-checker/output/certificate.json.gz",
+        "--out-dir",
+        "artifacts/m2/t298-two4-boundary-cross-orthogonality-v1/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json.gz"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t298-two4-boundary-cross-orthogonality-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t298-two4-boundary-cross-orthogonality-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 1800
+    }
+  ],
+  "299": [
+    {
+      "argv": [
+        "artifacts/m2/t299-single8-simultaneous-lifts-v1/check.py",
+        "--input",
+        "artifacts/m2/t299-single8-simultaneous-lifts-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t299-single8-simultaneous-lifts-v1/runs/v1/full-checker/output/certificate.json.gz",
+        "--out-dir",
+        "artifacts/m2/t299-single8-simultaneous-lifts-v1/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json.gz"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t299-single8-simultaneous-lifts-v1/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t299-single8-simultaneous-lifts-v1/runs/v1/full-checker/run/command.json",
+      "timeout": 1800
+    }
+  ],
+  "301": [
+    {
+      "argv": [
+        "artifacts/m2/t301-two4-local-witness-v2/check.py",
+        "--input",
+        "artifacts/m2/t301-two4-local-witness-v2/input.json",
+        "--certificate",
+        "artifacts/m2/t301-two4-local-witness-v2/runs/v1/full-checker/output/certificate.json.gz",
+        "--out-dir",
+        "artifacts/m2/t301-two4-local-witness-v2/runs/v1/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json.gz"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t301-two4-local-witness-v2/runs/v1/full-checker/output",
+      "source": "artifacts/m2/t301-two4-local-witness-v2/runs/v1/full-checker/run/command.json",
+      "timeout": 900
+    }
+  ],
+  "306": [
+    {
+      "argv": [
+        "artifacts/m2/t306-dyadic-smooth-model-v1/check.py",
+        "--input",
+        "artifacts/m2/t306-dyadic-smooth-model-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t306-dyadic-smooth-model-v1/runs/full/output/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t306-dyadic-smooth-model-v1/runs/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t306-dyadic-smooth-model-v1/runs/full-checker/output",
+      "source": "artifacts/m2/t306-dyadic-smooth-model-v1/runs/full-checker/command.json",
+      "timeout": 600
+    }
+  ],
+  "307": [
+    {
+      "argv": [
+        "artifacts/m2/t307-three-local-planes-v1/check.py",
+        "--input",
+        "artifacts/m2/t307-three-local-planes-v1/input.json",
+        "--certificate",
+        "artifacts/m2/t307-three-local-planes-v1/runs/full/output/certificate.json",
+        "--pilot",
+        "artifacts/m2/t307-three-local-planes-v1/runs/pilot/output/certificate.json",
+        "--out-dir",
+        "artifacts/m2/t307-three-local-planes-v1/runs/full-checker/output"
+      ],
+      "engine": "python",
+      "exact": [
+        "certificate.json"
+      ],
+      "name": "full-checker",
+      "output": "artifacts/m2/t307-three-local-planes-v1/runs/full-checker/output",
+      "source": "artifacts/m2/t307-three-local-planes-v1/runs/full-checker/command.json",
+      "timeout": 600
+    }
+  ]
+}

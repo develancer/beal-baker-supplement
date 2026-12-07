@@ -1,0 +1,36 @@
+{
+  "D": 1,
+  "b_inclusive": 978205,
+  "carrier_labeled_overcover": 1080368264,
+  "cutoff": 109,
+  "cutoff_frequency": {
+    "109": 208324
+  },
+  "divisors": 2593,
+  "height_exponent": 219,
+  "height_lower_exclusive": 3213876088517980551083924184682325205044405987565585670602752,
+  "height_upper_inclusive": 842498333348457493583344221469363458551160763204392890034487820288,
+  "k": 26,
+  "maximum_carrier_support": 4,
+  "maximum_crt_bits": 103,
+  "maximum_crt_width_value": 7505139281819806992843351316347,
+  "maximum_divisor": 1201289,
+  "omitted_by_product": 33351,
+  "omitted_modulo_31": 16504,
+  "omitted_residues_modulo_31": [
+    10,
+    21
+  ],
+  "pivots": 208324,
+  "prime_inclusive": 49322,
+  "product_inclusive": 113715308423735525729854219975476324159514,
+  "q": 24833,
+  "quota_frequency": {
+    "6": 3,
+    "7": 44427,
+    "8": 163894
+  },
+  "quota_sha256": "d7415324575247ea9964cde15798d5fbb933c976d587211093a5d6aa7ce41f43",
+  "radical_inclusive": 113715308423735525729854219975476324159514,
+  "support_and_multiplicity_eligible": 258179
+}

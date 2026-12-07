@@ -1,0 +1,2 @@
+/septic/full/pure/archive.tar.zst filter=lfs diff=lfs merge=lfs -text
+/septic/full/pure/archive-extra.tar.zst filter=lfs diff=lfs merge=lfs -text

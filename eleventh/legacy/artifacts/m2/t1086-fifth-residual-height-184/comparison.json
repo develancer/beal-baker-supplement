@@ -1,0 +1,2350 @@
+{
+  "lower_exclusive": 95780971304118053647396689196894323976171195136475136,
+  "maximum_a": 119647558363,
+  "primitive_count": 0,
+  "rows": [
+    {
+      "forward_brackets": [
+        133787092,
+        94280378,
+        42901619
+      ],
+      "forward_slices": 1697,
+      "independent_brackets": [
+        582266192,
+        410284130,
+        186705456
+      ],
+      "independent_slices": 283,
+      "primitive_candidate_counts": [
+        2402687053606945,
+        1693181939149077,
+        769746431164474
+      ],
+      "q": 11,
+      "raw": 12981042196926828,
+      "raw_pivots": 108494,
+      "s": 3,
+      "signed_counts": [
+        10140384047074879,
+        7146137224995059,
+        3248305699238868
+      ],
+      "source_pivots": 28931,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        22093036,
+        16300954,
+        6258876
+      ],
+      "forward_slices": 285,
+      "independent_brackets": [
+        96188457,
+        70898760,
+        27355212
+      ],
+      "independent_slices": 48,
+      "primitive_candidate_counts": [
+        396924652047829,
+        292771512561731,
+        112634566111388
+      ],
+      "q": 13,
+      "raw": 2180696398705812,
+      "raw_pivots": 18226,
+      "s": 3,
+      "signed_counts": [
+        1675407820420911,
+        1235811417029942,
+        475322586814689
+      ],
+      "source_pivots": 4860,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        2149246,
+        1676439,
+        504532
+      ],
+      "forward_slices": 29,
+      "independent_brackets": [
+        9284414,
+        7271349,
+        2154013
+      ],
+      "independent_slices": 5,
+      "primitive_candidate_counts": [
+        38385894882977,
+        30180048220930,
+        8765532166477
+      ],
+      "q": 17,
+      "raw": 216681728193582,
+      "raw_pivots": 1811,
+      "s": 3,
+      "signed_counts": [
+        162423917841729,
+        127540217590733,
+        37595029331209
+      ],
+      "source_pivots": 482,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        938036,
+        765293,
+        184731
+      ],
+      "forward_slices": 13,
+      "independent_brackets": [
+        4096945,
+        3353668,
+        774903
+      ],
+      "independent_slices": 3,
+      "primitive_candidate_counts": [
+        17125932017222,
+        13805070416451,
+        3527020888681
+      ],
+      "q": 19,
+      "raw": 98230645415202,
+      "raw_pivots": 821,
+      "s": 3,
+      "signed_counts": [
+        72974391175326,
+        58606681549261,
+        15429482227721
+      ],
+      "source_pivots": 218,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        286637,
+        244032,
+        43984
+      ],
+      "forward_slices": 5,
+      "independent_brackets": [
+        1253075,
+        1064992,
+        202054
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        5242481081901,
+        4326678057283,
+        976292297010
+      ],
+      "q": 23,
+      "raw": 30510127382310,
+      "raw_pivots": 255,
+      "s": 3,
+      "signed_counts": [
+        22264395177648,
+        18518060086541,
+        4098272307768
+      ],
+      "source_pivots": 67,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        85000,
+        69226,
+        14194
+      ],
+      "forward_slices": 2,
+      "independent_brackets": [
+        365623,
+        299880,
+        64249
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        1599376709914,
+        1315008231350,
+        285413809688
+      ],
+      "q": 29,
+      "raw": 9571804668960,
+      "raw_pivots": 80,
+      "s": 3,
+      "signed_counts": [
+        6896101065942,
+        5914740669335,
+        1052111653585
+      ],
+      "source_pivots": 21,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        60749,
+        44504,
+        19265
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        270812,
+        223159,
+        57073
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        1128505671027,
+        921767658335,
+        257145772496
+      ],
+      "q": 31,
+      "raw": 7178853501720,
+      "raw_pivots": 60,
+      "s": 3,
+      "signed_counts": [
+        5147386619319,
+        4445925724865,
+        759479029855
+      ],
+      "source_pivots": 16,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        29632,
+        22104,
+        8839
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        118966,
+        82746,
+        42478
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        578105380894,
+        430381636669,
+        169204441011
+      ],
+      "q": 37,
+      "raw": 3589426750860,
+      "raw_pivots": 30,
+      "s": 3,
+      "signed_counts": [
+        2556503121180,
+        2251821167367,
+        311412235053
+      ],
+      "source_pivots": 8,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        30034,
+        29704,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        101803,
+        100874,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        369423280058,
+        367045975592,
+        0
+      ],
+      "q": 41,
+      "raw": 2512598725602,
+      "raw_pivots": 21,
+      "s": 3,
+      "signed_counts": [
+        1789715831321,
+        1584188861073,
+        217968315609
+      ],
+      "source_pivots": 5,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        27666,
+        15710,
+        11572
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        116764,
+        59569,
+        60539
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        336428490352,
+        241567569640,
+        94145566346
+      ],
+      "q": 43,
+      "raw": 2153656050516,
+      "raw_pivots": 18,
+      "s": 3,
+      "signed_counts": [
+        1522580567064,
+        1360353732962,
+        161798718514
+      ],
+      "source_pivots": 5,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        7685,
+        7810,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        37741,
+        37373,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        217520580074,
+        215625121451,
+        0
+      ],
+      "q": 47,
+      "raw": 1675065817068,
+      "raw_pivots": 14,
+      "s": 3,
+      "signed_counts": [
+        1172295835842,
+        1028494643995,
+        172943473793
+      ],
+      "source_pivots": 3,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        1891,
+        1885,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        6415,
+        6440,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        68724500120,
+        68724500076,
+        0
+      ],
+      "q": 53,
+      "raw": 1196475583620,
+      "raw_pivots": 10,
+      "s": 3,
+      "signed_counts": [
+        858694927157,
+        731577247993,
+        149146536107
+      ],
+      "source_pivots": 2,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        1885,
+        1898,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        6452,
+        6428,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        68729567696,
+        68724500076,
+        0
+      ],
+      "q": 59,
+      "raw": 837532908534,
+      "raw_pivots": 7,
+      "s": 3,
+      "signed_counts": [
+        600537435500,
+        555381112307,
+        45337946587
+      ],
+      "source_pivots": 1,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        1891,
+        1961,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        6500,
+        6558,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        68976553226,
+        68724500076,
+        0
+      ],
+      "q": 61,
+      "raw": 837532908534,
+      "raw_pivots": 7,
+      "s": 3,
+      "signed_counts": [
+        585524835751,
+        496559809565,
+        104159249329
+      ],
+      "source_pivots": 1,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 67,
+      "raw": 598237791810,
+      "raw_pivots": 5,
+      "s": 3,
+      "signed_counts": [
+        402077695875,
+        400892917110,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 71,
+      "raw": 598237791810,
+      "raw_pivots": 5,
+      "s": 3,
+      "signed_counts": [
+        413263719165,
+        328225196163,
+        112136695887
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 73,
+      "raw": 478590233448,
+      "raw_pivots": 4,
+      "s": 3,
+      "signed_counts": [
+        320800949145,
+        320714333688,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 79,
+      "raw": 478590233448,
+      "raw_pivots": 4,
+      "s": 3,
+      "signed_counts": [
+        336114338159,
+        249590708581,
+        110592600047
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 83,
+      "raw": 358942675086,
+      "raw_pivots": 3,
+      "s": 3,
+      "signed_counts": [
+        240543370779,
+        240535750266,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 89,
+      "raw": 358942675086,
+      "raw_pivots": 3,
+      "s": 3,
+      "signed_counts": [
+        279628467569,
+        227925100542,
+        52079624664
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 97,
+      "raw": 239295116724,
+      "raw_pivots": 2,
+      "s": 3,
+      "signed_counts": [
+        160357168399,
+        160357166844,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 101,
+      "raw": 239295116724,
+      "raw_pivots": 2,
+      "s": 3,
+      "signed_counts": [
+        160357292760,
+        160357166844,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 103,
+      "raw": 239295116724,
+      "raw_pivots": 2,
+      "s": 3,
+      "signed_counts": [
+        160358300152,
+        160357166844,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 107,
+      "raw": 239295116724,
+      "raw_pivots": 2,
+      "s": 3,
+      "signed_counts": [
+        160449399748,
+        160357166844,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 109,
+      "raw": 239295116724,
+      "raw_pivots": 2,
+      "s": 3,
+      "signed_counts": [
+        161221148134,
+        160357166844,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 113,
+      "raw": 239295116724,
+      "raw_pivots": 2,
+      "s": 3,
+      "signed_counts": [
+        199013278697,
+        139160840798,
+        60665300986
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 127,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 3,
+      "signed_counts": [
+        80178583422,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 131,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 3,
+      "signed_counts": [
+        80178583422,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 137,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 3,
+      "signed_counts": [
+        80178583422,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 139,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 3,
+      "signed_counts": [
+        80178583422,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 149,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 3,
+      "signed_counts": [
+        80178583481,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 151,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 3,
+      "signed_counts": [
+        80178583655,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 157,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 3,
+      "signed_counts": [
+        80178598300,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 163,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 3,
+      "signed_counts": [
+        80179535657,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 167,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 3,
+      "signed_counts": [
+        80193830481,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 173,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 3,
+      "signed_counts": [
+        81207015576,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 179,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 3,
+      "signed_counts": [
+        118890234465,
+        59823779182,
+        59823779180
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 181,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 3,
+      "signed_counts": [
+        116494507867,
+        40709608481,
+        78937949881
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        4812705030,
+        3390242445,
+        1541678575
+      ],
+      "forward_slices": 425,
+      "independent_brackets": [
+        2310465,
+        1630699,
+        742741
+      ],
+      "independent_slices": 283,
+      "primitive_candidate_counts": [
+        5052230050302747,
+        3560335100256252,
+        1618647566236437
+      ],
+      "q": 11,
+      "raw": 12981042196926828,
+      "raw_pivots": 108494,
+      "s": 4,
+      "signed_counts": [
+        10140384047074879,
+        7146137224995059,
+        3248305699238868
+      ],
+      "source_pivots": 108478,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        793874031,
+        585168172,
+        225065030
+      ],
+      "forward_slices": 72,
+      "independent_brackets": [
+        381304,
+        281337,
+        107070
+      ],
+      "independent_slices": 48,
+      "primitive_candidate_counts": [
+        834351436252564,
+        615252237265294,
+        236907934916527
+      ],
+      "q": 13,
+      "raw": 2180696398705812,
+      "raw_pivots": 18226,
+      "s": 4,
+      "signed_counts": [
+        1675407820420911,
+        1235811417029942,
+        475322586814689
+      ],
+      "source_pivots": 18212,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        292621706,
+        220689854,
+        71231447
+      ],
+      "forward_slices": 8,
+      "independent_brackets": [
+        38536,
+        28817,
+        9117
+      ],
+      "independent_slices": 5,
+      "primitive_candidate_counts": [
+        80539735783034,
+        63121275485618,
+        18727990274234
+      ],
+      "q": 17,
+      "raw": 216681728193582,
+      "raw_pivots": 1811,
+      "s": 4,
+      "signed_counts": [
+        162423917841729,
+        127540217590733,
+        37595029331209
+      ],
+      "source_pivots": 1801,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        115534245,
+        103154061,
+        25119293
+      ],
+      "forward_slices": 4,
+      "independent_brackets": [
+        15994,
+        13136,
+        3593
+      ],
+      "independent_slices": 3,
+      "primitive_candidate_counts": [
+        36002821381446,
+        28943603386942,
+        7678501401599
+      ],
+      "q": 19,
+      "raw": 98230645415202,
+      "raw_pivots": 821,
+      "s": 4,
+      "signed_counts": [
+        72974391175326,
+        58606681549261,
+        15429482227721
+      ],
+      "source_pivots": 812,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        41194790,
+        27818706,
+        7367797
+      ],
+      "forward_slices": 2,
+      "independent_brackets": [
+        4834,
+        3655,
+        968
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        10862327740321,
+        8908481131465,
+        2043188781721
+      ],
+      "q": 23,
+      "raw": 30510127382310,
+      "raw_pivots": 255,
+      "s": 4,
+      "signed_counts": [
+        22264395177648,
+        18518060086541,
+        4098272307768
+      ],
+      "source_pivots": 247,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        10319815,
+        6735302,
+        1729646
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        1557,
+        1180,
+        242
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        3378622569709,
+        2627067153668,
+        547314698523
+      ],
+      "q": 29,
+      "raw": 9571804668960,
+      "raw_pivots": 80,
+      "s": 4,
+      "signed_counts": [
+        6896101065942,
+        5914740669335,
+        1052111653585
+      ],
+      "source_pivots": 74,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        7127025,
+        7059378,
+        531835
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        936,
+        988,
+        137
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        2388864080627,
+        2132333906702,
+        440364736909
+      ],
+      "q": 31,
+      "raw": 7178853501720,
+      "raw_pivots": 60,
+      "s": 4,
+      "signed_counts": [
+        5147386619319,
+        4445925724865,
+        759479029855
+      ],
+      "source_pivots": 55,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        1610312,
+        1466242,
+        96747
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        357,
+        198,
+        47
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        1177375493175,
+        898743034219,
+        191937925931
+      ],
+      "q": 37,
+      "raw": 3589426750860,
+      "raw_pivots": 30,
+      "s": 4,
+      "signed_counts": [
+        2556503121180,
+        2251821167367,
+        311412235053
+      ],
+      "source_pivots": 26,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        2700875,
+        757031,
+        457759
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        297,
+        217,
+        32
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        744471176612,
+        697206101721,
+        104661706838
+      ],
+      "q": 41,
+      "raw": 2512598725602,
+      "raw_pivots": 21,
+      "s": 4,
+      "signed_counts": [
+        1789715831321,
+        1584188861073,
+        217968315609
+      ],
+      "source_pivots": 17,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        697576,
+        907347,
+        109121
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        119,
+        214,
+        2
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        535454637321,
+        552988789687,
+        20807614308
+      ],
+      "q": 43,
+      "raw": 2153656050516,
+      "raw_pivots": 18,
+      "s": 4,
+      "signed_counts": [
+        1522580567064,
+        1360353732962,
+        161798718514
+      ],
+      "source_pivots": 14,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        660414,
+        571700,
+        165115
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        116,
+        93,
+        22
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        397089391345,
+        348201657311,
+        86016282474
+      ],
+      "q": 47,
+      "raw": 1675065817068,
+      "raw_pivots": 14,
+      "s": 4,
+      "signed_counts": [
+        1172295835842,
+        1028494643995,
+        172943473793
+      ],
+      "source_pivots": 11,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        259750,
+        307556,
+        75505
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        51,
+        48,
+        32
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        307693222919,
+        174940017355,
+        115320485924
+      ],
+      "q": 53,
+      "raw": 1196475583620,
+      "raw_pivots": 10,
+      "s": 4,
+      "signed_counts": [
+        858694927157,
+        731577247993,
+        149146536107
+      ],
+      "source_pivots": 7,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        197074,
+        158620,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        31,
+        24,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        144321450379,
+        90869061211,
+        0
+      ],
+      "q": 59,
+      "raw": 837532908534,
+      "raw_pivots": 7,
+      "s": 4,
+      "signed_counts": [
+        600537435500,
+        555381112307,
+        45337946587
+      ],
+      "source_pivots": 4,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        15390,
+        76927,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        5,
+        52,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        117595255684,
+        186319755759,
+        0
+      ],
+      "q": 61,
+      "raw": 837532908534,
+      "raw_pivots": 7,
+      "s": 4,
+      "signed_counts": [
+        585524835751,
+        496559809565,
+        104159249329
+      ],
+      "source_pivots": 4,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        28811,
+        36067,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        9,
+        19,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        117595260099,
+        117595255684,
+        0
+      ],
+      "q": 67,
+      "raw": 598237791810,
+      "raw_pivots": 5,
+      "s": 4,
+      "signed_counts": [
+        402077695875,
+        400892917110,
+        0
+      ],
+      "source_pivots": 3,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        227365,
+        41769,
+        235283
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        45,
+        15,
+        56
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        148446660701,
+        120098876510,
+        37378898628
+      ],
+      "q": 71,
+      "raw": 598237791810,
+      "raw_pivots": 5,
+      "s": 4,
+      "signed_counts": [
+        413263719165,
+        328225196163,
+        112136695887
+      ],
+      "source_pivots": 3,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        31416,
+        21149,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        12,
+        10,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        117664548044,
+        53452388947,
+        0
+      ],
+      "q": 73,
+      "raw": 478590233448,
+      "raw_pivots": 4,
+      "s": 4,
+      "signed_counts": [
+        320800949145,
+        320714333688,
+        0
+      ],
+      "source_pivots": 2,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        32945,
+        1526,
+        29566
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        16,
+        2,
+        6
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        129915235420,
+        7243966652,
+        88474080002
+      ],
+      "q": 79,
+      "raw": 478590233448,
+      "raw_pivots": 4,
+      "s": 4,
+      "signed_counts": [
+        336114338159,
+        249590708581,
+        110592600047
+      ],
+      "source_pivots": 2,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        21268,
+        17715,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        18,
+        12,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        53452388947,
+        53452388947,
+        0
+      ],
+      "q": 83,
+      "raw": 358942675086,
+      "raw_pivots": 3,
+      "s": 4,
+      "signed_counts": [
+        240543370779,
+        240535750266,
+        0
+      ],
+      "source_pivots": 1,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        17614,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        16,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        53452388947,
+        0,
+        0
+      ],
+      "q": 89,
+      "raw": 358942675086,
+      "raw_pivots": 3,
+      "s": 4,
+      "signed_counts": [
+        279628467569,
+        227925100542,
+        52079624664
+      ],
+      "source_pivots": 1,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        28246,
+        17539,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        10,
+        11,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        53452389984,
+        53452388947,
+        0
+      ],
+      "q": 97,
+      "raw": 239295116724,
+      "raw_pivots": 2,
+      "s": 4,
+      "signed_counts": [
+        160357168399,
+        160357166844,
+        0
+      ],
+      "source_pivots": 1,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        7005,
+        24593,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        1,
+        3,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        53452472891,
+        53452388947,
+        0
+      ],
+      "q": 101,
+      "raw": 239295116724,
+      "raw_pivots": 2,
+      "s": 4,
+      "signed_counts": [
+        160357292760,
+        160357166844,
+        0
+      ],
+      "source_pivots": 1,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        21046,
+        17402,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        7,
+        10,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        53453144486,
+        53452388947,
+        0
+      ],
+      "q": 103,
+      "raw": 239295116724,
+      "raw_pivots": 2,
+      "s": 4,
+      "signed_counts": [
+        160358300152,
+        160357166844,
+        0
+      ],
+      "source_pivots": 1,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        17417,
+        27931,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        6,
+        22,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        53513877550,
+        53452388947,
+        0
+      ],
+      "q": 107,
+      "raw": 239295116724,
+      "raw_pivots": 2,
+      "s": 4,
+      "signed_counts": [
+        160449399748,
+        160357166844,
+        0
+      ],
+      "source_pivots": 1,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        17669,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        18,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        54028376473,
+        0,
+        0
+      ],
+      "q": 109,
+      "raw": 239295116724,
+      "raw_pivots": 2,
+      "s": 4,
+      "signed_counts": [
+        161221148134,
+        160357166844,
+        0
+      ],
+      "source_pivots": 1,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        25819,
+        15501,
+        13201
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        11,
+        11,
+        6
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        79223130147,
+        39321504916,
+        40443533956
+      ],
+      "q": 113,
+      "raw": 239295116724,
+      "raw_pivots": 2,
+      "s": 4,
+      "signed_counts": [
+        199013278697,
+        139160840798,
+        60665300986
+      ],
+      "source_pivots": 1,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 127,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 4,
+      "signed_counts": [
+        80178583422,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 131,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 4,
+      "signed_counts": [
+        80178583422,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 137,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 4,
+      "signed_counts": [
+        80178583422,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 139,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 4,
+      "signed_counts": [
+        80178583422,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 149,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 4,
+      "signed_counts": [
+        80178583481,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 151,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 4,
+      "signed_counts": [
+        80178583655,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 157,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 4,
+      "signed_counts": [
+        80178598300,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 163,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 4,
+      "signed_counts": [
+        80179535657,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 167,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 4,
+      "signed_counts": [
+        80193830481,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 173,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 4,
+      "signed_counts": [
+        81207015576,
+        80178583422,
+        0
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 179,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 4,
+      "signed_counts": [
+        118890234465,
+        59823779182,
+        59823779180
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    },
+    {
+      "forward_brackets": [
+        0,
+        0,
+        0
+      ],
+      "forward_slices": 1,
+      "independent_brackets": [
+        0,
+        0,
+        0
+      ],
+      "independent_slices": 1,
+      "primitive_candidate_counts": [
+        0,
+        0,
+        0
+      ],
+      "q": 181,
+      "raw": 119647558362,
+      "raw_pivots": 1,
+      "s": 4,
+      "signed_counts": [
+        116494507867,
+        40709608481,
+        78937949881
+      ],
+      "source_pivots": 0,
+      "witnesses": []
+    }
+  ],
+  "targets": [
+    {
+      "forward_brackets": [
+        159500480,
+        113461898,
+        49947612
+      ],
+      "forward_slices": 2063,
+      "independent_brackets": [
+        694120159,
+        493695926,
+        217415977
+      ],
+      "independent_slices": 373,
+      "primitive_candidate_counts": [
+        2864801804370235,
+        2037962818098737,
+        896455752217571
+      ],
+      "raw": 15542457126340524,
+      "raw_pivots": 129902,
+      "rows": 38,
+      "s": 3,
+      "signed_counts": [
+        12098616312281321,
+        8608593794124249,
+        3784199663029332
+      ],
+      "source_pivots": 34620,
+      "witnesses": 0
+    },
+    {
+      "forward_brackets": [
+        6079994654,
+        4345334533,
+        1873905920
+      ],
+      "forward_slices": 544,
+      "independent_brackets": [
+        2754771,
+        1960773,
+        864071
+      ],
+      "independent_slices": 373,
+      "primitive_candidate_counts": [
+        6024145508611572,
+        4284874340940648,
+        1885677901574011
+      ],
+      "raw": 15542457126340524,
+      "raw_pivots": 129902,
+      "rows": 38,
+      "s": 4,
+      "signed_counts": [
+        12098616312281321,
+        8608593794124249,
+        3784199663029332
+      ],
+      "source_pivots": 129780,
+      "witnesses": 0
+    }
+  ],
+  "upper_inclusive": 24519928653854221733733552434404946937899825954937634816
+}

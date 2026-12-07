@@ -1,0 +1,91 @@
+{
+  "attempt": "P7336",
+  "audit_termination": 0,
+  "audit_timeout_seconds": 180,
+  "files": {
+    "audit-full-watch-launch.json": "f35ae152199238c3165c88a3a9f11926336266d307c99e6dbae659f85fbbc453",
+    "audit-stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audit-stdout": "978d69b35417a34cf241809a932a2db68c6cd8e70d0ec9d1b496e9152fb12399",
+    "audit-time": "a27e4710a8f3290fc463cccf192b547477d81bb021e69d558989da8a3094b5a3",
+    "build-forward.json": "50c30448b22d1f9813305de60ad8c91f7fdcbdea66b158916125b2b872250768",
+    "build-independent.json": "b2367366822dd80ad2829717a5a80c0294f7d9ca726d9814a480b33f158aef29",
+    "compiler.json": "286f1966418f27863528d80a2eba9bafe5243d44316d428c0671cba134980d3a",
+    "compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler.stdout": "59d1cbef41d4ae78d5063d525b7aa13d18dc0493ea00537efc19b2ee398cb5a8",
+    "producer-exit.json": "2934588a219d9c6f20ac1f7cea63a8975333bcc03972db4e4ec47a138ffcb722",
+    "producer-launch.json": "920ea283fdfe9655b0c9ba4d3ed924c235a7ba088396ad0b3bbeeafb37716bc1",
+    "producer-stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "producer-stdout": "11bf0cdd55d0684963171cf555985fc6bf3ed1b115bc16b25af178c9f9542c23",
+    "producer-supervisor.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw-digests.json": "8881d9fcd08abe6ed1cd41faeb14ad92ee42a18357e792ab2bb0b5d89cc2d1ec"
+  },
+  "local_raw_path": ".work/t1120-early-fifth/full-v1",
+  "python_version": "Python 3.12.3",
+  "raw_files": 3065,
+  "sources": {
+    "artifacts/m2/t1086-fifth-residual-height-184/forward/cubic.cpp": "0a964c4e0a48c69537b167ae568f3071254c19200af7d6268308802f2ac565f5",
+    "artifacts/m2/t1086-fifth-residual-height-184/forward/primitive.hpp": "77703ae169945b2ca6b626a6cec774b891689ae470ff6c6057170ad47b09c9fc",
+    "artifacts/m2/t1086-fifth-residual-height-184/independent/segmented.cpp": "cd3582bb2ae0d40ca8394e248c93856ffdbe21bae463ded951b72922d6e867ea",
+    "artifacts/m2/t1120-squarefree-radical-24/early-fifth-cube-height/../early-explicit-abc-height/run-v1/manifest.json": "b9b40812d15742001f29972055ff958dc24e6e2c5f7d4795f648214e3a540d42",
+    "artifacts/m2/t1120-squarefree-radical-24/early-fifth-cube-height/forward.cpp": "33ece9ccd706cf6dc27278f6e64bd279e31458688f6c5188473a7797c39ee467",
+    "artifacts/m2/t1120-squarefree-radical-24/early-fifth-cube-height/independent.cpp": "1847d5b8dea5c259168dd05b07571b0b336ea11566a69a1765e1db45777386f4",
+    "artifacts/m2/t1120-squarefree-radical-24/early-fifth-cube-height/launch.py": "0e2d3219f1b16c2f4e9d34fd6162c9ea3408a2c6ed4e9348052796a7bc157ae2",
+    "artifacts/m2/t1120-squarefree-radical-24/early-fifth-cube-height/literal_scope.hpp": "8e432bc6f6e3f91e4e7c4c1e2ad4d4d70ff2273b3de167f17f3115e513708226",
+    "artifacts/m2/t1120-squarefree-radical-24/early-fifth-cube-height/pilot-v1/package.json": "2952828f0a71d89cf4f622f724c0cb9a4649be803d2b559d8231c38ced3d0522",
+    "artifacts/m2/t1120-squarefree-radical-24/early-fifth-cube-height/preflight.md": "62b7a440933102bb6e4c5f23af4239875b8bee4dcd7863b7eba224f0186add92",
+    "artifacts/m2/t1120-squarefree-radical-24/early-fifth-cube-height/result.md": "d825e183d64d9baa383c37291ba9e172a790c21c7fcf31b712ae00648927459c",
+    "artifacts/m2/t1120-squarefree-radical-24/early-fifth-cube-height/run.py": "d957b1e40147f8940a8daecb8961983f794fc12e45dcfed3108d4a66161b68ad",
+    "artifacts/m2/t1120-squarefree-radical-24/early-fifth-cube-height/verify.py": "754bd3a5a1963ae6b4a60f046c8bd5bbdbd01ba8746df26f904b665975edd60e",
+    "artifacts/m2/t1120-squarefree-radical-24/large-mark-height/run.py": "83990b175d0169ac69034b07c4e873837bb79d94b454db48152e1ff4b78e68ed"
+  },
+  "summary_files": {
+    "counts.tsv": "72584bf2a87274b477ad5c2cdf16658b131ea922bb5b5bbce3f4db09c14843b9",
+    "manifest.json": "96b5a92d23a93a3b39db76a6d1b27ebad5ae0ef92d8fd7586b446275da4c4b73",
+    "result.json": "786d724f772f27603167803c88239c167273f2b47c973702b1ddfc91b04fdeba"
+  },
+  "verification": {
+    "attempt": "P7336",
+    "batches": 436,
+    "carried_batches": 0,
+    "counts": [
+      451899575483303,
+      333336902828510,
+      128223247867580
+    ],
+    "equalities": [
+      [
+        14,
+        268435456,
+        1024,
+        140737488355328,
+        0,
+        1024
+      ]
+    ],
+    "manifest_sha256": "96b5a92d23a93a3b39db76a6d1b27ebad5ae0ef92d8fd7586b446275da4c4b73",
+    "native_segments": 325866,
+    "omitted_counts": [
+      31162816673838,
+      22990754085422,
+      8824789557082
+    ],
+    "omitted_labels": 720,
+    "ordered_counts_sha256": "72584bf2a87274b477ad5c2cdf16658b131ea922bb5b5bbce3f4db09c14843b9",
+    "phase": "full",
+    "raw_plan_sha256": "8d3ee1a482c057faf5c411005214add3f94107bc8a0ec58ee960d62532ecc7e2",
+    "retained_labels": 10434,
+    "verifier_sha256": "754bd3a5a1963ae6b4a60f046c8bd5bbdbd01ba8746df26f904b665975edd60e"
+  },
+  "verify_argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "artifacts/m2/t1120-squarefree-radical-24/early-fifth-cube-height/verify.py",
+    "--summary",
+    "artifacts/m2/t1120-squarefree-radical-24/early-fifth-cube-height/full-summary-v1",
+    "--raw",
+    ".work/t1120-early-fifth/full-v1",
+    "--attempt",
+    "P7336"
+  ]
+}

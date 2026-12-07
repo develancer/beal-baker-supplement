@@ -1,0 +1,21 @@
+\\ Certify the ordinary class group of the fixed exceptional compositum.
+default(nbthreads,1);
+h=x^7-2*x^6+6*x^5+50*x^4+35*x^3+35*x+35;
+if(!polisirreducible(h),error("septic irreducibility"));
+M=polcompositum(h,x^2+35,1);
+if(#M!=1,error("compositum degree"));
+M=M[1];
+f=M[1]; t=M[2]; w=M[3];
+if(poldegree(f)!=14||subst(h,x,t)!=0||w^2!=-35||w+M[4]*t!=Mod(x,f),error("compositum embeddings"));
+default(realprecision,77);
+K=bnfinit(polredabs(f),1);
+if(K.sign!=[0,7]||K.disc!=-1282754518587235107421875,error("field invariants"));
+print("reduced_polynomial=",K.pol);
+print("signature=",K.sign);
+print("discriminant=",K.disc);
+print("ordinary_class_group=",K.clgp[1..2]);
+if(K.clgp[1..2]!=[2,[2]],error("unexpected ordinary class group"));
+cert=bnfcertify(K,1);
+print("unconditional_quotient_certificate=",cert);
+if(cert!=1,error("uncertified class group quotient"));
+quit(0);

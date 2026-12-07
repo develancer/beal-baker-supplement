@@ -1,0 +1,22 @@
+{
+  "attempt": "P7336",
+  "complete": true,
+  "counts": [
+    451899575483303,
+    333336902828510,
+    128223247867580
+  ],
+  "equalities": [
+    [
+      14,
+      268435456,
+      1024,
+      140737488355328,
+      0,
+      1024
+    ]
+  ],
+  "ordered_counts_sha256": "72584bf2a87274b477ad5c2cdf16658b131ea922bb5b5bbce3f4db09c14843b9",
+  "phase": "full",
+  "retained_labels": 10434
+}

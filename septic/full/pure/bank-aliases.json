@@ -1,0 +1,14 @@
+{
+  "artifacts/m2/t284-local7-kernel-image-v2/runs/v1/full/output/certificate.json.gz": {
+    "canonical_sha256": "9c13751b1e8e5ca93e64f96b8414005cf4a44b48a3b5d712536d7d3bd3ce9967",
+    "source": "artifacts/m2/t284-local7-kernel-image-v2/runs/v1/full-checker/output/certificate.json.gz"
+  },
+  "artifacts/m2/t285-local7-image-dimension-v1/runs/v1/full/output/certificate.json.gz": {
+    "canonical_sha256": "cf2c7b87974d40124b66f85b0f0c25053a9e0f38fe13bf335758ed8e0a9acb83",
+    "source": "artifacts/m2/t285-local7-image-dimension-v1/runs/v1/full-checker/output/certificate.json.gz"
+  },
+  "artifacts/m2/t287-local5-kernel-image-v1/runs/v1/full/output/certificate.json.gz": {
+    "canonical_sha256": "0970841ce9a0fb5f2b2fa901de42493d61383247eb7ec73d0de5bab384d2dd12",
+    "source": "artifacts/m2/t287-local5-kernel-image-v1/runs/v1/full-checker/output/certificate.json.gz"
+  }
+}

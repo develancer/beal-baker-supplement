@@ -1,0 +1,387 @@
+{
+  "1-25": {
+    "domain": {
+      "D": 1,
+      "b_cap_inclusive": 555185,
+      "carrier_labels": 227587584,
+      "divisor_prime_cap": 89,
+      "divisor_sha256": "611caaca4ed015d0e77d04775ee8c3be688bc8b7f0d16863cb499331841f3080",
+      "divisors": 1281,
+      "gcd_b_30": 1,
+      "height_exponent": 210,
+      "k": 25,
+      "pivots": 88832,
+      "quota_sha256": "03cc17176ce055081b1491a61daaa7a6fd80ae7dc0a8a5922b074a354563b798",
+      "radical_cap_inclusive": 2326343436868631491278552350781362523946
+    },
+    "result": {
+      "aggregate": {
+        "coprime": 191961250,
+        "labels": 227587584,
+        "negative": 12531746,
+        "positive": 12534922,
+        "root_classes": 193948460,
+        "witnessed": 0
+      },
+      "complete": true,
+      "placements": [
+        "fifth",
+        "eleventh",
+        "cube"
+      ],
+      "primitive_solutions": [],
+      "row": "1-25",
+      "tiles_sha256": "1f21c03761da2c00ffad9bad614a42c8a7d4dc2037ed96d2e78e4232ecdb341e"
+    }
+  },
+  "1-26": {
+    "domain": {
+      "D": 1,
+      "b_cap_inclusive": 978205,
+      "carrier_labels": 356663008,
+      "divisor_prime_cap": 89,
+      "divisor_sha256": "94aca97f2a13cbc950d951d3f5c88ae8e07a64a8fa16aced6fd8af9344422542",
+      "divisors": 1352,
+      "gcd_b_30": 1,
+      "height_exponent": 219,
+      "k": 26,
+      "pivots": 131902,
+      "quota_sha256": "9b371df9aa4d93aafc1053b208891d95b0f8d533ea9e3e700c7fe3fa4639a824",
+      "radical_cap_inclusive": 113715308423735525729854219975476324159514
+    },
+    "result": {
+      "aggregate": {
+        "coprime": 297918158,
+        "labels": 356663008,
+        "negative": 24226428,
+        "positive": 24232702,
+        "root_classes": 301327385,
+        "witnessed": 0
+      },
+      "complete": true,
+      "placements": [
+        "fifth",
+        "eleventh",
+        "cube"
+      ],
+      "primitive_solutions": [],
+      "row": "1-26",
+      "tiles_sha256": "2d1ac49652fc6d329bb9814d25dfa7251b4d648e7c4199c02c1b0eacd91ab3e6"
+    }
+  },
+  "1-27": {
+    "domain": {
+      "D": 1,
+      "b_cap_inclusive": 1723959,
+      "carrier_labels": 567248150,
+      "divisor_prime_cap": 89,
+      "divisor_sha256": "e17c6230999180e5de2b5eef3fc0501cb9e90fca3cb4c96494ad7679c81e2e2d",
+      "divisors": 1525,
+      "gcd_b_30": 1,
+      "height_exponent": 228,
+      "k": 27,
+      "pivots": 185983,
+      "quota_sha256": "d2f38a47c70b0f16da7b3d15c75d54f9713316a036d0ba096b5d8f77304b337d",
+      "radical_cap_inclusive": 5567812949181173542783919226684382171837793
+    },
+    "result": {
+      "aggregate": {
+        "coprime": 466710088,
+        "labels": 567248150,
+        "negative": 40459773,
+        "positive": 40463447,
+        "root_classes": 472392223,
+        "witnessed": 0
+      },
+      "complete": true,
+      "placements": [
+        "fifth",
+        "eleventh",
+        "cube"
+      ],
+      "primitive_solutions": [],
+      "row": "1-27",
+      "tiles_sha256": "cb62587927102ecdd3e438ceb4519b07479eb2bd665a8e43a3841b1a9612eaf3"
+    }
+  },
+  "1-28": {
+    "domain": {
+      "D": 1,
+      "b_cap_inclusive": 3038940,
+      "carrier_labels": 572416990,
+      "divisor_prime_cap": 89,
+      "divisor_sha256": "a1aff060d2565dbdb23254e401e941ef9ae8ab60db44d86a13ff07d7e82f2716",
+      "divisors": 1865,
+      "gcd_b_30": 1,
+      "height_exponent": 237,
+      "k": 28,
+      "pivots": 153463,
+      "quota_sha256": "65c2b3b71eec90e821345c3f22ab6618a2d2f59fdcb8ac81c18e2c4ac1c2af3d",
+      "radical_cap_inclusive": 273039321527049582705898891171845562744336057
+    },
+    "result": {
+      "aggregate": {
+        "coprime": 380517494,
+        "labels": 572416990,
+        "negative": 32141437,
+        "positive": 32130056,
+        "root_classes": 385477718,
+        "witnessed": 0
+      },
+      "complete": true,
+      "placements": [
+        "fifth",
+        "eleventh",
+        "cube"
+      ],
+      "primitive_solutions": [],
+      "row": "1-28",
+      "tiles_sha256": "1f9289fbdc558a5451f8592c6f58d732c354d56f0553911da9b56c576b915437"
+    }
+  },
+  "1-29": {
+    "domain": {
+      "D": 1,
+      "b_cap_inclusive": 5358080,
+      "carrier_labels": 918798048,
+      "divisor_prime_cap": 89,
+      "divisor_sha256": "46cbc40b439f8836aa081cc8e5dd059d00176d3457beb562a596ea91c0327a41",
+      "divisors": 2394,
+      "gcd_b_30": 1,
+      "height_exponent": 246,
+      "k": 29,
+      "pivots": 191896,
+      "quota_sha256": "7f472e841bc3b274753d252e4025f4490b7304c013b836247b32b323b0acc038",
+      "radical_cap_inclusive": 13409097072463876365705667819337570456770992220
+    },
+    "result": {
+      "aggregate": {
+        "coprime": 622744338,
+        "labels": 918798048,
+        "negative": 46637137,
+        "positive": 46642776,
+        "root_classes": 632196616,
+        "witnessed": 0
+      },
+      "complete": true,
+      "placements": [
+        "fifth",
+        "eleventh",
+        "cube"
+      ],
+      "primitive_solutions": [],
+      "row": "1-29",
+      "tiles_sha256": "548b9141c6ffd38231134093947875741f4c977d1029445b54ab167a4c99f85d"
+    }
+  },
+  "1-30": {
+    "domain": {
+      "D": 1,
+      "b_cap_inclusive": 9448931,
+      "carrier_labels": 1058900000,
+      "divisor_prime_cap": 89,
+      "divisor_sha256": "2902f9a975087e33fb4f38ff269b6ec74289e388722a0098b874226619b92225",
+      "divisors": 3125,
+      "gcd_b_30": 1,
+      "height_exponent": 255,
+      "k": 30,
+      "pivots": 169424,
+      "quota_sha256": "39844d662ebb66613c1711956302948223b59bfc25bfeb0c584e30ad714ade89",
+      "radical_cap_inclusive": 659417349853751716068497148447892343272203245298
+    },
+    "result": {
+      "aggregate": {
+        "coprime": 713374078,
+        "labels": 1058900000,
+        "negative": 45284503,
+        "positive": 45288889,
+        "root_classes": 725329353,
+        "witnessed": 0
+      },
+      "complete": true,
+      "placements": [
+        "fifth",
+        "eleventh",
+        "cube"
+      ],
+      "primitive_solutions": [],
+      "row": "1-30",
+      "tiles_sha256": "71258c9233ff2fdbbc97a72ed3665dd58d080a7a159be494493b428422a7b3cd"
+    }
+  },
+  "2-25": {
+    "domain": {
+      "D": 2,
+      "b_cap_inclusive": 370952,
+      "carrier_labels": 60447008,
+      "divisor_prime_cap": 89,
+      "divisor_sha256": "e2fb5da040d4599f438e6ba8076e93bfa6cdb85d1241a340a71d4ff6f233b567",
+      "divisors": 1264,
+      "gcd_b_30": 1,
+      "height_exponent": 204,
+      "k": 25,
+      "pivots": 23911,
+      "quota_sha256": "94f8e14c82361cb3a4e9b8c2bd9dc61f7ef83d6fe64af6782e957b77e861f000",
+      "radical_cap_inclusive": 72973531626839603661860436065197411371
+    },
+    "result": {
+      "aggregate": {
+        "coprime": 49707178,
+        "labels": 60447008,
+        "negative": 2555414,
+        "positive": 2554317,
+        "root_classes": 50211807,
+        "witnessed": 0
+      },
+      "complete": true,
+      "placements": [
+        "fifth",
+        "eleventh",
+        "cube"
+      ],
+      "primitive_solutions": [],
+      "row": "2-25",
+      "tiles_sha256": "6f00140e55884ee5d69f4ab952ebb4302c520b8b46a7876be7ee6d7ecbce43a6"
+    }
+  },
+  "2-26": {
+    "domain": {
+      "D": 2,
+      "b_cap_inclusive": 654651,
+      "carrier_labels": 57835296,
+      "divisor_prime_cap": 89,
+      "divisor_sha256": "d2b28c6fc44056fce2eebeb7aab977f0143228b4ecf39cf3dd01d522edea9cdb",
+      "divisors": 1296,
+      "gcd_b_30": 1,
+      "height_exponent": 213,
+      "k": 26,
+      "pivots": 22313,
+      "quota_sha256": "852cc0c6587fcdbb41e2eafa94d03ef61af66d8719671b2762d124198c53c5f8",
+      "radical_cap_inclusive": 3606805161548765622981080715162178546591
+    },
+    "result": {
+      "aggregate": {
+        "coprime": 41235508,
+        "labels": 57835296,
+        "negative": 2857550,
+        "positive": 2857728,
+        "root_classes": 41695169,
+        "witnessed": 0
+      },
+      "complete": true,
+      "placements": [
+        "fifth",
+        "eleventh",
+        "cube"
+      ],
+      "primitive_solutions": [],
+      "row": "2-26",
+      "tiles_sha256": "31230e886d6c484f2f9296a8f6f39cf96b1c2f4ce3685381ceb92978045830c4"
+    }
+  },
+  "2-27": {
+    "domain": {
+      "D": 2,
+      "b_cap_inclusive": 1189412,
+      "carrier_labels": 72193184,
+      "divisor_prime_cap": 89,
+      "divisor_sha256": "89363729b549af567de5909d5d14519dd5c6aa63720e65deaab5a2432311f9b1",
+      "divisors": 1414,
+      "gcd_b_30": 1,
+      "height_exponent": 223,
+      "k": 27,
+      "pivots": 25528,
+      "quota_sha256": "8d92f3cb204c1255667d135879e37ea414a0d7152437717543202f04c64b3959",
+      "radical_cap_inclusive": 178399117408145847148591107948593017951009
+    },
+    "result": {
+      "aggregate": {
+        "coprime": 49958930,
+        "labels": 72193184,
+        "negative": 4226341,
+        "positive": 4227154,
+        "root_classes": 50425195,
+        "witnessed": 0
+      },
+      "complete": true,
+      "placements": [
+        "fifth",
+        "eleventh",
+        "cube"
+      ],
+      "primitive_solutions": [],
+      "row": "2-27",
+      "tiles_sha256": "fd6de7cc07819db4bfe3d68aafd4946bd1cafdb8d094192a767be1bb4044bd59"
+    }
+  },
+  "2-28": {
+    "domain": {
+      "D": 2,
+      "b_cap_inclusive": 2097151,
+      "carrier_labels": 43716530,
+      "divisor_prime_cap": 89,
+      "divisor_sha256": "4d4da94880e958920a7a421a608f8468851e66f41f79c3c6154b6f92f73b5cb8",
+      "divisors": 1609,
+      "gcd_b_30": 1,
+      "height_exponent": 231,
+      "k": 28,
+      "pivots": 13585,
+      "quota_sha256": "2aede446f81b44b289c8c89a5e078ab838e118230f8132f636b75919b079781b",
+      "radical_cap_inclusive": 8830900220644392985224296082585186542125371
+    },
+    "result": {
+      "aggregate": {
+        "coprime": 27299132,
+        "labels": 43716530,
+        "negative": 2428986,
+        "positive": 2428213,
+        "root_classes": 27680042,
+        "witnessed": 0
+      },
+      "complete": true,
+      "placements": [
+        "fifth",
+        "eleventh",
+        "cube"
+      ],
+      "primitive_solutions": [],
+      "row": "2-28",
+      "tiles_sha256": "1fe55c78a0dbc63314189867863fb8720c6c2636d80f88f711412fab45fdb536"
+    }
+  },
+  "2-29": {
+    "domain": {
+      "D": 2,
+      "b_cap_inclusive": 3697661,
+      "carrier_labels": 29509920,
+      "divisor_prime_cap": 89,
+      "divisor_sha256": "3c82fdf61b05e3f5fdf408c69fb7a12afa12fb7c02d3bd8609431b75b08aaaec",
+      "divisors": 2070,
+      "gcd_b_30": 1,
+      "height_exponent": 241,
+      "k": 29,
+      "pivots": 7128,
+      "quota_sha256": "a45c17cc9a48d5d3d6d95a821cc5349883aa13c111b33b8419fb311fd695c9ec",
+      "radical_cap_inclusive": 437505535023125120182823917167914054331695667
+    },
+    "result": {
+      "aggregate": {
+        "coprime": 13757388,
+        "labels": 29509920,
+        "negative": 1191474,
+        "positive": 1192256,
+        "root_classes": 13980020,
+        "witnessed": 0
+      },
+      "complete": true,
+      "placements": [
+        "fifth",
+        "eleventh",
+        "cube"
+      ],
+      "primitive_solutions": [],
+      "row": "2-29",
+      "tiles_sha256": "4c31f15b173b2bc2472565e33cd2a9e31e23d18dde2744841ce7a9e52e2bf62b"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+# Local algebras of the septic cover
+
+Let $X,Y,Z$ be pairwise coprime nonzero rational integers satisfying $X^5+Y^3=Z^7$. Put $h=X^5/Z^7$, $F(T)=15T^7-35T^6+21T^5-h$ and $A_p=\mathbb Q_p[T]/F$. We determine a finite set containing each $A_p$ up to isomorphism. The computations apply verbatim to primitive nonzero triples in $\mathbb Z_p$. Write $v(p)=1$, and $R_e(c)=\mathbb Q_p[t]/(t^e-c)$ when $v(c)=1$. Products displayed by commas retain all repeated components.
+
+## Local arguments used throughout
+
+The four branches at a prime are the all-unit branch and the three branches where respectively $p\mid X,Y,Z$. Two coordinates divisible by $p$ would force the third to be divisible. Write $r\geq1$ for the valuation of the divisible coordinate. Then respectively $v(h)=5r$, $v(1-h)=3r$, $v(h)=-7r$. Both $h$ and $1-h$ are nonzero. The derivative $F'=105T^4(T-1)^2$ gives separability. The reciprocal polynomial and a translation used below are
+
+$$g(V)=-V^7F(1/V)=hV^7-21V^2+35V-15,$$
+$$F(1+S)=1-h+35S^3+105S^4+126S^5+70S^6+15S^7.$$
+
+Changes of variable by translation, scaling or reciprocation preserve the algebra, since the inverted elements have nonzero constant term. Use lower Newton polygons in ascending coefficient order, omitting zero coefficients and splitting off an exact zero root first. Dividing by a nonzero leading coefficient translates the polygon vertically. The Newton polygon theorem over a complete valued field gives the valuations and multiplicities of roots. Orbits of the Galois group preserve valuation, so each block descends to a monic factor. When the denominator of a slope equals its width $e$, the block is irreducible and totally ramified. Indeed $e$ divides the ramification index of any root field, whose degree is at most the width.
+
+One can see the Newton polygon assertion directly. For a real $s$ put $v_s(P)=\min_j(v(c_j)+js)$. For any two nonzero polynomials $v_s(PQ)=v_s(P)+v_s(Q)$: take the smallest index attaining each minimum and compare the coefficient at the sum of those two indices. Only that pair contributes with the minimal possible value. Upon splitting $P$ this gives $v_s(P)=v(c_{\deg P})+\sum_{P(t)=0}\min(s,v(t))$. The breakpoints and changes of derivative of this piecewise linear function determine respectively the negatives of lower-hull slopes and their horizontal widths. This also applies after passing to a finite local base extension.
+
+In a totally ramified extension of degree $e$ over a complete base field, a uniformizer $t$ generates the field by the same denominator argument. For $0\leq j<e$ the nonzero terms $a_jt^j$ with base coefficients have pairwise distinct valuations modulo the base value group. Their minimum gives the valuation of their sum, hence $1,t,\ldots,t^{e-1}$ form a maximal relative integral basis. The derivative norm of the minimal polynomial gives its discriminant. For a tower $K\subset E\subset L$, multiplying the local integral bases gives a maximal $\mathcal O_K$-basis. Its embedding matrix factors as the block diagonal of the relative embedding matrices times the embedding matrix of $E/K$ tensored with the identity of dimension $[L:E]$. Squaring determinants gives the tower formula $D(L/K)=D(E/K)^{[L:E]}N_{E/K}(D(L/E))$ for discriminant ideals. The ideal norm of the relative prime of $E$ has exponent $f(E/K)$ by the residue-field cardinality. For $p\nmid e$ and base $\mathbb Q_p$, write $t^e/(pd)\equiv1$ in the residue field, with unit $d\in\mathbb Z_p$. The simple-root form of Hensel's lemma gives an $e$th root of this quotient. Scaling $t$ produces $R_e(pd)$. The residue of $d$ modulo $e$th powers suffices, again by simple-root lifting. In particular a monic Eisenstein polynomial of degree $e$ prime to $p$, with constant term $pa$ modulo $p^2$, defines $R_e(-pa)$.
+
+We also need a wild normal form. Let $K/\mathbb Q_p$ be finite, $p$ odd, $\varpi$ a uniformizer, and $t$ a root of $T^p+\varpi\sum_{j=0}^{p-1} d_jT^j$ with all $d_j$ integral and $d_0,d_1$ units. Choose units $u,a$ such that $\bar u^p\bar d_0=1$, $\bar a=\bar u^{p-1}\bar d_1$, using perfectness of the residue field. Then the root field is defined by $H(T)=T^p+\varpi aT+\varpi$. To prove it, normalize $w(t)=1$ in the degree-$p$ Eisenstein root field. At $q=ut$ the residual is
+
+$$H(q)=\varpi(1-u^p d_0)+\varpi(au-u^pd_1)t-\varpi u^p\sum_{j=2}^{p-1}d_jt^j.$$
+
+It has value at least $p+2$. At any uniformizer $q$, $w(H'(q))=p$, because $w(pq^{p-1})\geq 2p-1$. A Newton correction $b=-H(q)/H'(q)$ of valuation $s\geq2$ preserves the uniformizer and leaves a residual of value at least $\min(ps,\min_{2\leq j<p}(2p-j+js))$. The initial correction has $s\geq2$, the next has $s\geq p$, and the second residual has value at least $\min(p^2,4p-2)>2p$. Strong Hensel now gives a root of $H$ in the same field. An earlier exact root already suffices. Both degrees equal $p$. Here strong Hensel follows by iterating the Newton correction from a residual of valuation $s_0>2w(H')$. The derivative value stays constant and the positive difference $s_0-2w(H')$ at least doubles at each iteration.
+
+A common splitting step will streamline the branches. Suppose $e\geq3$ and a monic degree-$e$ cluster polynomial $m$ reduces to $T^e$ and $m_1/p\equiv a\ne0\pmod p$, where $m_j$ is its coefficient of $T^j$. If $v(m_0)=1$ it is Eisenstein. If $v(m_0)=k\geq2$, the vertices $(0,k),(1,1),(e,0)$ give a rational root $\rho$ of value $k-1$ and a totally ramified block of degree $e-1$. If $m_0=0$ take $\rho=0$. Division $m=(T-\rho)n$ gives $n\equiv T^{e-1}\pmod p$ and $n_0=m_1+\rho n_1\equiv pa\pmod{p^2}$ in both split cases. For $e=p$ this identifies the complementary tame field with $R_{p-1}(-pa)$.
+
+Finally $\operatorname{disc} F=-3^65^67^7 h^4(h-1)^2$ by the derivative resultant. The trace discriminant thus has square class $-7$ in every completion. The square class of an étale product is the product of those of its factors. These observations apply to every sign of the original coordinates.
+
+## The prime seven
+
+If $7\mid X$, the nonzero coefficient heights of $F$ at degrees $0,5,6,7$ are $5r,1,1,0$. The vertices at $0,5,7$ give fields of degrees five and two. Fifth powering permutes $\mathbb F_7^\times$, giving $R_5(7)$. Its discriminant class is 5, so the quadratic class is $-7/5$, equivalent to 7 since $-5$ is a square unit at 7. The quadratic is $R_2(7)$.
+
+If $7\mid Y$, the translated polygon for $F(1+S)$ has vertices $(0,3r),(3,1),(7,0)$, giving degrees three and four. The cubic is $R_3(7a)$ with $a\in\{1,2,4\}$, representatives modulo cubes in $\mathbb F_7^\times$. Its discriminant class $-3$ is square at 7. The quartics $R_4(7)$ and $R_4(-7)$ suffice by tame lifting and have classes $-7$ and $7$, respectively. The required quartic is $R_4(7)$.
+
+In the all-unit case let $b\in\{2,3,4,5,6\}$ reduce to $h$, and put $m(T)=F(b+T)/15$. Modulo 7 this is $T^7$. Its linear coefficient divided by 7 reduces to $a=b^4(b-1)^2$, respectively $2,2,1,4,4$. If $7\mid Z$, put $h=7^{-7r}u$ and use $G(V)=15V^7-35\,7^rV^6+21\,7^{2r}V^5-u$ from $T=7^{-r}V$. Choose $b\in\{1,\ldots,6\}$ reducing to $u$. Now $m(T)=G(b+T)/15$ again reduces to $T^7$, and $m_1/7=b^4(b-7^r)^2\equiv1$; take $a=1$. In each branch the splitting step and wild normal form give either $T^7+7aT+7$ or $(\mathbb Q_7,R_6(-7a))$, including $m(0)=0$.
+
+## The prime five
+
+If $5\mid Z$, the lower polygon of $F$ is the single edge from $(0,-7r)$ to $(7,1)$, yielding $R_7(5)$ by tame lifting. In the other three branches $A_5$ always contains a common quadratic. For any root $v(\pi)=1/2$ of the reciprocal $g$,
+
+$$\pi^2/5=(7\pi-3+h\pi^7/5)/21\equiv2$$
+
+in the root residue field, as $h$ is integral. Taking a square root of the unit $\pi^2/10$ gives $R_2(10)$. We now produce this root and describe its complementary factors.
+
+If $5\mid Y$, the vertices of $F(1+S)$ are $(0,3r),(3,1),(5,0),(7,1)$. Their widths $3,2,2$ give three totally ramified fields. The negative roots have $v(S)=-1/2$, hence $1/(1+S)$ gives the preceding quadratic. The cubic is $R_3(5)$ and has discriminant class $-3$. The two quadratic classes multiply to $7/3$, a square at 5. The second quadratic is also $R_2(10)$.
+
+In the all-unit branch choose $b\in\{2,3,4\}$ congruent to $h^{-1}$ and set $P(W)=g(b+W)$. The vertices $(0,1),(2,0),(7,0)$ of $g$ give the common quadratic and a quintic cluster. Modulo 5, $P=h(W+b)^2W^5$. Since $h$ is a unit we can write $P=h m q$, with $m$ monic of degree five reducing to $W^5$ and $q$ monic reducing to $(W+b)^2$, by Hensel factorization. Then $q_1/q_0\equiv2/b$. Using $Vg'(V)-7g(V)=105(V-1)^2$ at $b$ and coefficient comparison,
+
+$$m_1/5\equiv\frac{P_1/5-(P_0/5)q_1/q_0}{hq_0}\equiv\frac{(b-1)^2}{hb^3}=(1-h)^2=:a\pmod 5.$$
+
+This works if $P_1/5$ itself vanishes modulo 5. The two possible $a$ are 1 and 4. The wild case gives $T^5+5aT+5$, the split case gives $\mathbb Q_5$ and $R_4(-5a)$. For $a=4$ this is $R_4(5)$ since $-4$ is a fourth power at 5. The criterion is $v(P_0)=1$ for the wild case and $P_0\in25\mathbb Z_5$ for the split case.
+
+If $5\mid X$, write $h=5^{5r}u$, put $T=5^r V$ and divide by $5^{5r}$ to get $G=15\,5^{2r}V^7-35\,5^rV^6+21V^5-u$. Take $b\equiv u\pmod5$ a unit and $P(W)=G(b+W)$. Its reduction is $W^5$, and the heights at degrees $5,6,7$ are $0,r+1,2r+1$. The last edge has width two and gives two roots of value $-r-1/2$, hence original $T$ of value $-1/2$ and the common reciprocal quadratic. The five positive-or-zero roots form a monic factor $m$ reducing to $W^5$. Factoring $P=mQ$, the two negative roots and the leading coefficient of value $2r+1$ show $v(Q_0)=0$, $v(Q_1)\geq r+1$, $v(Q_2)=2r+1$. Thus $Q$ is integral and $Q_0\equiv1$ by reduction. The identity $G'=105V^4(5^rV-1)^2$ gives $m_1/5\equiv G'(b)/(5Q_0)\equiv1$. The same splitting step gives either $T^5+5T+5$ or $(\mathbb Q_5,R_4(-5))$ according as $v(G(b))=1$ or $G(b)\in25\mathbb Z_5$.
+
+## The prime three
+
+If $3\mid Z$, the vertices $(0,-7r),(7,1)$ of $F$ give the single tame field $R_7(3)$. If $3\mid X$ with $r\geq2$, the vertices $(0,5r),(5,1),(6,0),(7,1)$ give $(R_5(3),\mathbb Q_3,\mathbb Q_3)$. The tame models in both statements follow because odd powering permutes $\mathbb F_3^\times$.
+
+If $v(X)=1$, write $h=3^5u$ and use $T=3/V$, giving $f(V)=-uV^7+21V^2-105V+135$. Its vertices $(0,3),(1,1),(7,0)$ give a rational root $\beta$ of valuation 2 and a totally ramified sextic generated by $\alpha$ of valuation $1/6$. The identity $7f-Vf'=105(V-3)^2$ gives $v(f'(\alpha))=7/6$. Removing $-u(V-\beta)$ leaves $v(m_6'(\alpha))=1$, so the maximal discriminant exponent of this sextic is 6. The root equation gives
+
+$$u\alpha^6/3=7\alpha-35+45/\alpha\equiv1$$
+
+in its residue field. For $d=\pm1$ reducing to $u$, the unit $\alpha^6/(3d)$ has a square root $b\equiv1$, giving $s=\alpha^3/b$ with $s^2=3d$ inside the sextic. Over $E=\mathbb Q_3(s)$ the extension is totally ramified cubic, $\alpha$ a uniformizer. The tower formula for maximal discriminants gives relative discriminant $(s)^3$, since $E$ has discriminant exponent one and residue degree one. If $m(T)=T^3+c_2T^2+c_1T+c_0$ is the relative minimal polynomial, the relative discriminant says $(6v)(m'(\alpha))=3$. The terms $3\alpha^2,2c_2\alpha$ have values 8 and at least 4 respectively under $6v$, so $c_1/s$ is a unit. Choose the sign of $s$ so $c_1/s\equiv1$. The wild lemma over $E$ gives $T^3+sT+s$ because every residue unit has square one. The choice of sign is absorbed by the conjugation of the quadratic base. Eliminating $s=-T^3/(T+1)$ gives $T^6-3d(T+1)^2$, of degree six since the relative cubic is Eisenstein and contains $s$. This is accompanied by the rational factor.
+
+In the all-unit branch $h\equiv-1\pmod3$. The reciprocal $g$ reduces to $-V(V^2+1)^3$ and has a rational root of valuation one. Put $i^2=-1$ and $E=\mathbb Q_3(i)$, unramified with residue field $\mathbb F_9$. For $P(W)=g(i+W)$ one has $P_0=6+(35-h)i$ of valuation exactly one, by the residue independence of $1,i$. The reduction has a zero of exact order three, so the positive cluster is a totally ramified cubic over $E$. For any such root $w$ the complete field $\mathbb Q_3(i+w)$ contains $i$, by simple-root lifting of $U^2+1$ at $i+w$ and uniqueness in $E(w)$. Hence the one sextic and the rational root account for all seven embeddings. Write $P=h m q$, $m$ the monic positive cubic, $q$ monic reducing to $(W+i)(W-i)^3$. Then $q_0\equiv-1$, $q_1/q_0\equiv-i$, $hq_0\equiv1$. Put $\epsilon=(35-h)/3$. Using $P_1=7(5-h-6i)$, the constant and linear coefficient comparisons give
+
+$$d_0=m_0/3\equiv2+\epsilon i,\qquad d_1=m_1/3\equiv(\epsilon-1+i)-(2+\epsilon i)(-i)=2.$$
+
+The wild normal form over $E$ has label $a=2\bar d_0^{-6}=2\bar d_0^2$, choosing $\bar u=\bar d_0^{-3}$. Its three values for $\epsilon=0,1,2$ are $2,2i,i$. The last two give conjugate $\mathbb Q_3$ models. The cubic over $E$ is therefore defined by $T^3+6T+3$ or $T^3+3iT+3$.
+
+If $3\mid Y$, put $1-h=3^{3r}u$. The vertices $(0,3r),(3,0),(6,0),(7,1)$ of $F(1+S)$ give three roots with $v(S)=r$, three with $v(S)=0$, and one rational root with $v(S)=-1$. To split the middle cluster put $P(W)=F(2+W)$. The constant is $351+1-h\in27\mathbb Z_3$, the linear term is $1680W$, and the reduction is $W^3+W^6$. The Newton polygon, after removing $W$ if the constant is zero, gives positive-or-zero roots comprising a rational $\rho\in9\mathbb Z_3$ and two roots of valuation $1/2$. These are exactly the middle cluster because $S=1+W$ is a unit. The other four $W$ have values $0,0,0,-1$. Write $P=mQ$, $m$ the monic degree-three positive-or-zero cluster. The leading coefficient of $Q$ is 15, and each elementary symmetric product of its roots has value at least $-1$. Hence $Q$ is integral, $Q_0$ is a unit, and $Q\equiv1+W^3$. Since $m_0\in27\mathbb Z_3$, $m_1/3\equiv1680/(3Q_0)\equiv2$. The quadratic left after $\rho$ has constant divided by 3 congruent to 2, hence is $R_2(3)$ because $-2$ is a square unit at 3. This includes $h=352$.
+
+For the remaining three roots put $T=1+3^rV$, giving
+
+$$G(V)=15\,3^{4r}V^7+70\,3^{3r}V^6+126\,3^{2r}V^5+105\,3^rV^4+35V^3+u.$$
+
+Take a unit $b\equiv u\pmod3$ and write $P(W)=G(b+W)=mQ$ with $m$ the monic positive-or-zero cubic. These three roots have $V$ integral units reducing to $b$, since $G\equiv-V^3+u$; the four other $W$ have values $-r,-r,-r,-r-1$. The leading coefficient of $Q$ has value $4r+1$. Its constant has value zero and $v(Q_j)\geq jr$ for $1\leq j\leq3$, by the elementary symmetric products of these four roots. Thus $Q$ is integral with $Q_0\equiv-1$. As $G'=105V^2(1+3^rV)^4$, we obtain $m_1/3\equiv G'(b)/(3Q_0)\equiv1$. The splitting step gives either the wild cubic $T^3+3T+3$ if $v(G(b))=1$, or $(\mathbb Q_3,R_2(-3))$ if $G(b)\in9\mathbb Z_3$, including zero. These three degrees, the middle three and the outer rational factor account for all of $A_3$.
+
+## Presentations used in the programs
+
+`models.json` lists the full 26 products, including the two dyadic completions proved in the article. Its components have an unramified base generator $u$ followed by an Eisenstein generator $t$ or a trivial relative extension. The basis is $u^it^j$, $0\leq i<f$, $0\leq j<e$. The two cubic-over-unramified-quadratic models at 3 deserve explicit identifications. In the first take $i=-u$ with $u^2=-1$. In the second, $u^2+2u+2=0$, so $i=u+1$ satisfies $i^2=-1$. The relative polynomial is $t^3+12t^2+(18u+30)t+12u+3$. Here $d_0=4u+1$, $d_1=6u+10$. In its residue field $d_0\equiv i$, $d_1\equiv1$ and $i^{-6}=-1$. The wild normal form gives $t^3+6t+3$. Linear factors are trivial extensions. The nontrivial unramified binary models have defining polynomials $u^2+u+1$, $u^3+u+1$, $u^4+u+1$ modulo 2. The script `fields.py` checks residue irreducibility, relative Eisenstein divisibility, and the valuation of the trace determinant on every maximal basis. The resulting maximal discriminant exponents are $0$ at 2, $2,4,6$ at 3, $4,6$ at 5 and $5,7$ at 7. Exact identities used in the branch calculations can be replayed with `local_identities.py`.

@@ -1,0 +1,1207 @@
+{
+  "omitted": {
+    ".tools/downloads/pari-2.19.0.tar.gz": {
+      "bytes": 5508075,
+      "scope": "historical toolchain",
+      "sha256": "f317b9722eb5d9094a60303774f066f3a83e3ec1f170be8546c44d7583f30b6d"
+    },
+    ".tools/mamba-root/envs/beal-sage/lib/libgmp.so.10.5.0": {
+      "bytes": 749064,
+      "scope": "historical toolchain",
+      "sha256": "42d12c2b0a0178e4e452a1d21fc130d8dc521ec0c364c1025357e8e8902f2f8c"
+    },
+    ".tools/pari-2.19.0/bin/gp-2.19": {
+      "bytes": 117448,
+      "scope": "historical toolchain",
+      "sha256": "bb8d00cba663c09227001d2e195943a90b9bfebe4b2c6c4f68ef302049676c02"
+    },
+    ".tools/pari-2.19.0/lib/libpari-gmp-tls.so.2.19.0": {
+      "bytes": 14437376,
+      "scope": "historical toolchain",
+      "sha256": "e6d4886df269e19ff3973463fe05924c20c3ff0a3113adb0c542b0dff6590729"
+    },
+    ".tools/t271-pari-build/pari-2.19.0/COPYING": {
+      "bytes": 18092,
+      "scope": "historical toolchain",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "artifacts/m2/t137-third-sextic-nontorsion-v1/references/clark-torsion-integral-moduli-2004v2.pdf": {
+      "bytes": 228907,
+      "scope": "third-party bibliography",
+      "sha256": "d8ad73bb23bfedf16af6c20dcbd2268ee9ee95c7b2eee323861bc85e110eb103"
+    },
+    "artifacts/m2/t137-third-sextic-nontorsion-v1/references/milne-abelian-varieties.pdf": {
+      "bytes": 575091,
+      "scope": "third-party bibliography",
+      "sha256": "bffdf81c57c77420b5454b31270007989d12f332abea62424be15c424079fc7c"
+    },
+    "artifacts/m2/t137-third-sextic-nontorsion-v1/references/milne-jacobian-varieties.pdf": {
+      "bytes": 532382,
+      "scope": "third-party bibliography",
+      "sha256": "36c3f09c7462dbbd4ae1f8b81a02bd9ff84f03c5a346351d7d5d78fc3f173486"
+    },
+    "artifacts/m2/t163-first-sextic-five-parity-v1/sources/milne-algebraic-number-theory-2020.pdf": {
+      "bytes": 1296815,
+      "scope": "third-party bibliography",
+      "sha256": "24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847"
+    },
+    "artifacts/m2/t208-quartic-trace23-discs-v1/live-sources/siksek-explicit-chabauty-2013.pdf": {
+      "bytes": 1283703,
+      "scope": "third-party bibliography",
+      "sha256": "8aa0005e0674a42f266e536fdcb644a810df856ea9785301b51885fa28d85937"
+    },
+    "artifacts/m2/t240-genus3-boundary-census-v1/sources/Stacks-035E.html": {
+      "bytes": 36217,
+      "scope": "third-party bibliography",
+      "sha256": "20357ace07393c1fb4768b56283825c4eefb16c06abd8135350ac0e93dd91f44"
+    },
+    "artifacts/m2/t240-genus3-boundary-census-v1/sources/Stacks-09E3.html": {
+      "bytes": 40058,
+      "scope": "third-party bibliography",
+      "sha256": "c2c4b25576cbb893282e95eee882b9256a193cc5b3613a905bd3383946a2cde2"
+    },
+    "artifacts/m2/t240-genus3-boundary-census-v1/sources/Stacks-09E8.html": {
+      "bytes": 16700,
+      "scope": "third-party bibliography",
+      "sha256": "80a4d27bb638a5d23b5fe0b0f3c63c6c084443f2ad015eea4ae018e951e6145f"
+    },
+    "artifacts/m2/t240-genus3-boundary-census-v1/sources/Stacks-0BXX.html": {
+      "bytes": 31213,
+      "scope": "third-party bibliography",
+      "sha256": "07dec8a97847292618371f2ef7ac390b31a58e2f5d79d65c4742211fec24df91"
+    },
+    "artifacts/m2/t241-infinity-basepoints-v1/sources/Stacks-0B8Y.html": {
+      "bytes": 16233,
+      "scope": "third-party bibliography",
+      "sha256": "f638526b0b88f63225dd00d50c3013f0585ea1152bb7ff1ace3defc4d91afdbb"
+    },
+    "artifacts/m2/t241-infinity-basepoints-v1/sources/Stacks-0BXX.html": {
+      "bytes": 31213,
+      "scope": "third-party bibliography",
+      "sha256": "07dec8a97847292618371f2ef7ac390b31a58e2f5d79d65c4742211fec24df91"
+    },
+    "artifacts/m2/t244-ninefold-specialization-v1/sources/01XT.html": {
+      "bytes": 29661,
+      "scope": "third-party bibliography",
+      "sha256": "5de00d1c2631c43c32f5995529fe5e3a6b1156cc21c65a7497c8ca667c07938f"
+    },
+    "artifacts/m2/t244-ninefold-specialization-v1/sources/0B40.html": {
+      "bytes": 16960,
+      "scope": "third-party bibliography",
+      "sha256": "1e3640a8f9117774704740e83fb01a96db010d6a0ca03fc09089eea6220bb781"
+    },
+    "artifacts/m2/t244-ninefold-specialization-v1/sources/0BX5.html": {
+      "bytes": 16963,
+      "scope": "third-party bibliography",
+      "sha256": "1634a6edadbb19f62f10a3878e081d17b6d7c42e5185ce60962f510ecf54788a"
+    },
+    "artifacts/m2/t245-complete-bitangents-v1/sources/bps-author-draft.pdf": {
+      "bytes": 484563,
+      "scope": "third-party bibliography",
+      "sha256": "eda34465a9700527b58ab4ce52a116ee1376c5ac27227c32c72a28c00332594d"
+    },
+    "artifacts/m2/t245-complete-bitangents-v1/sources/bps-author-draft.txt": {
+      "bytes": 209508,
+      "scope": "third-party bibliography",
+      "sha256": "6d4eb5c8064f2e8b9df34cd6283d5d3b690f0008198118546e6b5d3b58a9e8a5"
+    },
+    "artifacts/m2/t245-complete-bitangents-v1/sources/bps-published.pdf": {
+      "bytes": 985180,
+      "scope": "third-party bibliography",
+      "sha256": "4b2adee1ad7416eb5eb676a976b0b5d3cbf3902aeb4dab7e33fb8cec19e1b558"
+    },
+    "artifacts/m2/t245-complete-bitangents-v1/sources/bps-published.txt": {
+      "bytes": 275230,
+      "scope": "third-party bibliography",
+      "sha256": "e04579fe3d40506f5b3ef3181d069b89dcd2bb006a1118ee2277e8031d7f57bf"
+    },
+    "artifacts/m2/t245-complete-bitangents-v1/sources/bruin-creutz-btrcode.m": {
+      "bytes": 109488,
+      "scope": "third-party bibliography",
+      "sha256": "3ac632e69af77938b681db24902fef9b2d9ae396f23514b436c7b9b480b1e369"
+    },
+    "artifacts/m2/t246-bitangent-factorization-v1/sources/milne-fields-galois-v510.pdf": {
+      "bytes": 1853550,
+      "scope": "third-party bibliography",
+      "sha256": "5c43ea0bf4ec190b819727fe720414a80e09f9e762533d08bad5b8a0b6de7273"
+    },
+    "artifacts/m2/t246-bitangent-factorization-v1/sources/milne-fields-galois-v510.txt": {
+      "bytes": 483006,
+      "scope": "third-party bibliography",
+      "sha256": "dc32800c69fa9be6d7f9314e7b758ce38b1c09fed62f83a80f104bc23c1b59f3"
+    },
+    "artifacts/m2/t246-bitangent-factorization-v1/sources/stacks-00GH.html": {
+      "bytes": 38860,
+      "scope": "third-party bibliography",
+      "sha256": "402c255f8f9ff28ba5a39ff9f99effc1e4bf245ae92a593760c11be924788f15"
+    },
+    "artifacts/m2/t247-absolute-field-model-v1/sources/milne-fields-galois-v510.pdf": {
+      "bytes": 1853550,
+      "scope": "third-party bibliography",
+      "sha256": "5c43ea0bf4ec190b819727fe720414a80e09f9e762533d08bad5b8a0b6de7273"
+    },
+    "artifacts/m2/t247-absolute-field-model-v1/sources/milne-fields-galois-v510.txt": {
+      "bytes": 483006,
+      "scope": "third-party bibliography",
+      "sha256": "dc32800c69fa9be6d7f9314e7b758ce38b1c09fed62f83a80f104bc23c1b59f3"
+    },
+    "artifacts/m2/t247-absolute-field-model-v1/sources/pari-users-2.17.0.pdf": {
+      "bytes": 2441954,
+      "scope": "third-party bibliography",
+      "sha256": "acd3d5e4dd329eac96e37bdc4d0cfb9a45bf7d15c3834692bab162344ba2a567"
+    },
+    "artifacts/m2/t247-absolute-field-model-v1/sources/pari-users-2.17.0.txt": {
+      "bytes": 1720651,
+      "scope": "third-party bibliography",
+      "sha256": "e56e4b347dc3b26dc7ab2c75c62e51e2d749944df78952cb6c30cff308d76540"
+    },
+    "artifacts/m2/t248-bitangent-ramification-v1/sources/bps-published.pdf": {
+      "bytes": 985178,
+      "scope": "third-party bibliography",
+      "sha256": "80d9d098a1f327ff615c73bc9648ea9f62b791ef41167bda83d1f39f7cf7d328"
+    },
+    "artifacts/m2/t248-bitangent-ramification-v1/sources/bps-published.txt": {
+      "bytes": 275232,
+      "scope": "third-party bibliography",
+      "sha256": "6336ae05149f8286a6f7d4654537d1f08a5a0c189b4ecee9bea4e61389a0b4c5"
+    },
+    "artifacts/m2/t248-bitangent-ramification-v1/sources/milne-abelian-varieties-2022.pdf": {
+      "bytes": 575091,
+      "scope": "third-party bibliography",
+      "sha256": "bffdf81c57c77420b5454b31270007989d12f332abea62424be15c424079fc7c"
+    },
+    "artifacts/m2/t248-bitangent-ramification-v1/sources/milne-abelian-varieties-2022.txt": {
+      "bytes": 153840,
+      "scope": "third-party bibliography",
+      "sha256": "6e4edf92934e7152d3045dfda606374c3a7561aafd632da04de1042f21df7e40"
+    },
+    "artifacts/m2/t248-bitangent-ramification-v1/sources/milne-algebraic-number-theory-3.08.pdf": {
+      "bytes": 1296815,
+      "scope": "third-party bibliography",
+      "sha256": "24b83c789a89f25aebffb3cbe4ae5ca29edd0075acc072de093d140770630847"
+    },
+    "artifacts/m2/t248-bitangent-ramification-v1/sources/milne-algebraic-number-theory-3.08.txt": {
+      "bytes": 470234,
+      "scope": "third-party bibliography",
+      "sha256": "1f72dd44459132a71dfeaaead20dcfc0ddf13decb750d1c0342672d37bbff47b"
+    },
+    "artifacts/m2/t250-canonical-zero-points-v1/sources/01XT.html": {
+      "bytes": 29661,
+      "scope": "third-party bibliography",
+      "sha256": "5de00d1c2631c43c32f5995529fe5e3a6b1156cc21c65a7497c8ca667c07938f"
+    },
+    "artifacts/m2/t250-canonical-zero-points-v1/sources/0AYQ.html": {
+      "bytes": 48335,
+      "scope": "third-party bibliography",
+      "sha256": "af06f10bef7e06ebf733e066148a84c2bbb3573cbbc40652ee22b05bdb8fd135"
+    },
+    "artifacts/m2/t262-fake-descent-kernel-v1/sources/TransGrp-PackageInfo.g": {
+      "bytes": 6632,
+      "scope": "third-party bibliography",
+      "sha256": "283b13cce0ce92ea8b4d3668ef6e8e5404a892c75b16b8c7406f98bbf79ef423"
+    },
+    "artifacts/m2/t262-fake-descent-kernel-v1/sources/chm-published.pdf": {
+      "bytes": 122178,
+      "scope": "third-party bibliography",
+      "sha256": "b946d81ee9cf5cc0ae394515d648c050bc35725f1500c563b69e10671b069c50"
+    },
+    "artifacts/m2/t262-fake-descent-kernel-v1/sources/chm-published.txt": {
+      "bytes": 30203,
+      "scope": "third-party bibliography",
+      "sha256": "0c9a23022af84f2726052fdcbd37ea4b895ad39aca27500dd8840e76201fa44c"
+    },
+    "artifacts/m2/t262-fake-descent-kernel-v1/sources/chm-table2-page7.png": {
+      "bytes": 263955,
+      "scope": "third-party bibliography",
+      "sha256": "7bd93ed3df923ca391651e3aae0ec35addc4fa4639e7ea5b23c793ae9b5f094a"
+    },
+    "artifacts/m2/t262-fake-descent-kernel-v1/sources/retrieval.json": {
+      "bytes": 5576,
+      "scope": "historical HTTP metadata",
+      "sha256": "8d1c06bc4b022993b92920fc5c708433eab70bd14c2dc798013f8b7ea45acc15"
+    },
+    "artifacts/m2/t265-four-prime-local-orders-v1/sources/baanen-chavarri-dahmen-2409.18030v2.pdf": {
+      "bytes": 885663,
+      "scope": "third-party bibliography",
+      "sha256": "ffab2988f44ea41658977ab879a3500593be5391e93760070a673b905ba606b9"
+    },
+    "artifacts/m2/t265-four-prime-local-orders-v1/sources/baanen-chavarri-dahmen-2409.18030v2.txt": {
+      "bytes": 134554,
+      "scope": "third-party bibliography",
+      "sha256": "785302cfee925612e99a9e9a3d1872eb88482797281931df3f5464ed8d3498fb"
+    },
+    "artifacts/m2/t265-four-prime-local-orders-v1/sources/pari-general-number-fields-stable.html": {
+      "bytes": 228548,
+      "scope": "third-party bibliography",
+      "sha256": "c2cd5e90f421803ddfb10bc9514dfd64dbb6d438246384ce0a8d26c553078fc4"
+    },
+    "artifacts/m2/t265-four-prime-local-orders-v1/sources/pari-nfbasis-excerpt.txt": {
+      "bytes": 6060,
+      "scope": "third-party bibliography",
+      "sha256": "012d5fd94c6127952c0bbf731c04e6444c38ab9c0bbf55529d69a5467485e962"
+    },
+    "artifacts/m2/t267-tame-good-reduction-v1/sources/flon-corps-modules-bonnes-places-2001.pdf": {
+      "bytes": 266915,
+      "scope": "third-party bibliography",
+      "sha256": "2a6335a02448fe2be914ee7e01ee3bc988d8bed43f3e4a3f5481d7de11d7def8"
+    },
+    "artifacts/m2/t268-octad-cohomology-v1/sources/milne-arithmetic-duality-2006.pdf": {
+      "bytes": 2136045,
+      "scope": "third-party bibliography",
+      "sha256": "2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31"
+    },
+    "artifacts/m2/t271-class2-v1/sources/bnfinit.txt": {
+      "bytes": 11470,
+      "scope": "historical toolchain documentation",
+      "sha256": "c1b1969ef29a97d75d968f355ad91bc15030cf68a33901b43e4b02ab9c84175f"
+    },
+    "artifacts/m2/t271-class2-v1/sources/bnfunits.txt": {
+      "bytes": 2518,
+      "scope": "historical toolchain documentation",
+      "sha256": "8687bcd0f01a50c908a2c8d52fbae46c30335585cfdad21346071ad5fbf70b08"
+    },
+    "artifacts/m2/t275-conic-local-pairing-v1/sources/creutz-relative-brauer-v2-2016.pdf": {
+      "bytes": 323754,
+      "scope": "third-party bibliography",
+      "sha256": "acf3706b2ec6fdc14572187d2c59a9c066a3cf6cfeca99653ca9a8627fe4c28e"
+    },
+    "artifacts/m2/t275-conic-local-pairing-v1/sources/creutz-relative-brauer-v2-2016.txt": {
+      "bytes": 69443,
+      "scope": "third-party bibliography",
+      "sha256": "8adc1f68fa3efa282a7b90c3104c151d0c95ef55df43f010cc9cee510a84ea7d"
+    },
+    "artifacts/m2/t305-unramified-kummer-detector-v1/sources/milne-adt2006-addenda-2025-10-26.pdf": {
+      "bytes": 193624,
+      "scope": "third-party bibliography",
+      "sha256": "2eff84551aa72ce16ae20554e46baf03494fa1130612875041905f9df34ea50c"
+    },
+    "artifacts/m2/t305-unramified-kummer-detector-v1/sources/milne-adt2006-addenda-2025-10-26.txt": {
+      "bytes": 27883,
+      "scope": "third-party bibliography",
+      "sha256": "6f7e4baedf8df8ed9e2b154a615d192313b0e980315f9871b53d0848b20fa546"
+    },
+    "artifacts/m2/t312-global-two-descent-defect-v1/sources/milne-adt-2006.pdf": {
+      "bytes": 2136045,
+      "scope": "third-party bibliography",
+      "sha256": "2c6195ec76a974f3f336c77cb71cc3845b018aad2d43136716b3477a3bc5fb31"
+    },
+    "artifacts/m2/t312-global-two-descent-defect-v1/sources/milne-adt-2006.txt": {
+      "bytes": 838849,
+      "scope": "third-party bibliography",
+      "sha256": "ffe4651bb749e7341d727451a0c67115bad3c3c4401708fd41422ed4781c87bc"
+    },
+    "artifacts/m2/t312-global-two-descent-defect-v1/sources/milne-adt-addenda-2025-10-26.pdf": {
+      "bytes": 193624,
+      "scope": "third-party bibliography",
+      "sha256": "2eff84551aa72ce16ae20554e46baf03494fa1130612875041905f9df34ea50c"
+    },
+    "artifacts/m2/t312-global-two-descent-defect-v1/sources/milne-adt-addenda-2025-10-26.txt": {
+      "bytes": 27883,
+      "scope": "third-party bibliography",
+      "sha256": "6f7e4baedf8df8ed9e2b154a615d192313b0e980315f9871b53d0848b20fa546"
+    },
+    "artifacts/m2/t312-global-two-descent-defect-v1/sources/milne-adt-author-page.html": {
+      "bytes": 5564,
+      "scope": "third-party bibliography",
+      "sha256": "dfc9b101f4f00eff07bde4d2d0bc6ff8c7b7c0839696984373eab474a740113f"
+    },
+    "artifacts/m2/t312-global-two-descent-defect-v1/sources/poonen-errata-2026-08-23.pdf": {
+      "bytes": 373788,
+      "scope": "third-party bibliography",
+      "sha256": "9f03ad5d6420656d2b952ed41a78cbc44eb6b2f952c273c5141c3c366780e76a"
+    },
+    "artifacts/m2/t312-global-two-descent-defect-v1/sources/poonen-errata-2026-08-23.txt": {
+      "bytes": 15060,
+      "scope": "third-party bibliography",
+      "sha256": "953024f30c9051899d3d529bb721197ba6ce68069aa72fefd01ea8cc894cdaa2"
+    },
+    "artifacts/m2/t312-global-two-descent-defect-v1/sources/poonen-rational-points-2017.pdf": {
+      "bytes": 2396833,
+      "scope": "third-party bibliography",
+      "sha256": "42e92ce4599420f6b72139e78cb9f5230e4bf81258c202e7cee4716887353579"
+    },
+    "artifacts/m2/t312-global-two-descent-defect-v1/sources/poonen-rational-points-2017.txt": {
+      "bytes": 1202555,
+      "scope": "third-party bibliography",
+      "sha256": "611bfbbe070dcd75028289c4a7989437435e6d0b15e0188912535aa5f7c1e147"
+    },
+    "artifacts/m2/t313-dyadic-point-counts-v1/sources/clark-torsion-integral-moduli-2004v2-selected-pages.txt": {
+      "bytes": 17569,
+      "scope": "third-party bibliography",
+      "sha256": "3b21dc9bba62b4dcfecc24f71f6701754d2516abcd4b9f60e7092b1c1cc8510f"
+    },
+    "artifacts/m2/t313-dyadic-point-counts-v1/sources/milne-abelian-varieties-selected-pages.txt": {
+      "bytes": 16734,
+      "scope": "third-party bibliography",
+      "sha256": "4c882efba2a1d9433f2ddcb8506c9642ec6bade9fe3954bfd4a53051c525286e"
+    },
+    "artifacts/m2/t313-dyadic-point-counts-v1/sources/milne-jacobian-varieties-selected-pages.txt": {
+      "bytes": 12247,
+      "scope": "third-party bibliography",
+      "sha256": "1d68a24b68ee5f1b0276c7f4a6611bf299dc7cc85be5c13c34abbeffa2793743"
+    },
+    "artifacts/m2/t314-cyclic-dyadic-jacobians-v1/sources/giangreco-2018v1.pdf": {
+      "bytes": 203407,
+      "scope": "third-party bibliography",
+      "sha256": "ddbd90cadb089fa9f83239224ed077c210e2853e72d4387174d22f5f50959b18"
+    },
+    "artifacts/m2/t314-cyclic-dyadic-jacobians-v1/sources/giangreco-2026.pdf": {
+      "bytes": 211649,
+      "scope": "third-party bibliography",
+      "sha256": "9a44577920936e817692e7764047ccab182bf3b911f62fcf1f3f8064e90d0e8c"
+    },
+    "artifacts/m2/t314-cyclic-dyadic-jacobians-v1/sources/marseglia-springer-2025.pdf": {
+      "bytes": 1710456,
+      "scope": "third-party bibliography",
+      "sha256": "ed3fe582b3af1c3fff0a25bb688404024f8282fb7e9a0312e6a7f4f07ccf7ea5"
+    },
+    "artifacts/m2/t316-riemann-roch-basis-v1/sources/milne-jv-selected-pages.txt": {
+      "bytes": 17358,
+      "scope": "third-party bibliography",
+      "sha256": "52fbe2531f23111b1832139a8df224db974761fc9703e14748e3aad5446ce09d"
+    },
+    "artifacts/m2/t316-riemann-roch-basis-v1/sources/stacks-0BS6.html": {
+      "bytes": 15445,
+      "scope": "third-party bibliography",
+      "sha256": "d0448d68e8ea3fc82a219cafabe26de3c9596fe71ad75da3b4ae048e8586c05d"
+    },
+    "artifacts/m2/t316-riemann-roch-basis-v1/sources/stacks-0BY6.html": {
+      "bytes": 18076,
+      "scope": "third-party bibliography",
+      "sha256": "929108c93be05cfdcf1df685f4264330126d8cf6ef2397c9984174339edbd9de"
+    },
+    "artifacts/m2/t316-riemann-roch-basis-v1/sources/stacks-0C1C.html": {
+      "bytes": 15744,
+      "scope": "third-party bibliography",
+      "sha256": "e3ddb2a1d6b359f052abd63d795fef4aaac598d0ac752600d2cb62e528719388"
+    },
+    "artifacts/m2/t316-riemann-roch-basis-v1/sources/stacks-0C1D.html": {
+      "bytes": 15392,
+      "scope": "third-party bibliography",
+      "sha256": "3b5915dcec9dcc75fdec39849dd01a47bee5a9a01016a939949d7ac9caf909d8"
+    },
+    "artifacts/m2/t319-integral-local-three-lift-v1/sources/stacks-01XS.html": {
+      "bytes": 40402,
+      "scope": "third-party bibliography",
+      "sha256": "4c788eac610da4c6b3800f3af54e028caccfd5ef877ac84184f8e23c8a372af3"
+    },
+    "artifacts/m2/t320-symmetric-divisor-reconstruction-v1/sources/stacks-02KH.html": {
+      "bytes": 23224,
+      "scope": "third-party bibliography",
+      "sha256": "9da5d88e9ba6915ffdea0b6191750eb65dcc108799c35dc54f4f9bad1fc29777"
+    },
+    "artifacts/m2/t320-symmetric-divisor-reconstruction-v1/sources/stacks-0B9D.html": {
+      "bytes": 15738,
+      "scope": "third-party bibliography",
+      "sha256": "7f109bc5f7c706737be194caef4d6dbf9dda1cfb918ffa21d51daf54200530ce"
+    },
+    "artifacts/m2/t320-symmetric-divisor-reconstruction-v1/sources/stacks-0BDM.html": {
+      "bytes": 29188,
+      "scope": "third-party bibliography",
+      "sha256": "2d5ef96387ec1902933c65ac961d90014f2e06c0afe49b14d7a41b599a48db2b"
+    },
+    "artifacts/m2/t322-paired-chabauty-certificate-lemma-v1/sources/balakrishnan-tuitman-1710.01673v4-selected-pages.txt": {
+      "bytes": 15401,
+      "scope": "third-party bibliography",
+      "sha256": "33f73f7dd4aac8b495d1a5de884181edc296410dca623b9e661d92648b8528eb"
+    },
+    "artifacts/m2/t322-paired-chabauty-certificate-lemma-v1/sources/balakrishnan-tuitman-1710.01673v4.pdf": {
+      "bytes": 300476,
+      "scope": "third-party bibliography",
+      "sha256": "7cb8b5b044847a7a0e4f56d4f7d8264f248a551f0adbfa47a9445b55eded5368"
+    },
+    "artifacts/m2/t322-paired-chabauty-certificate-lemma-v1/sources/milne-jacobian-varieties-2021-selected-pages.txt": {
+      "bytes": 27193,
+      "scope": "third-party bibliography",
+      "sha256": "4a27cf0952b109a5306e1f4980375cf06f440239cf4c9ac856cc5a5d251f0fb8"
+    },
+    "artifacts/m2/t322-paired-chabauty-certificate-lemma-v1/sources/siksek-explicit-chabauty-2013-selected-pages.txt": {
+      "bytes": 40935,
+      "scope": "third-party bibliography",
+      "sha256": "311e396bdc5b701c31273c3a7cde81f66a1e3859be28992ffea63eaf1be518ec"
+    },
+    "artifacts/m2/t323-prime29-class-arithmetic-v1/sources/khuri-makdisi-math0105182v3.pdf": {
+      "bytes": 344224,
+      "scope": "third-party bibliography",
+      "sha256": "159d37b94b6862deafe50bafe621ca4a6f1cd9c1e984ecaeaf6f76bd0634962a"
+    },
+    "artifacts/m2/t323-prime29-class-arithmetic-v1/sources/khuri-makdisi-math0105182v3.txt": {
+      "bytes": 94784,
+      "scope": "third-party bibliography",
+      "sha256": "7fc101f96070ebeb1d9afe8d8941bc6f48659e5f8cc824662d8fcbf4596953a6"
+    },
+    "artifacts/m2/t323-prime29-class-arithmetic-v1/sources/mascot-2020-ams-layout.pdf": {
+      "bytes": 517551,
+      "scope": "third-party bibliography",
+      "sha256": "2055ad654bda51f993e7de38b0fa7caf3c9ba39ce4b9903ad484df81eefa4c0a"
+    },
+    "artifacts/m2/t323-prime29-class-arithmetic-v1/sources/mascot-2020-ams-layout.txt": {
+      "bytes": 181491,
+      "scope": "third-party bibliography",
+      "sha256": "a9ff83edbc10e4c57e5c35907219bd8196a527c095196503bf2fe590b48dc89a"
+    },
+    "artifacts/m2/t323-prime29-class-arithmetic-v1/sources/stacks-02O5.html": {
+      "bytes": 20206,
+      "scope": "third-party bibliography",
+      "sha256": "4ae14d8c651b49563d4e75d7807c3be2fbb93317c594b372b768df0bb4e8c5c8"
+    },
+    "artifacts/m2/t323-prime29-class-arithmetic-v1/sources/stacks-0B9D.html": {
+      "bytes": 15738,
+      "scope": "third-party bibliography",
+      "sha256": "7f109bc5f7c706737be194caef4d6dbf9dda1cfb918ffa21d51daf54200530ce"
+    },
+    "artifacts/m2/t324-prime29-logarithms-v1/sources/stacks-01XT.html": {
+      "bytes": 29661,
+      "scope": "third-party bibliography",
+      "sha256": "5de00d1c2631c43c32f5995529fe5e3a6b1156cc21c65a7497c8ca667c07938f"
+    },
+    "artifacts/m2/t324-prime29-logarithms-v1/sources/stacks-06AA.html": {
+      "bytes": 15480,
+      "scope": "third-party bibliography",
+      "sha256": "ca43c0e009107dd0085501980144ee51743f9599b9e27c91125d1a14105bf213"
+    },
+    "artifacts/m2/t324-prime29-logarithms-v2/sources/stacks-01XT.html": {
+      "bytes": 29661,
+      "scope": "third-party bibliography",
+      "sha256": "5de00d1c2631c43c32f5995529fe5e3a6b1156cc21c65a7497c8ca667c07938f"
+    },
+    "artifacts/m2/t324-prime29-logarithms-v2/sources/stacks-06AA.html": {
+      "bytes": 15480,
+      "scope": "third-party bibliography",
+      "sha256": "ca43c0e009107dd0085501980144ee51743f9599b9e27c91125d1a14105bf213"
+    }
+  },
+  "sources": {
+    "artifacts/m2/t251-bitangent-evaluation-v1/checker.py": {
+      "blocks": [
+        {
+          "block": "raw = (root / path).read_bytes()\nrequire(len(raw) == pin[\"bytes\"] and sha(raw) == pin[\"sha256\"], \"whole pin: \" + path)",
+          "bytes_expr": "pin[\"bytes\"]",
+          "line": 373,
+          "path_expr": "root / path",
+          "sha_expr": "pin[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "fa233982442979a6674ae680a177dab561e02439e60352c345bfda7c87250faf"
+    },
+    "artifacts/m2/t252-bitangent-local-squareclasses-v1/checker.py": {
+      "blocks": [
+        {
+          "block": "raw = (root / path).read_bytes()\nrequire(len(raw) == pin[\"bytes\"] and sha(raw) == pin[\"sha256\"], \"whole pinned bytes: \" + path)",
+          "bytes_expr": "pin[\"bytes\"]",
+          "line": 530,
+          "path_expr": "root / path",
+          "sha_expr": "pin[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "b23b1d5a502d4b38d0b7749bf194520e3cf40975700c26632da211ec0a0d4ae5"
+    },
+    "artifacts/m2/t253-remaining-boundary-points-v1/checker.py": {
+      "blocks": [
+        {
+          "block": "raw = (root / rel).read_bytes()\nneed(len(raw) == pin[\"bytes\"] and digest(raw) == pin[\"sha256\"], \"entire pinned file: \" + rel)",
+          "bytes_expr": "pin[\"bytes\"]",
+          "line": 432,
+          "path_expr": "root / rel",
+          "sha_expr": "pin[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "3fc7fd237766bf4bba59be3f8c65eaa9c37f3ad5509bcb83d94cfd1040807166"
+    },
+    "artifacts/m2/t254-boundary-subgroup-images-v1/checker.py": {
+      "blocks": [
+        {
+          "block": "raw = (root / path).read_bytes()\nrequire(len(raw) == pin[\"bytes\"] and sha(raw) == pin[\"sha256\"], \"whole pinned file: \" + path)",
+          "bytes_expr": "pin[\"bytes\"]",
+          "line": 668,
+          "path_expr": "root / path",
+          "sha_expr": "pin[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "fea06cf15b36880528cedda7a2c0c297e49242f025eab15defba5cf5ed768039"
+    },
+    "artifacts/m2/t255-complete-local-characters-v1/checker.py": {
+      "blocks": [
+        {
+          "block": "raw = (root / path).read_bytes()\nrequire(len(raw) == pin[\"bytes\"] and sha(raw) == pin[\"sha256\"], \"whole pinned file: \" + path)",
+          "bytes_expr": "pin[\"bytes\"]",
+          "line": 604,
+          "path_expr": "root / path",
+          "sha_expr": "pin[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "0883651899b08a342b24d9fe5e48700b9d8755eee121a118d5ae268f9ed140eb"
+    },
+    "artifacts/m2/t256-boundary-canonical-line-v1/checker.py": {
+      "blocks": [
+        {
+          "block": "raw = (repo/pin['path']).read_bytes()\nneed(len(raw) == integer(pin['bytes']) and digest(raw) == pin['sha256'], 'whole input pin '+pin['path'])",
+          "bytes_expr": "pin[\"bytes\"]",
+          "line": 580,
+          "path_expr": "repo / pin['path']",
+          "sha_expr": "pin[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "7e4deb38bbc18b54a1fbf16443e5ba21ba4bc5be36350b8f77b794bc29e84e81"
+    },
+    "artifacts/m2/t259-global-scalar-candidates-v1/check.py": {
+      "blocks": [
+        {
+          "block": "raw = (repository / name).read_bytes()\nrequire(len(raw) == pin[\"bytes\"] and digest(raw) == pin[\"sha256\"], \"whole pinned bytes: \" + name)",
+          "bytes_expr": "pin[\"bytes\"]",
+          "line": 105,
+          "path_expr": "repository / name",
+          "sha_expr": "pin[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "184f29e07bfdbe7e4d076ba0484a2f31c853dbf1b06952ee517ff55fc5184daf"
+    },
+    "artifacts/m2/t262-fake-descent-kernel-v1/check.py": {
+      "blocks": [
+        {
+          "block": "content = (root / relative).read_bytes()\nrequire(len(content) == pin[\"bytes\"] and sha(content) == pin[\"sha256\"], \"input pin bytes/hash\")",
+          "bytes_expr": "pin[\"bytes\"]",
+          "line": 718,
+          "path_expr": "root / relative",
+          "sha_expr": "pin[\"sha256\"]",
+          "skip_locals": [
+            "content"
+          ]
+        }
+      ],
+      "sha256": "94fd7b0208332e133e10e26c7f621898bf1d5d9b32d1df9f06a0353442aa93e9"
+    },
+    "artifacts/m2/t265-four-prime-local-orders-v1/check.py": {
+      "blocks": [
+        {
+          "block": "content = (root / name).read_bytes()\nrequire(len(content) == pin[\"bytes\"] and sha(content) == pin[\"sha256\"], \"whole pin bytes/hash\")",
+          "bytes_expr": "pin[\"bytes\"]",
+          "line": 599,
+          "path_expr": "root / name",
+          "sha_expr": "pin[\"sha256\"]",
+          "skip_locals": [
+            "content"
+          ]
+        }
+      ],
+      "sha256": "6d1796d47745caf30d988fc009471215cd000328d3c48ee131bf5daff4684483"
+    },
+    "artifacts/m2/t266-global-integral-basis-v1/check.py": {
+      "blocks": [
+        {
+          "block": "raw = (root / name).read_bytes()\nrequire(len(raw) == pin[\"bytes\"] and sha(raw) == pin[\"sha256\"], \"whole pin length/hash\")",
+          "bytes_expr": "pin[\"bytes\"]",
+          "line": 334,
+          "path_expr": "root / name",
+          "sha_expr": "pin[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "856154772e9f99b2c7047823a517de693a089a4c72bce0cd335cb925d01ed54b"
+    },
+    "artifacts/m2/t269-actual-octad-fields-v1/check.py": {
+      "blocks": [
+        {
+          "block": "raw = (root / name).read_bytes()\nexact(len(raw), integer(pin[\"bytes\"], 0))\nexact(sha(raw), pin[\"sha256\"], \"whole pin SHA256\")",
+          "bytes_expr": "pin[\"bytes\"]",
+          "line": 438,
+          "path_expr": "root / name",
+          "sha_expr": "pin[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "9419e7c6c11c029049e763d87bd105740947970693e621d5afd144e6b3eefafb"
+    },
+    "artifacts/m2/t270-octad-order-v1/check.py": {
+      "blocks": [
+        {
+          "block": "raw = (root / name).read_bytes()\nrequire(len(raw) == pin[\"bytes\"] and sha(raw) == pin[\"sha256\"], \"whole pin bytes/hash\")",
+          "bytes_expr": "pin[\"bytes\"]",
+          "line": 751,
+          "path_expr": "root / name",
+          "sha_expr": "pin[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "5da497b6bcb7f97af174653a996b9f8b839bf07f0859532e86923fd5af1afa7f"
+    },
+    "artifacts/m2/t271-class2-v1/check.py": {
+      "blocks": [
+        {
+          "block": "data = path.read_bytes()\nrequire(digest(data) == sha, \"file digest: \" + str(path))\nrequire(length is None or len(data) == length, \"file length: \" + str(path))",
+          "bytes_expr": "length",
+          "line": 507,
+          "path_expr": "path",
+          "sha_expr": "sha",
+          "skip_locals": [
+            "data"
+          ]
+        }
+      ],
+      "sha256": "496e75d4dcda6952f682574c55258bc50acdf345802ebff58a595750a8b46f75"
+    },
+    "artifacts/m2/t272-supported-squareclasses-v1/check.py": {
+      "blocks": [
+        {
+          "block": "raw = path.read_bytes()\nrequire(digest(raw) == sha, \"file digest: \" + str(path))\nrequire(count is None or len(raw) == count, \"file bytes: \" + str(path))",
+          "bytes_expr": "count",
+          "line": 379,
+          "path_expr": "path",
+          "sha_expr": "sha",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "9c953e09bcfec37e0e12d6b090e8ede3e1892d23acf2ff396cb2407c3fc65f01"
+    },
+    "artifacts/m2/t273-ground-norm-v1/check.py": {
+      "blocks": [
+        {
+          "block": "raw = path.read_bytes()\nrequire(digest(raw) == sha, \"file digest \" + str(path))\nrequire(count is None or len(raw) == count, \"file bytes \" + str(path))",
+          "bytes_expr": "count",
+          "line": 666,
+          "path_expr": "path",
+          "sha_expr": "sha",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "db5f845d7175157cbba7ecbf638990e0b61e069ba5ec9caac9ef6e83bdfa28ea"
+    },
+    "artifacts/m2/t275-conic-local-pairing-v1/check.py": {
+      "blocks": [
+        {
+          "block": "raw = path.read_bytes()\nrequire(digest(raw) == sha, \"file hash \" + str(path))\nrequire(size is None or len(raw) == size, \"file bytes \" + str(path))",
+          "bytes_expr": "size",
+          "line": 500,
+          "path_expr": "path",
+          "sha_expr": "sha",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "925e8a2f3fb1efb071a5fbb47084b2927c9d7614f9f4dc4bdc640500f6515f75"
+    },
+    "artifacts/m2/t276-dyadic-pairing-v2/check.py": {
+      "blocks": [
+        {
+          "block": "raw = path.read_bytes()\nrequire(digest(raw) == sha, \"file hash \" + str(path))\nrequire(size is None or len(raw) == size, \"file bytes \" + str(path))",
+          "bytes_expr": "size",
+          "line": 540,
+          "path_expr": "path",
+          "sha_expr": "sha",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "1bb08ed9f64368e5f0f274646ae344b53cb8362410382a7c1e93b69e04599b14"
+    },
+    "artifacts/m2/t277-odd-kernel-pairing-v1/check.py": {
+      "blocks": [
+        {
+          "block": "data = path.read_bytes()\nrequire(len(data) == size and digest(data) == checksum, \"pin bytes/hash: \" + name)",
+          "bytes_expr": "size",
+          "line": 145,
+          "path_expr": "path",
+          "sha_expr": "checksum",
+          "skip_locals": [
+            "data"
+          ]
+        }
+      ],
+      "sha256": "b9b3694cdace87d28ccd7e8a0fe57039bda5053c00c61626d3ba0b00cfb940c3"
+    },
+    "artifacts/m2/t278-dyadic-kernel-pairing-v2/check.py": {
+      "blocks": [
+        {
+          "block": "data = path.read_bytes()\nrequire(len(data) == size and digest(data) == checksum, \"pin bytes/hash: \" + name)",
+          "bytes_expr": "size",
+          "line": 146,
+          "path_expr": "path",
+          "sha_expr": "checksum",
+          "skip_locals": [
+            "data"
+          ]
+        }
+      ],
+      "sha256": "941e2d5c694e54699b53221782b414b101a5adb289eb63d50db91ff5fbec3a05"
+    },
+    "artifacts/m2/t279-common-isotropic-v1/check.py": {
+      "blocks": [
+        {
+          "block": "data = path.read_bytes()\nrequire(len(data) == size and digest(data) == checksum, \"pin bytes/hash: \" + name)",
+          "bytes_expr": "size",
+          "line": 127,
+          "path_expr": "path",
+          "sha_expr": "checksum",
+          "skip_locals": [
+            "data"
+          ]
+        }
+      ],
+      "sha256": "d4e99d6d25f42558b7599f680eabf6cd10cff1202f4616163bef8a269c136548"
+    },
+    "artifacts/m2/t280-boundary-characters-v1/check.py": {
+      "blocks": [
+        {
+          "block": "data = path.read_bytes()\nrequire(len(data) == size and digest(data) == checksum, \"pin bytes/hash: \" + name)",
+          "bytes_expr": "size",
+          "line": 111,
+          "path_expr": "path",
+          "sha_expr": "checksum",
+          "skip_locals": [
+            "data"
+          ]
+        }
+      ],
+      "sha256": "de43cf440f3b1ff7a626ebdd74f9c9b4f24d621406dc1e4ae75e44750bc4f09a"
+    },
+    "artifacts/m2/t281-local3-boundary-image-v2/check.py": {
+      "blocks": [
+        {
+          "block": "data = target.read_bytes()\nrequire(len(data) == size and digest(data) == checksum, \"whole pinned bytes: \" + name)",
+          "bytes_expr": "size",
+          "line": 669,
+          "path_expr": "target",
+          "sha_expr": "checksum",
+          "skip_locals": [
+            "data"
+          ]
+        }
+      ],
+      "sha256": "2bd1901021ebe2d479d6f92c5683c9706bd81a7d24bdee9800a5b0de1ff1083f"
+    },
+    "artifacts/m2/t282-quadratic-incidence-v3/check.py": {
+      "blocks": [
+        {
+          "block": "data = target.read_bytes()\nrequire(len(data) == size and digest(data) == checksum, \"whole pinned bytes: \" + name)",
+          "bytes_expr": "size",
+          "line": 514,
+          "path_expr": "target",
+          "sha_expr": "checksum",
+          "skip_locals": [
+            "data"
+          ]
+        }
+      ],
+      "sha256": "b6592d5a881564ded76f050d2116b220a1841e4549b3b221ed1affdd93fb30c0"
+    },
+    "artifacts/m2/t284-local7-kernel-image-v2/check.py": {
+      "blocks": [
+        {
+          "block": "data = target.read_bytes()\nrequire(len(data) == size and digest(data) == checksum, \"whole pinned bytes: \" + name)",
+          "bytes_expr": "size",
+          "line": 484,
+          "path_expr": "target",
+          "sha_expr": "checksum",
+          "skip_locals": [
+            "data"
+          ]
+        }
+      ],
+      "sha256": "1ef1bcf355c29ff5fca38cc51dac9aabbf6d2123dce16c13af90b35a9208b4cc"
+    },
+    "artifacts/m2/t285-local7-image-dimension-v1/check.py": {
+      "blocks": [
+        {
+          "block": "data = target.read_bytes()\nrequire(len(data) == size and digest(data) == checksum,\"whole pinned file: \"+name)",
+          "bytes_expr": "size",
+          "line": 181,
+          "path_expr": "target",
+          "sha_expr": "checksum",
+          "skip_locals": [
+            "data"
+          ]
+        }
+      ],
+      "sha256": "c475b1372d049061822a4dc079c63a3ee8db5e34301c8af1362692dbb010d3d6"
+    },
+    "artifacts/m2/t286-local7-common-characters-v1/check.py": {
+      "blocks": [
+        {
+          "block": "sha, length = hashlib.sha256(), 0\nwith path.open('rb') as stream:\n    for chunk in iter(lambda: stream.read(1024*1024), b''):\n        sha.update(chunk); length += len(chunk)\nrequire(length == size and sha.hexdigest() == checksum, 'entire pinned file: ' + name)",
+          "bytes_expr": "size",
+          "line": 608,
+          "path_expr": "path",
+          "sha_expr": "checksum",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "c37f08ef1c63e8047a79248626b55c1b2d0dd9e93a1affbb51df51b197d86068"
+    },
+    "artifacts/m2/t287-local5-kernel-image-v1/check.py": {
+      "blocks": [
+        {
+          "block": "data = target.read_bytes()\nrequire(len(data) == size and digest(data) == checksum, \"whole pinned bytes: \" + name)",
+          "bytes_expr": "size",
+          "line": 482,
+          "path_expr": "target",
+          "sha_expr": "checksum",
+          "skip_locals": [
+            "data"
+          ]
+        }
+      ],
+      "sha256": "b3568edbb83f4a0d494af12337fd1dc4ac53b6582fc66014a8a533266fc741bd"
+    },
+    "artifacts/m2/t288-dyadic-common-characters-v1/check.py": {
+      "blocks": [
+        {
+          "block": "require(path.stat().st_size == size, 'whole pinned byte count: ' + name)\nwith path.open('rb') as stream:\n    actual_hash = hashlib.file_digest(stream, 'sha256').hexdigest()\nrequire(actual_hash == sha, 'whole pinned digest: ' + name)",
+          "bytes_expr": "size",
+          "line": 140,
+          "path_expr": "path",
+          "sha_expr": "sha",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "879a5561b20e586a8f8b7b7d74265a3b79b00773b8ed92fbdf900f575b42f6a2"
+    },
+    "artifacts/m2/t290-dyadic-full-image-v1/checker-engine.py": {
+      "blocks": [
+        {
+          "block": "data = target.read_bytes()\nrequire(len(data) == size and digest(data) == checksum, \"whole pinned bytes: \" + name)",
+          "bytes_expr": "size",
+          "line": 444,
+          "path_expr": "target",
+          "sha_expr": "checksum",
+          "skip_locals": [
+            "data"
+          ]
+        }
+      ],
+      "sha256": "eccc7562bdc34ea47733ef9b73244cc64ef09f156d8c4c8d5ec66021d5cf14c6"
+    },
+    "artifacts/m2/t291-dyadic-image-dimension-v1/checker-engine.py": {
+      "blocks": [
+        {
+          "block": "data = target.read_bytes()\nrequire(len(data) == size and digest(data) == checksum,\"whole pinned file: \"+name)",
+          "bytes_expr": "size",
+          "line": 161,
+          "path_expr": "target",
+          "sha_expr": "checksum",
+          "skip_locals": [
+            "data"
+          ]
+        }
+      ],
+      "sha256": "65e22eaf74a0a10d3a382e22e25b1d1eb26b7d1560ca4ade7b456e407b7dd02e"
+    },
+    "artifacts/m2/t292-dyadic-known-boundary-kernel-v1/checker-engine.py": {
+      "blocks": [
+        {
+          "block": "require(path.stat().st_size == size, 'whole pinned byte count: ' + name)\nwith path.open('rb') as stream:\n    actual_hash = hashlib.file_digest(stream, 'sha256').hexdigest()\nrequire(actual_hash == sha, 'whole pinned digest: ' + name)",
+          "bytes_expr": "size",
+          "line": 113,
+          "path_expr": "path",
+          "sha_expr": "sha",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "89e3e48987467e6578f8f0a28d7b62d2ed6f1ce1dab57936d244ee827a5c50cf"
+    },
+    "artifacts/m2/t293-local7-known-boundary-kernel-v1/check.py": {
+      "blocks": [
+        {
+          "block": "require(path.stat().st_size == size, 'whole pinned byte count: ' + name)\nwith path.open('rb') as stream:\n    actual_hash = hashlib.file_digest(stream, 'sha256').hexdigest()\nrequire(actual_hash == sha, 'whole pinned digest: ' + name)",
+          "bytes_expr": "size",
+          "line": 119,
+          "path_expr": "path",
+          "sha_expr": "sha",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "7b518952dfeb18b11d8e6e3d3ce72f005fd76281fcbfc9a67c0f81881423af87"
+    },
+    "artifacts/m2/t295-dyadic-boundary-containment-v1/check.py": {
+      "blocks": [
+        {
+          "block": "require(path.stat().st_size == size, 'whole pinned byte count: ' + name)\nwith path.open('rb') as stream:\n    actual_hash = hashlib.file_digest(stream, 'sha256').hexdigest()\nrequire(actual_hash == sha, 'whole pinned digest: ' + name)",
+          "bytes_expr": "size",
+          "line": 109,
+          "path_expr": "path",
+          "sha_expr": "sha",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "074c717fc17c074cd19bde972aaf472a0152643932ae6bc064e4ea4f79f7098b"
+    },
+    "artifacts/m2/t297-fourspace-augmented-image-v1/check.py": {
+      "blocks": [
+        {
+          "block": "require(path.stat().st_size == size, 'whole pinned byte count: ' + name)\nwith path.open('rb') as stream:\n    actual_hash = hashlib.file_digest(stream, 'sha256').hexdigest()\nrequire(actual_hash == sha, 'whole pinned digest: ' + name)",
+          "bytes_expr": "size",
+          "line": 99,
+          "path_expr": "path",
+          "sha_expr": "sha",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "e289555984be5d48ccd0a5acbcfa8d66b6dad9dd8f1c1ae99ee4d22fad4865f5"
+    },
+    "artifacts/m2/t298-two4-boundary-cross-orthogonality-v1/check.py": {
+      "blocks": [
+        {
+          "block": "require(path.stat().st_size == size, 'whole pinned byte count: '+name)\nwith path.open('rb') as stream:\n    actual_hash = hashlib.file_digest(stream, 'sha256').hexdigest()\nrequire(actual_hash == sha, 'whole pinned digest: '+name)",
+          "bytes_expr": "size",
+          "line": 290,
+          "path_expr": "path",
+          "sha_expr": "sha",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "041c9e81698a6121c309588b0c40ef6e965dbc4e701b12206652a32cece6a3f0"
+    },
+    "artifacts/m2/t299-single8-simultaneous-lifts-v1/check.py": {
+      "blocks": [
+        {
+          "block": "require(path.stat().st_size == size, 'whole pinned byte count: '+name)\nwith path.open('rb') as stream:\n    actual_hash = hashlib.file_digest(stream, 'sha256').hexdigest()\nrequire(actual_hash == sha, 'whole pinned digest: '+name)",
+          "bytes_expr": "size",
+          "line": 277,
+          "path_expr": "path",
+          "sha_expr": "sha",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "79e404477ea42306d72a06f3c23489907f8b1a3c07ed679bc56fe6c453aec073"
+    },
+    "artifacts/m2/t301-two4-local-witness-v2/check.py": {
+      "blocks": [
+        {
+          "block": "require(path.stat().st_size == size, 'whole pinned byte count: '+name)\nwith path.open('rb') as stream:\n    actual_hash = hashlib.file_digest(stream, 'sha256').hexdigest()\nrequire(actual_hash == sha, 'whole pinned digest: '+name)",
+          "bytes_expr": "size",
+          "line": 767,
+          "path_expr": "path",
+          "sha_expr": "sha",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "743df8c8f7e6e3df1d45ce7f4324d040513956dd168f691a0a10202bbb943e7c"
+    },
+    "artifacts/m2/t306-dyadic-smooth-model-v1/check.py": {
+      "blocks": [
+        {
+          "block": "typed_equal(row, file_binding(target, path), \"input pin\")",
+          "bytes_expr": "row[\"bytes\"]",
+          "line": 339,
+          "path_expr": "target",
+          "sha_expr": "row[\"sha256\"]",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "a7c078095c82b664394a6d63d11c3d5cf799f75f5299fea8d9d651638644fed2"
+    },
+    "artifacts/m2/t307-three-local-planes-v1/check.py": {
+      "blocks": [
+        {
+          "block": "typed_equal(pin, binding(target, path), \"complete pinned file\")",
+          "bytes_expr": "pin[\"bytes\"]",
+          "line": 480,
+          "path_expr": "target",
+          "sha_expr": "pin[\"sha256\"]",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "0216dc20da9f8247e6b31f5d07044f70b4f21326f7d2a55af7b7055bb4575073"
+    },
+    "artifacts/m2/t309-local5-polar-cup-v1/check.py": {
+      "blocks": [
+        {
+          "block": "typed_equal(r,file_binding(safe_path(root,name),name),'whole input pin')",
+          "bytes_expr": "r[\"bytes\"]",
+          "line": 350,
+          "path_expr": "safe_path(root, name)",
+          "sha_expr": "r[\"sha256\"]",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "ee2f61df753024bb788f87c0e272408a0e328ecba8d1ed79ddf5b1aaa0710b3b"
+    },
+    "artifacts/m2/t309-local5-polar-cup-v1/native.py": {
+      "blocks": [
+        {
+          "block": "need(p.is_file() and p.stat().st_size == integer(row['bytes']), 'binding bytes')\nneed(digest(p) == row['sha256'], 'binding digest: '+row['path'])",
+          "bytes_expr": "row[\"bytes\"]",
+          "line": 115,
+          "path_expr": "p",
+          "sha_expr": "row[\"sha256\"]",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "a589c638e0d0e001e5bff8a4157016de96ba42a9b52890b76a927570b6eaa9c9"
+    },
+    "artifacts/m2/t310-local7-new-image-v1/check.py": {
+      "blocks": [
+        {
+          "block": "typed_equal(row,file_binding(safe_path(root,name),name),'entire declared pin bytes')",
+          "bytes_expr": "row[\"bytes\"]",
+          "line": 779,
+          "path_expr": "safe_path(root, name)",
+          "sha_expr": "row[\"sha256\"]",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "ed0623f0fc0a028cc8e86f3e7acd71ff30b1c248b865a2a2760c7aec436524fe"
+    },
+    "artifacts/m2/t310-local7-new-image-v1/native.py": {
+      "blocks": [
+        {
+          "block": "need(p.is_file() and p.stat().st_size == integer(row['bytes']), 'binding bytes')\nneed(digest(p) == row['sha256'], 'binding digest: '+row['path'])",
+          "bytes_expr": "row[\"bytes\"]",
+          "line": 119,
+          "path_expr": "p",
+          "sha_expr": "row[\"sha256\"]",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "1c27dbf5869a8e9788699bb7d5e626b199edac5717a27151d6cd196d9a30267e"
+    },
+    "artifacts/m2/t311-single8-fixed-image-v1/check.py": {
+      "blocks": [
+        {
+          "block": "safe_path(root,name);typed_equal(row,binding(root,name),'entire declared input bytes')",
+          "bytes_expr": "row[\"bytes\"]",
+          "line": 1046,
+          "path_expr": "safe_path(root, name)",
+          "sha_expr": "row[\"sha256\"]",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "c4ffbc68209b443ba0f94dd4f7d2597b8f209c8f45a4d016646dce9e055d555c"
+    },
+    "artifacts/m2/t311-single8-fixed-image-v1/native.py": {
+      "blocks": [
+        {
+          "block": "need(path.stat().st_size == row[\"bytes\"] and sha(path) == row[\"sha256\"], \"changed whole pin: \" + name)",
+          "bytes_expr": "row[\"bytes\"]",
+          "line": 112,
+          "path_expr": "path",
+          "sha_expr": "row[\"sha256\"]",
+          "skip_locals": []
+        }
+      ],
+      "sha256": "21a891541e12004d07dd006bc79ffd458a6a545c2b04361d8b8d6b106e3b622c"
+    },
+    "artifacts/m2/t323-prime29-class-arithmetic-v1/checker.py": {
+      "blocks": [
+        {
+          "block": "raw = path_inside(root,record[\"path\"]).read_bytes()\nneed(len(raw) == record[\"bytes\"] and digest(raw) == record[\"sha256\"],\"whole source byte binding: \"+record[\"path\"])",
+          "bytes_expr": "record[\"bytes\"]",
+          "line": 597,
+          "path_expr": "path_inside(root, record['path'])",
+          "sha_expr": "record[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "04b8cd751763eef810c8c957b322942e9fcb070eaf2d226c425154457edeeec3"
+    },
+    "artifacts/m2/t323-prime29-class-arithmetic-v1/producer.py": {
+      "blocks": [
+        {
+          "block": "raw = Path(binding['path']).read_bytes()\nrequire(len(raw) == strict_int(binding['bytes']) and digest(raw) == binding['sha256'],\n        'whole bound source bytes: '+binding['path'])",
+          "bytes_expr": "binding[\"bytes\"]",
+          "line": 310,
+          "path_expr": "Path(binding['path'])",
+          "sha_expr": "binding[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "b10fb8554ceecbac16edad8380fde6f70fb5c733c21eda61aa8094ee7cd63731"
+    },
+    "artifacts/m2/t324-prime29-logarithms-v2/checker.py": {
+      "blocks": [
+        {
+          "block": "raw=path_inside(root,record[\"path\"]).read_bytes()\nneed(len(raw)==record[\"bytes\"] and digest(raw)==record[\"sha256\"],\"entire source bytes: \"+record[\"path\"])",
+          "bytes_expr": "record[\"bytes\"]",
+          "line": 923,
+          "path_expr": "path_inside(root, record['path'])",
+          "sha_expr": "record[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "34569ff8ce8d7ff3147be6dbac65df0ba41a3dec5215a6b13f780bde887bf5e6"
+    },
+    "artifacts/m2/t324-prime29-logarithms-v2/producer.py": {
+      "blocks": [
+        {
+          "block": "raw = Path(binding['path']).read_bytes()\nrequire(len(raw) == strict_int(binding['bytes']) and digest(raw) == binding['sha256'],\n        'whole bound source bytes: '+binding['path'])",
+          "bytes_expr": "binding[\"bytes\"]",
+          "line": 652,
+          "path_expr": "Path(binding['path'])",
+          "sha_expr": "binding[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "a0f60aba30e1190272e2d95f1f28f6573b01e1cc8547a3b0826118c4d9c8405c"
+    },
+    "artifacts/m2/t327-rational-t-paired-cover-v1/checker.py": {
+      "blocks": [
+        {
+          "block": "raw=path_inside(root,record[\"path\"]).read_bytes()\nneed(len(raw)==record[\"bytes\"] and digest(raw)==record[\"sha256\"],\"entire source bytes: \"+record[\"path\"])",
+          "bytes_expr": "record[\"bytes\"]",
+          "line": 844,
+          "path_expr": "path_inside(root, record['path'])",
+          "sha_expr": "record[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "760b5db313f9d421656da70297d8780e58c3c34490ebece7c203567f20dce910"
+    },
+    "artifacts/m2/t327-rational-t-paired-cover-v1/producer.py": {
+      "blocks": [
+        {
+          "block": "raw = Path(binding['path']).read_bytes()\nrequire(len(raw) == strict_int(binding['bytes']) and digest(raw) == binding['sha256'],\n        'whole bound source bytes: '+binding['path'])",
+          "bytes_expr": "binding[\"bytes\"]",
+          "line": 664,
+          "path_expr": "Path(binding['path'])",
+          "sha_expr": "binding[\"sha256\"]",
+          "skip_locals": [
+            "raw"
+          ]
+        }
+      ],
+      "sha256": "87c4bdd2a629c8ce58205fac80e5620becfb1fde1f9067efc7e56e7178b45f92"
+    }
+  }
+}

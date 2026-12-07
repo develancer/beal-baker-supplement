@@ -1,0 +1,25 @@
+{
+  "b_max": 108495,
+  "carrier_labeled_overcover": 221785800,
+  "divisors": 1492,
+  "excluded_counts": {
+    "omitted_minimum_support": 104,
+    "omitted_modulo_31": 5134,
+    "unit_modulo_30": 28932
+  },
+  "global_product_cap": 33247195557532701648711783402383255,
+  "height_lower_exclusive": 95780971304118053647396689196894323976171195136475136,
+  "height_upper_inclusive": 24519928653854221733733552434404946937899825954937634816,
+  "omitted_residues_modulo_31": [
+    10,
+    21
+  ],
+  "pivots": 74325,
+  "q": 4927,
+  "quota_frequency": {
+    "6": 12398,
+    "7": 61927
+  },
+  "support_minimum": 22,
+  "uniform_cutoff": 113
+}

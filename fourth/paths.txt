@@ -1,0 +1,15 @@
+# Historical paths in the development repository, recorded for provenance.
+# See README.md for the runnable supplement files.
+artifacts/m2/t940-fourth-cube-eleventh/fields/models.py
+artifacts/m2/t940-fourth-cube-eleventh/fields/verify_witnesses.py
+artifacts/m2/t940-fourth-cube-eleventh/source/replay.py
+artifacts/m2/t940-fourth-cube-eleventh/source/check.py
+artifacts/m2/t1104-mixed-radicals/thirtytwo/cutoffs.py
+artifacts/m2/t1120-squarefree-radical-24/fourth-cube-cartans/audit.py
+artifacts/m2/t1120-squarefree-radical-24/three-base-frobenius-support/check.py
+artifacts/m2/t1121-eleven-scalar-masks/check.gp
+artifacts/m2/t1123-eleven-signed-extension/wheel.cpp
+artifacts/m2/t1174-baker-residual-inputs/fourth/bound.py
+artifacts/m2/t1174-baker-residual-inputs/fourth/c2_crt.py
+artifacts/m2/t1175-baker-high-carriers/b-fourth/check.py
+artifacts/m2/t1175-baker-high-carriers/b-fourth/isogeny.gp

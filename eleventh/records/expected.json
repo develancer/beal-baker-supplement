@@ -1,0 +1,106 @@
+{
+  "1-25": {
+    "pivots": 144631,
+    "divisors": 2529,
+    "aggregate": {
+      "coprime": 649433646,
+      "labels": 731543598,
+      "negative": 26171870,
+      "positive": 26176160,
+      "root_classes": 654958711,
+      "witnessed": 0
+    },
+    "height_upper_exponent": 210
+  },
+  "1-26": {
+    "pivots": 208324,
+    "divisors": 2593,
+    "aggregate": {
+      "coprime": 924655790,
+      "labels": 1080368264,
+      "negative": 50546704,
+      "positive": 50554925,
+      "root_classes": 932685350,
+      "witnessed": 0
+    },
+    "height_upper_exponent": 219
+  },
+  "1-27": {
+    "pivots": 308454,
+    "divisors": 2764,
+    "aggregate": {
+      "coprime": 1438855902,
+      "labels": 1705133712,
+      "negative": 98459920,
+      "positive": 98469528,
+      "root_classes": 1452616529,
+      "witnessed": 0
+    },
+    "height_upper_exponent": 228
+  },
+  "1-28": {
+    "pivots": 359919,
+    "divisors": 3144,
+    "aggregate": {
+      "coprime": 1811746822,
+      "labels": 2263170672,
+      "negative": 134844600,
+      "positive": 134854380,
+      "root_classes": 1831434618,
+      "witnessed": 0
+    },
+    "height_upper_exponent": 237
+  },
+  "1-29": {
+    "pivots": 372941,
+    "divisors": 3825,
+    "aggregate": {
+      "coprime": 2047607650,
+      "labels": 2852998650,
+      "negative": 154410708,
+      "positive": 154406076,
+      "root_classes": 2072814034,
+      "witnessed": 0
+    },
+    "height_upper_exponent": 246
+  },
+  "1-30": {
+    "pivots": 395874,
+    "divisors": 4946,
+    "aggregate": {
+      "coprime": 2700020630,
+      "labels": 3915985608,
+      "negative": 186915371,
+      "positive": 186942317,
+      "root_classes": 2735736487,
+      "witnessed": 0
+    },
+    "height_upper_exponent": 255
+  },
+  "2-25": {
+    "pivots": 38169,
+    "divisors": 2521,
+    "aggregate": {
+      "coprime": 163745604,
+      "labels": 192448098,
+      "negative": 5222938,
+      "positive": 5224574,
+      "root_classes": 164959087,
+      "witnessed": 0
+    },
+    "height_upper_exponent": 204
+  },
+  "2-26": {
+    "pivots": 39537,
+    "divisors": 2541,
+    "aggregate": {
+      "coprime": 164453372,
+      "labels": 200927034,
+      "negative": 7419143,
+      "positive": 7417673,
+      "root_classes": 165913251,
+      "witnessed": 0
+    },
+    "height_upper_exponent": 213
+  }
+}

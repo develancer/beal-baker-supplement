@@ -1,0 +1,1045 @@
+{
+  "archives": [
+    {
+      "archive": "archive.tar.zst",
+      "bytes": 1177659980,
+      "entries": 5520,
+      "readback": "PASS",
+      "sha256": "a35df41397852c7129f1b0700cc3b93411e4a4e18735957508ac064c00c3d975"
+    },
+    {
+      "archive": "archive-extra.tar.zst",
+      "bytes": 774609767,
+      "entries": 170,
+      "readback": "PASS",
+      "sha256": "eac2145abf797c87c199f8a17a30fad8d71d8896675d04432bb892dcee7c8080"
+    }
+  ],
+  "main_stages": [
+    {
+      "canonical_sha256": "a32ec86c40b575126adb58036ab61ec0d1979aa27cc20e0949fe9328ae5d58c8",
+      "guard_seconds": 3000,
+      "models": 2,
+      "proof_checks": 35,
+      "stage": "model",
+      "verification": ".work/t1178-full/pure/replay-local/model/verification.json"
+    },
+    {
+      "guard_seconds": 2400,
+      "stage": "class-group",
+      "unconditional_class_number": 1,
+      "verification": ".work/t1178-full/pure/gp-final/logs/class-group.json"
+    },
+    {
+      "canonical_sha256": "57112efc4fbd024a5051184dd1558df4d317a8589f41fea64c48729f9da1702f",
+      "checker_guard_seconds": 1900,
+      "counts": [
+        {
+          "excluded_affine_mod29": 219,
+          "excluded_map_mod29": 1591,
+          "excluded_residual": 34,
+          "known_point": 5,
+          "unresolved_cutoff": 0,
+          "unresolved_rank": 0
+        },
+        {
+          "excluded_affine_mod29": 219,
+          "excluded_map_mod29": 1591,
+          "excluded_residual": 34,
+          "known_point": 5,
+          "unresolved_cutoff": 0,
+          "unresolved_rank": 0
+        }
+      ],
+      "producer_guard_seconds": 1800,
+      "stage": "paired-discs",
+      "total_balls": 3698,
+      "verification": ".work/t1178-full/pure/replay-local/discs-check/verification.json"
+    },
+    {
+      "replay": [
+        {
+          "canonical_sha256": "3e5bd4cfd954959c1488bca2e5b8d9754ec6ef4b30cc1cec3590bd7c60c832d7",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/rank-replay/logs/rank-at-5-pilot.json",
+          "step": "pilot"
+        },
+        {
+          "canonical_sha256": "3e5bd4cfd954959c1488bca2e5b8d9754ec6ef4b30cc1cec3590bd7c60c832d7",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/rank-replay/logs/rank-at-5-pilot-checker.json",
+          "step": "pilot-checker"
+        },
+        {
+          "canonical_sha256": "f68aa86c6b822087a0fe5d53f3515f8e346b68d270f91f615997577885cd8013",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/rank-replay/logs/rank-at-5-full.json",
+          "step": "full"
+        },
+        {
+          "canonical_sha256": "f68aa86c6b822087a0fe5d53f3515f8e346b68d270f91f615997577885cd8013",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/rank-replay/logs/rank-at-5-full-checker.json",
+          "step": "full-checker"
+        }
+      ],
+      "stage": "rank-at-5"
+    },
+    {
+      "replay": [
+        {
+          "canonical_sha256": "aab23d6945b3ab51f33cad4624c90a046959a3646e2a9247c3d13cf9e058abcf",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/rank-replay/logs/rank-at-7-pilot.json",
+          "step": "pilot"
+        },
+        {
+          "canonical_sha256": "aab23d6945b3ab51f33cad4624c90a046959a3646e2a9247c3d13cf9e058abcf",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/rank-replay/logs/rank-at-7-pilot-checker.json",
+          "step": "pilot-checker"
+        },
+        {
+          "canonical_sha256": "52fc36c77d55974143d297bd0a39c8656011c4d8f449053f41cc766a6a3a53ad",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/rank-replay/logs/rank-at-7-full.json",
+          "step": "full"
+        },
+        {
+          "canonical_sha256": "52fc36c77d55974143d297bd0a39c8656011c4d8f449053f41cc766a6a3a53ad",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/rank-replay/logs/rank-at-7-full-checker.json",
+          "step": "full-checker"
+        }
+      ],
+      "stage": "rank-at-7"
+    },
+    {
+      "full_Selmer_bounds": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "replay": [
+        {
+          "canonical_sha256": "8fd033db5582c5117abf6b173c1bb08cd4eabe1b313a3f2f5424b297b6299d26",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/rank-replay/logs/rank-at-2-pilot.json",
+          "step": "pilot"
+        },
+        {
+          "canonical_sha256": "8fd033db5582c5117abf6b173c1bb08cd4eabe1b313a3f2f5424b297b6299d26",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/rank-replay/logs/rank-at-2-pilot-checker.json",
+          "step": "pilot-checker"
+        },
+        {
+          "canonical_sha256": "f6c0011d04934e7e448c56c5912af24e499d5bf204948629082017cd1aab1221",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/rank-replay/logs/rank-at-2-full.json",
+          "step": "full"
+        },
+        {
+          "canonical_sha256": "f6c0011d04934e7e448c56c5912af24e499d5bf204948629082017cd1aab1221",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/rank-replay/logs/rank-at-2-full-checker.json",
+          "step": "full-checker"
+        }
+      ],
+      "stage": "rank-at-2"
+    },
+    {
+      "replay": [
+        {
+          "canonical_sha256": "99356787d5aca8d6632b5cd04e0b275428f7fc9d4e00b7806aa08eae8a31c39f",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/log-replay/logs/class-arithmetic-pilot.json",
+          "step": "pilot"
+        },
+        {
+          "canonical_sha256": "99356787d5aca8d6632b5cd04e0b275428f7fc9d4e00b7806aa08eae8a31c39f",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/log-replay/logs/class-arithmetic-pilot-checker.json",
+          "step": "pilot-checker"
+        },
+        {
+          "canonical_sha256": "dc86b83a3e5c72423da969706375fd359f13b07b0176be35345f03c818e89d05",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/log-replay/logs/class-arithmetic-full.json",
+          "step": "full"
+        },
+        {
+          "canonical_sha256": "dc86b83a3e5c72423da969706375fd359f13b07b0176be35345f03c818e89d05",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/log-replay/logs/class-arithmetic-full-checker.json",
+          "step": "full-checker"
+        }
+      ],
+      "stage": "class-arithmetic"
+    },
+    {
+      "replay": [
+        {
+          "canonical_sha256": "2923636009e08fa0761e3c96cdd93f3e9ec8e59b386a26e010e8723e51a58239",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/log-replay/logs/logarithms-pilot.json",
+          "step": "pilot"
+        },
+        {
+          "canonical_sha256": "2923636009e08fa0761e3c96cdd93f3e9ec8e59b386a26e010e8723e51a58239",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/log-replay/logs/logarithms-pilot-checker.json",
+          "step": "pilot-checker"
+        },
+        {
+          "canonical_sha256": "c0f61b373ce812c9f734a8a5ecb8ac0121003d0c4b651ba59f760c9c35031bdf",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/log-replay/logs/logarithms-full.json",
+          "step": "full"
+        },
+        {
+          "canonical_sha256": "c0f61b373ce812c9f734a8a5ecb8ac0121003d0c4b651ba59f760c9c35031bdf",
+          "guard_seconds": 3600,
+          "receipt": ".work/t1178-full/pure/log-replay/logs/logarithms-full-checker.json",
+          "step": "full-checker"
+        }
+      ],
+      "stage": "logarithms"
+    }
+  ],
+  "resolvent": {
+    "Fano_orbits": [
+      15,
+      15
+    ],
+    "guard_seconds": 600,
+    "precision": 46,
+    "receipt": ".work/t1178-full/pure/unpacked-smoke/logs/resolvent.json",
+    "square_multiplier_seed_orbit": 1,
+    "stabilizer_order": 168,
+    "status": "PASS"
+  },
+  "schema": "pure-field-replay-validation-v1",
+  "scope": "The complete selected arithmetic checks, including explicit recovery of blocked pilot comparisons, were run in separate stage groups. This report does not represent a single serial --complete execution.",
+  "tools": {
+    "PARI_GP": "2.19.0",
+    "SageMath": "10.9",
+    "checker_python": "3.12.3",
+    "gmpy2": "2.3.0",
+    "sage_python": "3.12.13"
+  },
+  "upstream_stages": [
+    {
+      "exit_code": 0,
+      "guard_seconds": 300,
+      "historical_driver": "artifacts/m2/t240-genus3-boundary-census-v1/runs/v1/full-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-1/logs/t240-full-checker.json",
+      "stage": "full-checker",
+      "task": 240,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "d2f2dcad34d0fe9dacc5587749038f42ecd10701dd6a7481f59a13c8f75cf8eb",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t241-infinity-basepoints-v1/runs/v1/full-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-1/logs/t241-full-checker.json",
+      "stage": "full-checker",
+      "task": 241,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "728a753caff68320d3900f745e29b5483c0c0d20b21900380d0cfcb2353c100c",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 120,
+      "historical_driver": "artifacts/m2/t242-jacobian-reduction-v1/runs/v1/obstruction-sage-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-1/logs/t242-obstruction-sage.json",
+      "stage": "obstruction-sage",
+      "task": 242,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 120,
+      "historical_driver": "artifacts/m2/t242-jacobian-reduction-v1/runs/v1/obstruction-stdlib-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-1/logs/t242-obstruction-stdlib.json",
+      "stage": "obstruction-stdlib",
+      "task": 242,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 7200,
+      "historical_driver": "artifacts/m2/t243-certified-jacobian-reductions-v1/runs/v2/full-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-1/logs/t243-full-checker.json",
+      "stage": "full-checker",
+      "task": 243,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "8db40ed09c255e6167c89748a9fa451fcda5d810cc350746117385fa1ab51cb1",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 300,
+      "historical_driver": "artifacts/m2/t244-ninefold-specialization-v1/runs/v1/full-filter-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-1/logs/t244-full-filter-checker.json",
+      "stage": "full-filter-checker",
+      "task": 244,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t244-ninefold-specialization-v1/runs/v1/full-matrix-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-4/logs/t244-full-matrix-checker.json",
+      "stage": "full-matrix-checker",
+      "task": 244,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 3600,
+      "historical_driver": "artifacts/m2/t245-complete-bitangents-v1/runs/v1/full-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-1/logs/t245-full-checker.json",
+      "stage": "full-checker",
+      "task": 245,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "0ad8ad2285eafaf60223ef8cc5bf87d258e214db13bf41102cae1fbf5cc31e70",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 3600,
+      "historical_driver": "artifacts/m2/t246-bitangent-factorization-v1/runs/v1/full-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-1/logs/t246-full-checker.json",
+      "stage": "full-checker",
+      "task": 246,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "arithmetic_backend": "Sage integer products and monic remainders against the unchanged checker contract",
+      "exit_code": 0,
+      "guard_seconds": 300,
+      "historical_driver": "artifacts/m2/t247-absolute-field-model-v1/runs/v1/core-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/t247-packaged-final/logs/t247-core-checker.json",
+      "stage": "core-checker",
+      "task": 247,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "arithmetic_backend": "Sage integer products and monic remainders against the unchanged checker contract",
+      "exit_code": 0,
+      "guard_seconds": 3600,
+      "historical_driver": "artifacts/m2/t247-absolute-field-model-v1/runs/v1/full-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/t247-packaged-final/logs/t247-full-checker.json",
+      "stage": "full-checker",
+      "task": 247,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "060896a22a29898311e9d5f3d37c69e3dad4971b5e0d3857bba2926d94635f16",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 300,
+      "historical_driver": "artifacts/m2/t248-bitangent-ramification-v1/runs/v1/checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-1/logs/t248-checker.json",
+      "stage": "checker",
+      "task": 248,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 300,
+      "historical_driver": "artifacts/m2/t249-bitangent-prime-support-v1/runs/v1/checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-1/logs/t249-checker.json",
+      "stage": "checker",
+      "task": 249,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 600,
+      "historical_driver": "artifacts/m2/t250-canonical-zero-points-v1/runs/v1/checker-run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-1/logs/t250-checker.json",
+      "stage": "checker",
+      "task": 250,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "13adcefd332ca4ae25303f653c263520287c94a4bebfb726afe80aead079a090",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t251-bitangent-evaluation-v1/runs/v1/stage-checker/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-1/logs/t251-checker.json",
+      "stage": "checker",
+      "task": 251,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 300,
+      "historical_driver": "artifacts/m2/t252-bitangent-local-squareclasses-v1/runs/v1/stage-checker/command.json",
+      "receipt": ".work/t1178-full/pure/t252-final/logs/t252-checker.json",
+      "stage": "checker",
+      "task": 252,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 300,
+      "historical_driver": "artifacts/m2/t253-remaining-boundary-points-v1/runs/v1/checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/earlier-final/logs/t253-checker.json",
+      "stage": "checker",
+      "task": 253,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "d40866c7f4674006816fa2d1edf171207d22a4f2d860658a509c1a55da59e02f",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 300,
+      "historical_driver": "artifacts/m2/t254-boundary-subgroup-images-v1/runs/v1/checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/earlier-final/logs/t254-checker.json",
+      "stage": "checker",
+      "task": 254,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "f3fac8bbe6c871a631925b179ccef900118f01366798658ea62f3ab51a34f5ae",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 300,
+      "historical_driver": "artifacts/m2/t255-complete-local-characters-v1/runs/v1/checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/earlier-final/logs/t255-checker.json",
+      "stage": "checker",
+      "task": 255,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 300,
+      "historical_driver": "artifacts/m2/t256-boundary-canonical-line-v1/runs/v1/stage-checker/command.json",
+      "receipt": ".work/t1178-full/pure/earlier-final/logs/t256-checker.json",
+      "stage": "checker",
+      "task": 256,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 600,
+      "historical_driver": "artifacts/m2/t259-global-scalar-candidates-v1/runs/intersection-v1/full-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-1/logs/t259-full-checker.json",
+      "stage": "full-checker",
+      "task": 259,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 600,
+      "historical_driver": "artifacts/m2/t260-additional-local-scalars-v1/runs/v1/full-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-1/logs/t260-full-checker.json",
+      "stage": "full-checker",
+      "task": 260,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 120,
+      "historical_driver": "artifacts/m2/t261-boundary-lattice-v1/runs/v1/checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-2/logs/t261-checker.json",
+      "stage": "checker",
+      "task": 261,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 300,
+      "historical_driver": "artifacts/m2/t262-fake-descent-kernel-v1/runs/v1/full-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-4/logs/t262-full-checker.json",
+      "stage": "full-checker",
+      "task": 262,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "a243f974a3eecdfc5719bdd7a79982bf591a0b54c08168770db1878d29107fe8",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 300,
+      "historical_driver": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/aggregate-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/standalone-root/logs/t265-aggregate-checker.json",
+      "stage": "aggregate-checker",
+      "task": 265,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p2-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/standalone-root/logs/t265-p2-checker.json",
+      "stage": "p2-checker",
+      "task": 265,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "8b4eb3e3a322a8d3db68283963ebfe7e73926a6887abd2c00cab85810e0c5f78",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p3-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/standalone-root/logs/t265-p3-checker.json",
+      "stage": "p3-checker",
+      "task": 265,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "eecf7c4c38fed482bff483d93cdb7f7f3a874af3fcf96cdde5a6ec3544ac990c",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p5-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/standalone-root/logs/t265-p5-checker.json",
+      "stage": "p5-checker",
+      "task": 265,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "387d9019b5105acff0ab91e775af118dab2d998a7b9b50fbcd06a9402273cbe0",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t265-four-prime-local-orders-v1/runs/v1/p7-checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/standalone-root/logs/t265-p7-checker.json",
+      "stage": "p7-checker",
+      "task": 265,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "230b40155c1ad4b664a7797be99b678334d6e73094cca64898546621ae2b4d56",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 600,
+      "historical_driver": "artifacts/m2/t266-global-integral-basis-v1/runs/v1/checker-stage/command.json",
+      "receipt": ".work/t1178-full/pure/standalone-root/logs/t266-checker.json",
+      "stage": "checker",
+      "task": 266,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t269-actual-octad-fields-v1/runs/v2/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/standalone-root/logs/t269-full-checker.json",
+      "stage": "full-checker",
+      "task": 269,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "66cecd68dde2c8c7287ad1aeead5ddc23be39763c252fb0af68c668346516b99",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t269-actual-octad-fields-v1/runs/v2/matrix-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/standalone-root/logs/t269-matrix-checker.json",
+      "stage": "matrix-checker",
+      "task": 269,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t270-octad-order-v1/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/standalone-root/logs/t270-full-checker.json",
+      "stage": "full-checker",
+      "task": 270,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "39a4c3480266b296219c3033fb481ca2568b6c7e91a6023ef738c45610c8095b",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t270-octad-order-v1/runs/v1/reduction-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/standalone-root/logs/t270-reduction-checker.json",
+      "stage": "reduction-checker",
+      "task": 270,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": []
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 600,
+      "historical_driver": "artifacts/m2/t271-class2-v1/runs/v3/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-4/logs/t271-full-checker.json",
+      "stage": "full-checker",
+      "task": 271,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "69eb690720feab74de0854cfc07dc112752280e15984d4cc44e79863aa5e0520",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t272-supported-squareclasses-v1/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-1/logs/t272-full-checker.json",
+      "stage": "full-checker",
+      "task": 272,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "6a3a64376f81498f5347c13780b3f22d324a1c7ee4a64561a17025476009040f",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t273-ground-norm-v1/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-1/logs/t273-full-checker.json",
+      "stage": "full-checker",
+      "task": 273,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "2d1b74b4a3df678d4076f4a8cc5fade0b9c446b260615cdee4d8c4588f74f87b",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 180,
+      "historical_driver": "artifacts/m2/t275-conic-local-pairing-v1/runs/v1/full-checker/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-core/logs/t275-full-checker.json",
+      "stage": "full-checker",
+      "task": 275,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "6966b8d8cfe87de5e81977ac1293e8aca31e3d29d180e05b97343eb474bb8e5d",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 180,
+      "historical_driver": "artifacts/m2/t276-dyadic-pairing-v2/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-core/logs/t276-full-checker.json",
+      "stage": "full-checker",
+      "task": 276,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "f09939232b8fae949398ff408ee2d3e10df24c9cf393a69b7a72bf06dc70a132",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 300,
+      "historical_driver": "artifacts/m2/t277-odd-kernel-pairing-v1/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-3/logs/t277-full-checker.json",
+      "stage": "full-checker",
+      "task": 277,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "1789a88207eae449b910ae6354c1b85f99bafea705843061f7f8d5f2832b212c",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 300,
+      "historical_driver": "artifacts/m2/t278-dyadic-kernel-pairing-v2/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-3/logs/t278-full-checker.json",
+      "stage": "full-checker",
+      "task": 278,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "dfd8e7d8a547dc719c74ad5932d91b31646b485abdcab6e066e8307fea4caf15",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 600,
+      "historical_driver": "artifacts/m2/t279-common-isotropic-v1/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-2/logs/t279-full-checker.json",
+      "stage": "full-checker",
+      "task": 279,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "068f6db0aa2ab268181080b938dd5351915cf6173de6f71a1aa39d9ea79f5648",
+          "name": "certificate.json.gz"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 600,
+      "historical_driver": "artifacts/m2/t280-boundary-characters-v1/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-2/logs/t280-full-checker.json",
+      "stage": "full-checker",
+      "task": 280,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "907b59c4731bd9a49eb2bb66df08b40193967f9c005b36eb3808b9d55518fe23",
+          "name": "certificate.json.gz"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 900,
+      "historical_driver": "artifacts/m2/t281-local3-boundary-image-v2/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-3/logs/t281-full-checker.json",
+      "stage": "full-checker",
+      "task": 281,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "700b77c7c2a789e8e46d04791a74dfebd8cf8485f7c5dea005d0971c5afe7cb2",
+          "name": "certificate.json.gz"
+        }
+      ]
+    },
+    {
+      "canonical_sha256": "4ca9e25381024b61be0db3ac9a4d99c7fc868c792e3dcffabe21af5d7300af89",
+      "followup": "finish-pilot-checks.stdout",
+      "guard_seconds": 900,
+      "historical_driver": "artifacts/m2/t282-quadratic-incidence-v3/runs/v1/full-checker/run/command.json",
+      "original_log": ".work/t1178-full/pure/upstream-shard-3/logs/t282-full-checker.json",
+      "reconstruction": ".work/t1178-full/pure/upstream-shard-3/upstream/artifacts/m2/t282-quadratic-incidence-v3/runs/v1/full-checker/output/certificate.json.gz",
+      "reconstruction_process_exit": 1,
+      "stage": "full-checker",
+      "task": 282,
+      "verified": "full reconstruction, exact whole payload, resumed complete pilot check"
+    },
+    {
+      "canonical_sha256": "9c13751b1e8e5ca93e64f96b8414005cf4a44b48a3b5d712536d7d3bd3ce9967",
+      "followup": "finish-pilot-checks.stdout",
+      "guard_seconds": 900,
+      "historical_driver": "artifacts/m2/t284-local7-kernel-image-v2/runs/v1/full-checker/run/command.json",
+      "original_log": ".work/t1178-full/pure/upstream-shard-3/logs/t284-full-checker.json",
+      "reconstruction": ".work/t1178-full/pure/upstream-shard-3/upstream/artifacts/m2/t284-local7-kernel-image-v2/runs/v1/full-checker/output/certificate.json.gz",
+      "reconstruction_process_exit": 1,
+      "stage": "full-checker",
+      "task": 284,
+      "verified": "full reconstruction, exact whole payload, resumed complete pilot check"
+    },
+    {
+      "canonical_sha256": "cf2c7b87974d40124b66f85b0f0c25053a9e0f38fe13bf335758ed8e0a9acb83",
+      "followup": "finish-pilot-checks.stdout",
+      "guard_seconds": 120,
+      "historical_driver": "artifacts/m2/t285-local7-image-dimension-v1/runs/v1/full-checker/run/command.json",
+      "original_log": ".work/t1178-full/pure/upstream-shard-3/logs/t285-full-checker.json",
+      "reconstruction": ".work/t1178-full/pure/upstream-shard-3/upstream/artifacts/m2/t285-local7-image-dimension-v1/runs/v1/full-checker/output/certificate.json.gz",
+      "reconstruction_process_exit": 1,
+      "stage": "full-checker",
+      "task": 285,
+      "verified": "full reconstruction, exact whole payload, resumed complete pilot check"
+    },
+    {
+      "canonical_sha256": "ad897f2fa6e15346e50655463b2d51656ccff4bafff6be1746aadc6e79600897",
+      "followup": "finish-pilot-checks.stdout",
+      "guard_seconds": 120,
+      "historical_driver": "artifacts/m2/t286-local7-common-characters-v1/runs/v1/full-checker/run/command.json",
+      "original_log": ".work/t1178-full/pure/upstream-shard-3/logs/t286-full-checker.json",
+      "reconstruction": ".work/t1178-full/pure/upstream-shard-3/upstream/artifacts/m2/t286-local7-common-characters-v1/runs/v1/full-checker/output/certificate.json.gz",
+      "reconstruction_process_exit": 1,
+      "stage": "full-checker",
+      "task": 286,
+      "verified": "full reconstruction, exact whole payload, resumed complete pilot check"
+    },
+    {
+      "canonical_sha256": "0970841ce9a0fb5f2b2fa901de42493d61383247eb7ec73d0de5bab384d2dd12",
+      "followup": "finish-pilot-checks.stdout",
+      "guard_seconds": 900,
+      "historical_driver": "artifacts/m2/t287-local5-kernel-image-v1/runs/v1/full-checker/run/command.json",
+      "original_log": ".work/t1178-full/pure/upstream-shard-3/logs/t287-full-checker.json",
+      "reconstruction": ".work/t1178-full/pure/upstream-shard-3/upstream/artifacts/m2/t287-local5-kernel-image-v1/runs/v1/full-checker/output/certificate.json.gz",
+      "reconstruction_process_exit": 1,
+      "stage": "full-checker",
+      "task": 287,
+      "verified": "full reconstruction, exact whole payload, resumed complete pilot check"
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 120,
+      "historical_driver": "artifacts/m2/t288-dyadic-common-characters-v1/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-3/logs/t288-full-checker.json",
+      "stage": "full-checker",
+      "task": 288,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "2efc3459e2a73163814a6dddbadfd1a1d66d48c1cbc3290a8f478091dcff9c57",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 900,
+      "historical_driver": "artifacts/m2/t290-dyadic-full-image-v1/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-3/logs/t290-full-checker.json",
+      "stage": "full-checker",
+      "task": 290,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "0afb2b551f83d9b3d5e015b71a7bf74457bc25309b572988b90157f89e62da32",
+          "name": "certificate.json.gz"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 120,
+      "historical_driver": "artifacts/m2/t291-dyadic-image-dimension-v1/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-2/logs/t291-full-checker.json",
+      "stage": "full-checker",
+      "task": 291,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "040cf7fcc0e10a6b61d3fc8741ddb2e9939360a6aced8f9a950d84386f93abb4",
+          "name": "certificate.json.gz"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 120,
+      "historical_driver": "artifacts/m2/t292-dyadic-known-boundary-kernel-v1/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-2/logs/t292-full-checker.json",
+      "stage": "full-checker",
+      "task": 292,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "22fd455b0e8523fe7fe558d3e0b3ab2ba4dda1ca1a03e4298f2750df2cd7bdf9",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 120,
+      "historical_driver": "artifacts/m2/t293-local7-known-boundary-kernel-v1",
+      "receipt": ".work/t1178-full/pure/upstream-retry-2/logs/t293-full-checker.json",
+      "stage": "full-checker",
+      "task": 293,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "4ba1a56ffc2bfbc06a36b274aed6a0f42236245b5af4691e6aae8f4f4802b5e6",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 120,
+      "historical_driver": "artifacts/m2/t295-dyadic-boundary-containment-v1",
+      "receipt": ".work/t1178-full/pure/upstream-retry-2/logs/t295-full-checker.json",
+      "stage": "full-checker",
+      "task": 295,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "db4c98fbbf9ba152c9bfea0de0645cc61e9614a2b18a94e2a26aa2868fc792dc",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t297-fourspace-augmented-image-v1/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-4/logs/t297-full-checker.json",
+      "stage": "full-checker",
+      "task": 297,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "a71e33d665daf65cbd53320a0f7d656dc5287493c76d7325888b830f2520b577",
+          "name": "certificate.json.gz"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t298-two4-boundary-cross-orthogonality-v1/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-3/logs/t298-full-checker.json",
+      "stage": "full-checker",
+      "task": 298,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "f5f950842f586fbe1cca2375b88c98694821dcdee816735a61f4efda8c8fee1d",
+          "name": "certificate.json.gz"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 1800,
+      "historical_driver": "artifacts/m2/t299-single8-simultaneous-lifts-v1/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-3/logs/t299-full-checker.json",
+      "stage": "full-checker",
+      "task": 299,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "69b7d6aebdbf2e04eb3b8c6c8a75dd7ba5f0d7e379eaaa2c511012976480dae7",
+          "name": "certificate.json.gz"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 900,
+      "historical_driver": "artifacts/m2/t301-two4-local-witness-v2/runs/v1/full-checker/run/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-retry-3/logs/t301-full-checker.json",
+      "stage": "full-checker",
+      "task": 301,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "2a7408c4eace07509c823badaf0ef2ce97f1999f356c57ce9f1baabfc445cfd1",
+          "name": "certificate.json.gz"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 600,
+      "historical_driver": "artifacts/m2/t306-dyadic-smooth-model-v1/runs/full-checker/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-core/logs/t306-full-checker.json",
+      "stage": "full-checker",
+      "task": 306,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "00d522d2b5165e374bf5c49c90f980c117a1c458ff193d93f33de4da70e65556",
+          "name": "certificate.json"
+        }
+      ]
+    },
+    {
+      "exit_code": 0,
+      "guard_seconds": 600,
+      "historical_driver": "artifacts/m2/t307-three-local-planes-v1/runs/full-checker/command.json",
+      "receipt": ".work/t1178-full/pure/upstream-shard-4/logs/t307-full-checker.json",
+      "stage": "full-checker",
+      "task": 307,
+      "verified": "exact checker exited successfully",
+      "verified_payloads": [
+        {
+          "canonical_sha256": "28f85aadda3d9bc42f32aa41108129e97d5a227bbd5cb6fd9307b8d5f04fcb54",
+          "name": "certificate.json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "archive": "archive.tar.zst",
+    "bytes": 1166560268,
+    "entries": 5467,
+    "sha256": "f2baa15e15941284218ed887311406fa9383ed4d8eaecc8a563c7c9e68686e1e",
+    "readback": "PASS"
+  },
+  {
+    "archive": "archive-extra.tar.zst",
+    "bytes": 754564853,
+    "entries": 129,
+    "sha256": "98e4f94151473f3277d449c3e8a59ac7c08bd82a9c84870cb6859135c5f0f44f",
+    "readback": "PASS"
+  }
+]

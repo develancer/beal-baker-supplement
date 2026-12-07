@@ -1,0 +1,15 @@
+{
+  "aggregate": {
+    "coprime": 198153468,
+    "labels": 221785800,
+    "negative": 7852360,
+    "positive": 7887486,
+    "root_classes": 200232584,
+    "witnessed": 0
+  },
+  "divisors": 1492,
+  "ordered_stream_sha256": "f54aa974d604ae062c06c4544e51a2cd4c18cdca67a2cc89b430eb706cb5f2af",
+  "pivots": 74325,
+  "rows": 2984,
+  "witnesses": []
+}

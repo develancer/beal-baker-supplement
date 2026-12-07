@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+/formal/.lake/
+/.replay/
+/septic/full/pure/replay/

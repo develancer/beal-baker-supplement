@@ -1,0 +1,164 @@
+{
+  "method": "Mixed arithmetic certificate for the fourth-power chapter",
+  "replay": "verify.py",
+  "checked_stages": [
+    "fixed-rows",
+    "characteristic-five",
+    "isogenies",
+    "b-class",
+    "b-local",
+    "heights",
+    "a-range",
+    "c-lower-range",
+    "c-upper-range"
+  ],
+  "historical_diagnostic_stages": [
+    "all-five",
+    "classgroups",
+    "compare-five",
+    "line-fields"
+  ],
+  "successful_exit": true,
+  "elapsed_seconds": 154.09,
+  "nonempty_stderr": [],
+  "tested_software": {
+    "Python": "3.12.3",
+    "PARI/GP": "2.19.0",
+    "SageMath": "10.9",
+    "SageMath Python": "3.12.13",
+    "GCC": "13.3.0"
+  },
+  "historical_line_fields": {
+    "54a1": {
+      "class_witnesses": 9595,
+      "fourth_power_parameter_sets": 5,
+      "admissible_assignments": 55,
+      "known_classes": 3,
+      "sieve_classes": 0
+    },
+    "96a1": {
+      "class_witnesses": 9675,
+      "fourth_power_parameter_sets": 7,
+      "admissible_assignments": 432,
+      "known_classes": 2,
+      "sieve_classes": 1
+    },
+    "864a1": {
+      "class_witnesses": 9614,
+      "fourth_power_parameter_sets": 5,
+      "admissible_assignments": 500,
+      "known_classes": 1,
+      "sieve_classes": 1
+    },
+    "864b1": {
+      "class_witnesses": 9527,
+      "fourth_power_parameter_sets": 7,
+      "admissible_assignments": 432,
+      "known_classes": 1,
+      "sieve_classes": 0
+    },
+    "864c1": {
+      "class_witnesses": 9683,
+      "fourth_power_parameter_sets": 7,
+      "admissible_assignments": 432,
+      "known_classes": 1,
+      "sieve_classes": 0
+    }
+  },
+  "b_field": {
+    "dimension_of_sigma_theta_sum": [
+      8,
+      2,
+      9
+    ],
+    "tangent_annihilator": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      0,
+      3,
+      2,
+      1,
+      1,
+      0
+    ],
+    "tangent_pairing": 2
+  },
+  "characteristic_five": {
+    "target_trace": 2,
+    "good_pairs_by_twist": {
+      "-6": [[0, 2, 3], [1, 2, 1], [2, 2, 1], [3, 2, 1], [4, 2, 1]],
+      "2": [[0, 3, 3]]
+    },
+    "nodal_residues": [5, 6]
+  },
+  "baker_height_exponents": {
+    "11:864a1:2": [
+      355,
+      368,
+      369
+    ],
+    "11:864b1:-6": [
+      788,
+      802,
+      802
+    ],
+    "11:864c1:2": [
+      535,
+      537,
+      537
+    ]
+  },
+  "a_search": {
+    "cap": 12536838646,
+    "preliminary_candidates": 1,
+    "after_node": [],
+    "node_data": [
+      [
+        -11793830797,
+        [
+          7,
+          1684832971
+        ],
+        [
+          1684832971
+        ]
+      ]
+    ]
+  },
+  "c_scalar_577": {
+    "target_trace": 3,
+    "target_fixed_abscissa_degree": 60,
+    "nodal_allowed": false,
+    "good_classes": [[382, 1, 3, 1]],
+    "required_power_exponent": 48
+  },
+  "c_low": {
+    "upper": 4398046511104,
+    "before_nodal_sieve": 670,
+    "after_nodal_sieve": 27,
+    "max_log_score_upper_millionths": -1836735
+  },
+  "c_high": {
+    "scope": {
+      "height_floor_exponent": 462,
+      "height_cap_exponent": 537,
+      "strict_loss_cap": 7,
+      "k_range": [40, 46],
+      "support_sizes": [5, 6]
+    },
+    "magnitude_counts": [
+      505547781,
+      12537
+    ],
+    "last_nodal_rejection": [
+      490039210732009,
+      3067,
+      3,
+      -3068
+    ]
+  }
+}

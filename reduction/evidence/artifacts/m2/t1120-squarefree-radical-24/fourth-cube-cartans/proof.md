@@ -1,0 +1,30 @@
+# Fourth and cubic exponent marks
+
+Let \(p\ge17\) be prime and let \(u,v,c\) be nonzero signed integers with \(u^4+v^3=c^p\) and \(\gcd(u,v,c)=1\). They are pairwise coprime. A positive original equality with three distinct positions marked by \(4,3,p\) transfers to this form by taking the respective roots and moving terms by sign changes on the cubic or odd \(p\)-th term. The signs in this equation cover all original placements. Taking these roots preserves the prime support and the largest absolute powered term \(H\).
+
+## Modular reduction
+
+Proposition 2.4 and Lemma 2.3 of Freitas, Naskręcki and Stoll applied to \((u^2,v,c)\) give a \(d\)-twist of \(F:y^2=x^3+3vx-2u^2\) whose \(p\)-torsion is isomorphic to that of a curve \(E\) in the published seven-label list. The necessary rows for \(u^2\) and \(v\) at 2 and 3 follow from Tables 1–3 and Lemmas 5.2–5.3. Rows with opposite required types at the two primes are excluded. At the two CM labels, Lemma 6.1 excludes the split primes. The powers \(u^4+v^3\bmod72\) for each row retain every residue from the underlying tables. [FNS, *Compositio Mathematica* 156 (2020), 77–113, Lemma 2.3, Proposition 2.4, Tables 1–3, Lemmas 5.2–5.3 and 6.1](https://doi.org/10.1112/S0010437X19007693) · [Final author version](https://mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf)
+
+For a prime \(q\ge5\) different from \(p\), if \(q\nmid c\) the required trace is \(a_q(E)\equiv (d/q)a_q(F)\pmod p\). Scalar change of \(u,v\) by \((u,v)\mapsto(z^3u,z^4v)\) keeps the trace and multiplies \(u^4+v^3\) by \(z^{12}\). Off the axes, the invariant \(v^3/u^4\) distinguishes these orbits, since two ratios \(r,s\) with \(r^4=s^3\) satisfy \(r=(s/r)^3,\ s=(s/r)^4\). The ordered pairs \((r,r)\), \(r\ne0\), cover these orbits. The axes are checked separately. For a nonzero value the class modulo twelfth powers is represented by its \((q-1)/\gcd(12,q-1)\)-th power. If \(q\mid c\), both \(u,v\) are units and have the form \((z^3,-z^4)\) with \(z=-v/u\). The local singular cubic has one double root and a tangent character \((-3d/q)\) after twisting. The necessary trace in the semisimplification is then \((-3d/q)(q+1)\pmod p\). These tests keep distinct the zero class and the nonzero classes. The finite interval tests require \(c^p\) to meet the same row for every \(q\). [FNS, §2 and Table 4](https://mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf)
+
+## Prime 17 at every height
+
+At \(p=17\), checking the full initial row bank with \(q=5,7,11,13,19,23\) leaves only 27a1 at \(d=-2,6\). The field \(\mathbb Q(\sqrt{-3})\) of its complex multiplication is inert at 17, so its representation lies in a nonsplit Cartan normalizer. The original and twisted Frey curves have the same normalizer containment because a quadratic twist multiplies the matrices by scalars. The resulting rational point of \(X_{\rm ns}^+(17)\) has CM by the published Theorem 1.2 of Balakrishnan, Dogra, Müller, Tuitman and Vonk. Its \(j\)-invariant \(1728v^3/c^{17}\) is an algebraic integer. A prime dividing \(c\) would give negative valuation since \(v\) is coprime to \(c\) and every valuation of 1728 is less than 17. Thus \(|c|=1\). [Balakrishnan et al., *Compositio Mathematica* 159 (2023), 1111–1152, Theorem 1.2 and §5.4](https://doi.org/10.1112/S0010437X23007170)
+
+For any odd \(p\), \(c=\pm1\) gives no solution here. If \(v>0\), the left side is at least 2. If \(v<0\), the equality requires \(\left|u^4-|v|^3\right|=1\). For \(|u|=1\) this forces \(|v|^3=0\) or 2, and for \(|v|=1\) it forces \(u^4=0\) or 2. If both absolute bases exceed one, the only consecutive perfect powers are 8 and 9, neither of which is a fourth power. Hence the literal prime 17 case and all its marked transfers are excluded at arbitrary height. [Mihăilescu, *J. reine angew. Math.* 572 (2004), 167–195](https://doi.org/10.1515/crll.2004.048)
+
+## Base caps from the strict explicit Baker inequality
+
+Apply the inequality to the positive powered equality, with \(R=\operatorname{rad}(|uvc|)\) and \(k=\omega(R)\). The exponential series gives \((\log R)^k/k!\le4^k R^{1/4}\). Separating the 54 primes below 256 from every other prime in the radical gives
+\[
+  \frac{256^k}{R}\le\frac{256^{54}}{\prod_{q<256}q},\qquad
+  (6/5)^4\frac{256^{54}}{\prod_{q<256}q}<2^{99}.
+\]
+The strict Baker inequality implies \(H^4<2^{99}R^6\). The individual marked power bounds give \(R^{12p}\le H^{7p+12}\). Raising to \(2p\) and then canceling yields \(H^{p-12}<2^{198p}\). Since \(|c|^p\le H\), we have the exact strict bound
+\[
+ |c|^{p-12}<2^{198}.
+\]
+The earlier \(H^{12}<2^{120}R^{19}\) similarly gives \(|c|^{11p-228}<2^{1440}\) when \(11p>228\). These inequalities bound the root after extracting the whole \(p\)-th power, even when the original exponent is a multiple of \(p\). For the nonunit \(p\)-marked base the same original exponents at the complementary positions are at least 3 and 4, so the elementary C7706 inequality implies that its original exponent is at most 151. This part of C7706 uses the two separate floors directly. [Explicit inequality (3)](https://publi.math.unideb.hu/paper/2303/download/10_5486_PMD_2019_8397.pdf#page=2) · [Earlier complementary exponent proof](../explicit-abc-mixed-bounds/proof.md)
+
+The two computations cover all 29 primes from 19 through 151. They check the 773 rows across the full bank including \(p=17\), with 46 820 field-mask comparisons at the 167 good-prime probes through 1009. They agree on the complete signed candidate lists of the 272 bounded rows. The largest interval uses \(|c|\le327226486\) at \(p=19\). Every list is empty. The computation covers the CM and non-CM rows alike. Thus a positive primitive original equality satisfying the strict explicit Baker inequality on its own powered terms cannot have the three distinct exponent positions marked \(4,3,p\) for any prime \(p\ge17\). The prime 17 exclusion holds even without the explicit inequality. [Full local data](run-v1/full-bank.json) · [Full interval lists](run-v1/full-lists.tsv) · [Independent replay](run-v1/full-audit.stdout)
