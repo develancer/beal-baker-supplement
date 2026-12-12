@@ -19,7 +19,7 @@ same command resumes from each completed tile. The input lists, exact
 height interval, code and executables identify each tile. The driver
 validates both output streams, including labels, coverage and absence
 of a witness. It checks generated pivots, divisors, ordered hashes and
-native counts against the [recorded complete comparison](high-coprime-counts.json).
+native counts against the [recorded complete comparison](transcripts/carriers/coprime.json).
 Each full row produces `domain.json` and `result.json`
 with `complete: true`, all three placements and `primitive_solutions: []`.
 The default full run also checks that all eleven rows completed
@@ -40,14 +40,14 @@ The endpoint check `older.py --bounds-only` runs before the search. Write
 `P_k` for the first `k` primes' product. The search uses
 `R <= floor((u P_k - 1)/1000)`, the listed upper bound on `b`, and
 the inclusive upper height `U=2^h`. The D=1 values are componentwise
-maxima over the three positions in `parameters/envelopes.json`.
+maxima over the three positions in `inputs/bounds/envelopes.json`.
 For example, the fifth, eleventh and cube positions at `(1,25)`
 give base caps 542,741, 503,073 and 555,185, respectively. Their
 common domain uses 555,185. The driver checks that its applied caps
 cover each of the three certified positions before generating the
 domain. The D=2 radical and
-base caps come from `parameters/literal-replay.stdout`. The height caps
-at `(2,25)` and `(2,26)` are in `parameters/remaining.stdout`.
+base caps come from `inputs/bounds/literal-endpoints.json`. The height caps
+at `(2,25)` and `(2,26)` are in `inputs/bounds/carrier-heights.json`.
 In the other D=2 rows the endpoint check excludes heights at least
 `(b_cap+1)^11`, which is bounded above by `2^h`. At `(2,29)` the
 eleventh total has already been excluded at `R=P_29` by the strict
@@ -101,6 +101,58 @@ counts, for a total of 3,965,315,718 labels. The terminal witness lists
 are empty in every row. The elementary `reference.py` search uses
 direct allocation by radical support and can test a specified prefix
 by an independent method.
+
+## Coverage in Lean
+
+For a fixed high row, let \(U\) be its upper height, \(R_{\max}\) its
+radical cap and \(b_{\max}\) its pivot cap. Let \(P_j\) be the product
+of the first \(j\) primes. The coprime bases satisfy \(abc=D\operatorname{rad}(abc)\).
+For \(D=2\), the extra factor of 2 occurs in \(b\) if \(b\) is even and
+in \(ac\) otherwise. For \(D=1\), all the bases are squarefree.
+
+`leastPrimeComplement k b` takes the \(k-\omega(b)\) smallest primes
+outside \(b\) from the first \(k\) primes and multiplies them. Lean proves
+that this product bounds \(\operatorname{rad}(ac)\) from below. It applies
+the same argument at support at least 22 in the lower carrier band. For
+the high domain, the product of any prime of \(b\) and \(P_{k-1}\) is
+at most \(R_{\max}\).
+
+With \(S=U-b^{11}\) and \(W\) the resulting lower bound for \(ac\), the
+pivot predicate requires \(2^{30}(bW)^{165}\le U^{103}\) and at least one of
+\[
+ W\le\lfloor U^{1/5}\rfloor\lfloor S^{1/3}\rfloor,\quad
+ W\le\lfloor U^{1/3}\rfloor\lfloor S^{1/5}\rfloor,\quad
+ 8^8W^{15}\le 3^3 5^5(b^{11})^8.
+\]
+The three alternatives correspond to the fifth, cubic and eleventh totals.
+Together with the two excluded residues modulo 31, these bounds give
+`HighCarrierPivot` and `LowerCarrierPivot`. [Pivot definitions](../formal/BakerBeal.lean)
+
+Set \(q=\lfloor U^{1/15}\rfloor\). For the high rows, Lean checks the
+two comparisons
+\[
+ R_{\max}P_{24}<P_{k+m}P_{24-m},\qquad 30b_{\max}q^2<P_{25-m}
+\]
+for a positive integer \(m\). If at least \(m\) of the first 24 primes
+were absent from the radical, adding \(m\) of them to its support would
+give the lower product \(P_{k+m}\). The other \(24-m\) primes would give
+\(P_{24-m}\), contradicting the first comparison. At least \(25-m\)
+of the first 24 primes therefore divide the radical. Their product is
+at most 30 times \(b\) times the product of the primes of \(ac\) between
+7 and 89. The second comparison forces that complementary product above
+\(q^2\). The lower carrier band uses the same proof with the first 30
+primes, \(k=22\), \(m=18\), and the bank \([7,113]\).
+
+`HighCarrierSearch` and `LowerCarrierSearch` supply the signed root
+exclusion for the resulting pivots and minimal divisors. `bounds.py`
+runs `carrier_domains.py` to compare the pivot sets and check that
+the required divisors occur in the original searches. The eight high
+noncoprime replays cover a larger bank, \([7,109]\). They contain all
+7,675,960,432 carrier labels required by Lean for those rows, within the
+original 12,942,575,636 labels. For \((D,k)=(2,28),(2,29)\), Lean proves
+the signed prime-product exclusion for every pivot. The original
+carrier and prime-product runs are reproduced by `make eleventh`.
+[Audit program](carrier_domains.py) · [Original search scopes](README.md)
 
 ## Native results
 

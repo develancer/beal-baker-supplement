@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from runpy import run_path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -11,10 +12,7 @@ from unittest.mock import patch
 import modular
 
 
-EVEN = (
-    Path(__file__).resolve().parent
-    / "evidence/artifacts/m2/t1120-squarefree-radical-24/large-even-exponents"
-)
+EVEN = modular.EVEN
 
 
 def run(program, *arguments):
@@ -55,8 +53,26 @@ class EvenExponentCoverageTests(unittest.TestCase):
             "row_base_combinations": 0,
         })
 
+    def test_lean_mask_must_contain_every_replay_residue(self):
+        scope = run_path(str(EVEN / "lean_scope.py"))
+        row = ("864a1", -6, 2)
+        field = scope["AUDIT"]["trace_bank"](7)
+        check = scope["check_field"]
+        self.assertFalse(check(row, 7, 2, field))
+        self.assertTrue(check(row, 7, 3, field))
+        with self.assertRaisesRegex(ValueError, "omits a replay residue"):
+            check(row, 7, 0, field)
+
+    def test_omitting_103_leaves_a_positive_base(self):
+        scope = run_path(str(EVEN / "lean_scope.py"))
+        cap, rows = scope["source_rows"](modular.LEAN.read_text(encoding="utf-8"))
+        totals72, tests = rows["864c1", 2, 5]
+        without_103 = [(q, mask) for q, mask in tests if q != 103]
+        self.assertEqual(scope["find_surviving_base"](cap, 1, totals72, without_103), 1487)
+        self.assertIsNone(scope["find_surviving_base"](cap, 1, totals72, tests))
+
     def test_wrong_reported_endpoint_fails(self):
-        survey = json.loads((EVEN / "run-v1/full-survey.stdout").read_bytes())
+        survey = json.loads((EVEN / "reference/full-survey.stdout").read_bytes())
         survey["base_caps"]["22"] -= 1
         with TemporaryDirectory() as work:
             path = Path(work) / "survey.json"

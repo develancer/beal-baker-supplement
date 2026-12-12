@@ -25,13 +25,13 @@ from reference import primes_through, supports
 
 HERE = Path(__file__).resolve().parent
 SOURCES = HERE / "high_complements"
-M2 = HERE / "legacy/artifacts/m2"
-NORMALIZED = M2 / "t1104-mixed-radicals/thirtytwo/forward/forward.cpp"
-DIRECT = M2 / "t1106-repeated-base-primes/independent/check.cpp"
-RECOVERY = NORMALIZED.with_name("recovery.py")
-LOGS = NORMALIZED.parent.parent / "cutoffs.py"
-BOUNDS = M2 / "t1120-squarefree-radical-24/literal-baker-closure/replay.py"
-STRATEGY = M2 / "strategy-after-t1102/verify_bounds.py"
+PRODUCT_INPUTS = HERE / "inputs/prime-product"
+NORMALIZED = PRODUCT_INPUTS / "normalized-filter.cpp"
+DIRECT = PRODUCT_INPUTS / "direct-filter.cpp"
+RECOVERY = PRODUCT_INPUTS / "recover.py"
+LOGS = HERE.parent / "reduction/inputs/bounds/cutoffs.py"
+BOUNDS = HERE / "inputs/bounds/check_literal.py"
+STRATEGY = HERE / "inputs/bounds/check_primorial.py"
 EXPONENTS = (5, 11, 3)
 
 
@@ -434,7 +434,8 @@ def main():
         controls(binaries)
         input_files = (Path(__file__).resolve(), NORMALIZED, DIRECT, RECOVERY, LOGS, BOUNDS, STRATEGY,
                        HERE / "reference.py", *(SOURCES / f"{name}.cpp" for name in binaries))
-        sources = {str(path.relative_to(HERE)): sha256(path.read_bytes()).hexdigest() for path in input_files}
+        sources = {str(path.relative_to(HERE.parent)): sha256(path.read_bytes()).hexdigest()
+                   for path in input_files}
         executables = {name: sha256(path.read_bytes()).hexdigest() for name, path in binaries.items()}
         binding = sha256(json.dumps([sources, executables], sort_keys=True).encode()).hexdigest()
         metadata = {"sources": sources, "executables": executables, "binding": binding}

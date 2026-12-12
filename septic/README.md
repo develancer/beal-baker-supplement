@@ -1,51 +1,12 @@
-# The septic descent
+# Section 3 · the signed (3,5,7) equation
 
-From this directory, run the full exceptional-field arithmetic with Python 3, PARI/GP and SageMath available on the command path.
+The proof excludes nonzero pairwise coprime integers satisfying \(X^5+Y^3=Z^7\). It follows the degree-seven specialization of \(\Phi(T)=15T^7-35T^6+21T^5\) at \(t=X^5/Z^7\).
 
-```sh
-python3 -B check.py
-```
-
-With a Sage Python installation in a separate environment and a standalone GP, their executable paths may be set explicitly.
-
-```sh
-python3 -B check.py --sage-python /path/to/sage-environment/bin/python3 --gp /path/to/gp
-```
-
-The reference run used Python 3.12.3, SageMath 10.9 and PARI/GP 2.19.0. It certified that the class group is a quotient of a group of order two, obtained a global system of rank 13 with 125 classes, and found 15 classes surviving at 11, nine at 19 and zero at both. The only required input data are shipped in this directory.
-
-| Program | Calculation |
+| Step | Written proof and replay |
 | --- | --- |
-| `class-quotient.gp` | Constructs the field in PARI, verifies generator identities and certifies the class-group quotient with `bnfcertify(K,1)`. |
-| `field.py` | Constructs the degree-fourteen field in Sage from a different primitive element, checks the isomorphism with Putz's septic model, labels the ten primes above 3, 5 and 7, proves integrality of each proposed generator and evaluates its norm and valuations. Constructs and solves all norm and valuation rows over the field of five elements. |
-| `check_characteristic.py` | Checks each degree-fourteen characteristic polynomial at 15 integer arguments, using quadratic norms and fraction-free integer determinants. |
-| `global-rows.json`, `check_linear.py` | The 26 global equations, right-hand sides and a nonsingular minor with 13 rows and columns. Integer-only verification of the lower rank bound, three kernel vectors and a constant solution. |
-| `independence.py` | Finds sixteen simple degree-one residue characters and their invertible minor with integer arithmetic. The function can also be run alone to print the complete witness. |
-| `verify.py` | Contains the sixteen pairs of integer coefficient vectors for the generators, with common denominator 506030. Computes the local factors, Frobenius orbits, residue-symbol matrices and compatible classes directly. |
+| Irreducibility | The local calculation at 7 leaves three possible factorizations. A separate descent rules out each one. [Proof and 106 arithmetic checks](full/irreducibility/proof.md) |
+| Field enumeration | The local types and discriminants constrain a bounded Hunter census. Every surviving field is pure or the specified exceptional degree-seven field. [Coverage proof and commands](full/hunter/README.md) |
+| Six pure fields | The ordered-root cover gives a point on a Fano quotient over \(\mathbb Q(\sqrt{-7})\). The rank bound and paired-disc argument give only \(t=0,1,\infty\). [Ordered-root cover](full/fano-bridge.md) · [Written proof](full/pure/proof.md) · [Arithmetic replay](full/pure/README.md) |
+| Exceptional field | The global fifth-power class has incompatible local characters at 11 and 19. [Derivation and commands](exceptional.md) |
 
-For the full matrices and local patterns, run the individual scripts. Each prints a machine-readable record or, in GP, one record per line.
-
-```sh
-sage -python -B field.py
-python3 -B independence.py
-python3 -B check_linear.py
-python3 -B verify.py
-gp -fq -s 256M class-quotient.gp
-```
-
-## Lean proof for the local arithmetic
-
-The same Lean source contains the local septic proof and the paper's other formal statements. From this directory, with the mathlib environment described in the [formal supplement](../formal/README.md) prepared, run
-
-```sh
-../formal/check.sh
-```
-
-The file constructs the fixed septic field over the rationals, proves the order and residue identifications at 11 and 19, and transports the original specialization root to an integral element with the required minimal polynomial. The theorem `fixed_field_local_patterns` constructs the local row constraints from the specialization isomorphism. The theorem `fixed_field_affine_exclusion` rules out those constraints when the character vectors come from a common affine class. At a zero residue it permits an arbitrary angular digit, so the Lean contradiction also covers the values obtained by the norm argument in the article. These statements and the angular-component lemma lie in the namespace `BealLab.Jaswal357`. The axiom reports accompanying the septic proof identify the dependencies used by the kernel.
-
-The coefficient vectors come from Jaswal's Table 5. Their integrality, support, independence, norm relations and residue characters are checked by the included scripts. The proposition applies to the specified exceptional field. Its proofs use the actual specialization isomorphism as a hypothesis. [Jaswal, September 2026](https://doi.org/10.5281/zenodo.22949749) · [Data](https://doi.org/10.5281/zenodo.22949370)
-
-`paths.txt` records historical source paths for the exceptional-field
-calculation. The table above identifies the current proof programs.
-The [signed septic guide](full/README.md) gives the other proof inputs
-and their replay commands.
+From the supplement root, `make septic JOBS=8 WORK=.replay/septic` runs the arithmetic for all four steps. The [pure-field replay guide](full/pure/README.md) explains the download needed by this command. The written proofs and the [Lean input guide](../formal/README.md) are available directly in the checkout.

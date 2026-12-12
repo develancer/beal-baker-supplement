@@ -11,8 +11,7 @@ The local calculation takes place over the two places of \(K\) above 29.
 The upper bound for the Jacobian rank is the global arithmetic input.
 The proof of that bound, the identification of the original parameter,
 and the error estimates that turn the computations into statements
-about whole residue discs are included in the archive. Document paths
-below start at the root obtained by extracting the two proof archives.
+about whole residue discs are linked below.
 
 ## The Fano cover and the two smooth models
 
@@ -93,13 +92,13 @@ the five points of rational parameter using both places above \(23\).
 The proof here obtains the same five-point classification at \(29\)
 in each orientation. [Chocian, §6.1.1 and Theorem 6.1](https://arxiv.org/html/2609.26996v1#S6.SS1)
 
-- [Orbit calculation and field comparison](artifacts/m2/t238-fano-resolvent-model-v1/proof.md), §§2–7. The pure-case transfer uses the ordered-root cover above.
-- [Equations, maps, and smoothness witnesses](artifacts/m2/t239-genus3-small-model-v1/runs/v8/checker-result/certificate.json).
-- [Proof that the verified identities give the complete projective isomorphism](artifacts/m2/t239-genus3-small-model-v1/proof.md), §§2–7.
+- [Orbit calculation and field comparison](proof/models/fano-resolvent.md), §§2–7. The pure-case transfer uses the ordered-root cover above.
+- [Equations, maps, and smoothness witnesses](proof/models/quartic-certificate.json).
+- [Proof that the verified identities give the complete projective isomorphism](proof/models/quartic-isomorphism.md), §§2–7.
 
 ## Global rank and the logarithm matrix
 
-The [checked quartic model certificate](artifacts/m2/t239-genus3-small-model-v1/runs/v8/checker-result/certificate.json)
+The [checked quartic model certificate](proof/models/quartic-certificate.json)
 specifies both smooth quartics and the maps preserving \(t\).
 Write \(J_i=\operatorname{Jac}(C_i)\) for the Jacobian of the corresponding
 quartic over its own \(K\)-model. The descent proves \(\dim\operatorname{Sel}_2(J_i/K)\le4\).
@@ -124,7 +123,7 @@ with the full proofs and source hypotheses in the linked files.
    Triviality of the geometric cover automorphism group makes the
    isomorphism to this model invariant under the local Galois action.
    The isomorphism thus descends to \(K_v\), giving good reduction of
-   the underlying smooth curve. See the [good-reduction argument for the actual covers](artifacts/m2/t267-tame-good-reduction-v1/proof.md#3-source-hypotheses-and-descent-to-the-actual-arithmetic-form)
+   the underlying smooth curve. See the [good-reduction argument for the actual covers](proof/models/tame-good-reduction.md#3-source-hypotheses-and-descent-to-the-actual-arithmetic-form)
    and [Flon, Theorem 5.7](https://emis.de/ft/47130#page=15).
    The common absolute octad field of degree 16 has the displayed polynomial in
    `class-group.gp`. The order proof checks the field identifications,
@@ -136,10 +135,10 @@ with the full proofs and source hypotheses in the linked files.
    are at the four finite places whose relative local degrees are all
    even, and these satisfy one sum relation. Thus the relevant full
    Brauer/Pic kernel has dimension three. See the [supported cohomology
-   proof](artifacts/m2/t268-octad-cohomology-v1/proof.md), the
-   [octad field](artifacts/m2/t269-actual-octad-fields-v1/proof.md), the
-   [maximal order](artifacts/m2/t270-octad-order-v1/proof.md), and the
-   [class group and kernel calculation](artifacts/m2/t271-class2-v1/proof.md).
+   proof](proof/descent/octad-cohomology.md), the
+   [octad field](proof/descent/octad-fields.md), the
+   [maximal order](proof/descent/octad-maximal-order.md), and the
+   [class group and kernel calculation](proof/descent/class-group-kernel.md).
 2. The obstruction \(O_i(\xi)=\xi\cup_{e_2}c_i\) takes values in
    \(H^2(K,\mu_2)=\operatorname{Br}(K)[2]\). Here \(e_2\) is the
    Weil pairing and \(c_i\) is the connecting class of \(1\) for the
@@ -159,11 +158,11 @@ with the full proofs and source hypotheses in the linked files.
    on the ordinary Selmer group. Their span is therefore a
    three-dimensional complement to
    \(T_i=\operatorname{Sel}_2(J_i/K)\cap\ker O_i\).
-   See the [octad cup-product identity](artifacts/m2/t274-octad-cup-obstruction-v1/proof.md),
-   the [conic and Kummer bridge](artifacts/m2/t275-conic-local-pairing-v1/proof.md),
-   the [completed odd-place pairings and Selmer injection](artifacts/m2/t275-conic-local-pairing-v1/result-corollaries.md#2-both-odd-places-are-non-kummer-global-kernels-on-full-sel2),
-   the [dyadic pairing argument](artifacts/m2/t276-dyadic-pairing-v2/proof.md),
-   and the [completed obstruction image and boundary complement, §§3–4](artifacts/m2/t276-dyadic-pairing-v2/result-corollaries.md#3-the-entire-supported-obstruction-image).
+   See the [octad cup-product identity](proof/descent/octad-cup-product.md),
+   the [conic and Kummer bridge](proof/descent/conic-kummer-bridge.md),
+   the [completed odd-place pairings and Selmer injection](proof/descent/odd-place-selmer-pairings.md#2-both-odd-places-are-non-kummer-global-kernels-on-full-sel2),
+   the [dyadic pairing argument](proof/descent/dyadic-pairing.md),
+   and the [completed obstruction image and boundary complement, §§3–4](proof/descent/dyadic-obstruction-image.md#3-the-entire-supported-obstruction-image).
 
    For \(H_i=H^1_{\mathrm{\acute{e}t}}(\mathcal O_K[1/210],J_i[2])\),
    the octad map induces the exact sequence
@@ -174,20 +173,20 @@ with the full proofs and source hypotheses in the linked files.
    where \(\mathrm{Nm}_i\) is the rank-three norm on the fourteen-dimensional
    supported square-class quotient. The class \(c_i\) fails the local Kummer
    condition at 5, so restriction to \(T_i\) gives an injection into the
-   eleven-dimensional norm kernel. [Exact supported sequence, §3](artifacts/m2/t274-octad-cup-obstruction-v1/proof.md#3-the-exact-obstruction-kernel-before-imposing-local-conditions)
+   eleven-dimensional norm kernel. [Exact supported sequence, §3](proof/descent/octad-cup-product.md#3-the-exact-obstruction-kernel-before-imposing-local-conditions)
    The local restrictions, including those at 5 and 7, leave the line
    spanned by mask 1656 or the plane spanned by masks 164 and 1656 as
    the only possibilities for the image. Mask 1656 is the image of the
    Kummer class of \([P+R+v_0-3W]\). On each model the conic checker
    labels the two ordered ramified points of the boundary certificate
    \(U,V\), and the class arithmetic checker labels those same points
-   \(v_0,v_1\) in the same order. See the [complete coordinate basis](artifacts/m2/t277-odd-kernel-pairing-v1/result-corollaries.md#entire-fixed-finite-result),
-   the [conic checker](artifacts/m2/t275-conic-local-pairing-v1/check.py),
-   the [class arithmetic checker](artifacts/m2/t323-prime29-class-arithmetic-v1/checker.py),
-   the local arguments [at 5](artifacts/m2/t309-local5-polar-cup-v1/proof.md)
-   and [at 7](artifacts/m2/t310-local7-new-image-v1/proof.md),
-   and the completed deductions [at 5](artifacts/m2/t309-local5-polar-cup-v1/result-corollaries.md#5-actual-full-selmer-and-rank-consequences)
-   and [at 7](artifacts/m2/t310-local7-new-image-v1/result-corollaries.md#4-every-full-usual-selmer-class-unchanged-bounds).
+   \(v_0,v_1\) in the same order. See the [complete coordinate basis](proof/descent/odd-place-coordinate-basis.md#entire-fixed-finite-result),
+   the [conic checker](proof/reference/conic-pairing-checker.py),
+   the [class arithmetic checker](proof/reference/class-arithmetic-checker.py),
+   the local arguments [at 5](proof/descent/local-image-at-five.md)
+   and [at 7](proof/descent/local-image-at-seven.md),
+   and the completed deductions [at 5](proof/descent/selmer-sieve-at-five.md#5-actual-full-selmer-and-rank-consequences)
+   and [at 7](proof/descent/selmer-sieve-at-seven.md#4-every-full-usual-selmer-class-unchanged-bounds).
 3. In each orientation the remaining local test at a dyadic completion
    has image of dimension exactly two on the obstruction-zero subgroup.
    The dimension follows from the unramified Kummer criterion and the
@@ -199,10 +198,10 @@ with the full proofs and source hypotheses in the linked files.
    lie on the line generated by 1656, so the remaining Selmer dimension
    is at most one.
    Together with the boundary summand this gives the upper bound four.
-   See the [unramified local criterion](artifacts/m2/t305-unramified-kummer-detector-v1/proof.md),
-   the [dyadic smooth-model argument](artifacts/m2/t306-dyadic-smooth-model-v1/proof.md),
-   the [completed smooth-model and local dimension calculation, §§2–3](artifacts/m2/t306-dyadic-smooth-model-v1/result-corollaries.md#2-complete-actual-transforms-valuations-and-reductions),
-   and the [completed comparison and global Selmer deduction for both models](artifacts/m2/t311-single8-fixed-image-v1/result-corollaries.md#5-every-full-selmer-class-and-the-exact-global-conclusion).
+   See the [unramified local criterion](proof/descent/unramified-kummer-criterion.md),
+   the [dyadic smooth-model argument](proof/descent/dyadic-smooth-models.md),
+   the [completed smooth-model and local dimension calculation, §§2–3](proof/descent/dyadic-local-dimensions.md#2-complete-actual-transforms-valuations-and-reductions),
+   and the [completed comparison and global Selmer deduction for both models](proof/descent/full-selmer-rank-bound.md#5-every-full-selmer-class-and-the-exact-global-conclusion).
 
 The cohomological comparisons used here are those of
 [Bruin, Poonen and Stoll, *Generalized explicit descent and its application to curves of genus 3*](https://doi.org/10.1017/fms.2016.1),
@@ -256,10 +255,10 @@ logarithm coordinates. They agree with the bottom rows of \(U\) modulo
 Using that same multiple at both embeddings shows that the two rows
 annihilate its normalized paired logarithms.
 
-- [Good reduction, finite counts and Jacobian orders](artifacts/m2/t243-certified-jacobian-reductions-v1/proof.md).
-- [Original infinity point](artifacts/m2/t241-infinity-basepoints-v1/proof.md) and [boundary point identifications](artifacts/m2/t253-remaining-boundary-points-v1/proof.md).
-- [Actual finite-precision divisor arithmetic](artifacts/m2/t323-prime29-class-arithmetic-v1/proof.md) and [extraction, integral forms, matrices and base-point tests](artifacts/m2/t324-prime29-logarithms-v2/proof.md).
-- [Full all-local integrality and lattice argument](artifacts/m2/t325-prime29-saturation-v1/proof.md), §§1–4. The stronger torsion and index details there are optional for the exclusion above.
+- [Good reduction, finite counts and Jacobian orders](proof/models/jacobian-reductions.md).
+- [Original infinity point](proof/models/infinity-basepoints.md) and [boundary point identifications](proof/models/boundary-points.md).
+- [Actual finite-precision divisor arithmetic](proof/paired-discs/class-arithmetic.md) and [extraction, integral forms, matrices and base-point tests](proof/paired-discs/integral-logarithms.md).
+- [Full all-local integrality and lattice argument](proof/paired-discs/logarithm-lattice.md), §§1–4. The stronger torsion and index details there are optional for the exclusion above.
 
 ## Whole paired discs and rational original parameters
 
@@ -280,9 +279,9 @@ The complete divisor charts used for the constants first multiply by
 group construction. The translated extraction proves the class represented
 by the finite calculation, including overlapped or nonsplit divisors.
 Its error is divisible by \(29^8\) before division by 29. [Abelian
-integration and the translated-class proof](artifacts/m2/t322-paired-chabauty-certificate-lemma-v1/proof.md) ·
-[Complete class arithmetic](artifacts/m2/t323-prime29-class-arithmetic-v1/proof.md) ·
-[Signed forms, integral logs and bounds](artifacts/m2/t324-prime29-logarithms-v2/proof.md)
+integration and the translated-class proof](proof/paired-discs/translated-class-lemma.md) ·
+[Complete class arithmetic](proof/paired-discs/class-arithmetic.md) ·
+[Signed forms, integral logs and bounds](proof/paired-discs/integral-logarithms.md)
 
 Let \(Q\) be a global point and write \(Q_\pm,W_\pm\) for the images
 of \(Q,W\) under \(\iota_\pm\). Write \(\log_\pm\) for the logarithms
@@ -333,5 +332,5 @@ disc. The original boundary computations identify their parameters as
 \(t(P)=0\), \(t(R)=1\), and \(t(W)=t(v_0)=t(v_1)=\infty\). This argument
 uses every pair of residue discs and the precise homogeneous original
 function. It proves the claimed exclusion for every rational nonbranch
-parameter, without a height bound. [Whole-ball proof](artifacts/m2/t327-rational-t-paired-cover-v1/proof.md) ·
-[Full counts and the ten explicit known-pair identifications](artifacts/m2/t327-rational-t-paired-cover-v1/realization.md#exact-known-pair-identifications)
+parameter, without a height bound. [Whole-ball proof](proof/paired-discs/whole-disc-certificate.md) ·
+[Full counts and the ten explicit known-pair identifications](proof/paired-discs/known-pair-identifications.md#exact-known-pair-identifications)

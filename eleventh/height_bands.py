@@ -15,11 +15,13 @@ import tempfile
 
 from verify import COLUMNS, HERE, METHODS, build_engines, carrier_count_rows, check_completed, require
 
-M2 = HERE/"legacy/artifacts/m2"
-LOW = M2/"t1174-baker-residual-inputs/low/run-v1"
-MID = M2/"t1120-squarefree-radical-24/smooth-carrier/adaptive-domain/full"
-SEGMENTED = M2/"t1086-fifth-residual-height-184/independent/segmented.cpp"
-UPPER_COMPARISON = M2/"t1086-fifth-residual-height-184/comparison.json"
+LOW_INPUTS = HERE/"inputs/heights/lower-carrier"
+MID_INPUTS = HERE/"inputs/heights/middle-carrier"
+LOW_TRANSCRIPTS = HERE/"transcripts/heights/lower-carrier"
+MID_TRANSCRIPTS = HERE/"transcripts/heights/middle-carrier"
+REDUCTION_HEIGHT = HERE.parent/"reduction/inputs/height"
+SEGMENTED = REDUCTION_HEIGHT/"segmented.cpp"
+UPPER_COMPARISON = REDUCTION_HEIGHT/"fifth-184.json"
 UPPER_COMPARISON_SHA256 = "50e463667c57447c317c059efae155093dc121e4c8b1c2f49915e28d646575cd"
 UPPER_BAND = (176, 184)
 UPPER_POSITIVE_WITNESS = (8 * 3**20, 4 * 3**9, 160 * 3**33, 2)
@@ -30,7 +32,7 @@ MID_STREAM_SHA256 = "549f57eb11712508011ec84d3836c90871fd1524f4f1a6f6d4a7610a446
 MID_DOMAIN_SHA256 = {
     "domain.json": "672aa230d7e9ba18240ca555c954e60b5dbd469c5fcb70998285c508b8ddb75f",
     "groups.tsv.gz": "d06d6c40d82630d455a8f1372eccaedd8a7bae4d13c176b655289d2788d972f2",
-    "banks.tsv.gz": "9064015b1c96622899032d68b779656930ea53acfdf46c1cb41f13fa8afc7df7",
+    "divisors.tsv.gz": "9064015b1c96622899032d68b779656930ea53acfdf46c1cb41f13fa8afc7df7",
 }
 LOW_CARRIER_COUNTS = (2_984, 221_785_800)
 MID_CARRIER_COUNTS = (352_614, 2_852_937_340)
@@ -83,8 +85,7 @@ def bound_bytes(path, expected):
 
 
 def mid_groups():
-    data = MID / "domain-v1"
-    bound = {name: bound_bytes(data / name, digest) for name, digest in MID_DOMAIN_SHA256.items()}
+    bound = {name: bound_bytes(MID_INPUTS / name, digest) for name, digest in MID_DOMAIN_SHA256.items()}
     domain = json.loads(bound["domain.json"])
     rows = decompress(bound["groups.tsv.gz"]).splitlines()
     by_group = defaultdict(list)
@@ -94,7 +95,7 @@ def mid_groups():
     roster = list(MID_GROUPS)
     require([spec["group"] for spec in domain["groups"]] == roster
             and sorted(by_group) == roster, "middle group coverage")
-    bank = decompress(bound["banks.tsv.gz"]).splitlines(keepends=True)
+    bank = decompress(bound["divisors.tsv.gz"]).splitlines(keepends=True)
     labelled_pairs = 0
     for spec in domain["groups"]:
         i = spec["group"]
@@ -118,14 +119,11 @@ def check_carrier_stream(output, expected, divisors, pivots, scope):
 
 def stored_carrier_bands():
     """Check complete archived arithmetic streams before a quick audit or replay."""
-    low_input = LOW / "input"
-    low_run = LOW / "full"
-    divisors = bound_bytes(low_input / "divisors.tsv", LOW_DIVISORS_SHA256)
-    pivots = bound_bytes(low_input / "pivots.tsv", LOW_PIVOTS_SHA256)
-    lower = bound_bytes(low_run / "original.stdout", LOW_STREAM_SHA256)
-    require(lower == (low_run / "alternate.stdout").read_bytes(), "lower complement archived streams")
+    divisors = bound_bytes(LOW_INPUTS / "divisors.tsv", LOW_DIVISORS_SHA256)
+    pivots = bound_bytes(LOW_INPUTS / "pivots.tsv", LOW_PIVOTS_SHA256)
+    lower = bound_bytes(LOW_TRANSCRIPTS / "counts.tsv", LOW_STREAM_SHA256)
     row_count, totals = carrier_count_rows(lower, divisors, pivots, "lower complement archived stream")
-    result = json.loads((low_run / "result.json").read_bytes())
+    result = json.loads((LOW_TRANSCRIPTS / "summary.json").read_bytes())
     require((row_count, totals[0]) == LOW_CARRIER_COUNTS and
             (result["rows"], result["divisors"], result["pivots"]) == (row_count, 1492, 74325) and
             result["aggregate"] == dict(zip(COLUMNS, totals, strict=True)) and
@@ -133,15 +131,14 @@ def stored_carrier_bands():
             result["witnesses"] == [], "lower complement archived aggregate")
     bands = [("lower-complement", divisors, pivots, 176, 184, lower)]
 
-    mid_run = MID / "run-v1"
-    raw = decompress((mid_run / "counts.tsv.gz").read_bytes())
+    raw = decompress((MID_TRANSCRIPTS / "counts.tsv.gz").read_bytes())
     require(sha256(raw).hexdigest() == MID_STREAM_SHA256, "middle archived stream digest")
     grouped = defaultdict(list)
     for line in raw.splitlines(keepends=True):
         group, record = line.split(b" ", 1)
         grouped[int(group)].append(record)
     require(list(grouped) == list(MID_GROUPS), "middle archived group coverage")
-    result = json.loads((mid_run / "result.json").read_bytes())
+    result = json.loads((MID_TRANSCRIPTS / "summary.json").read_bytes())
     group_counts = []
     mid_rows = 0
     for group, divisors, pivots in mid_groups():

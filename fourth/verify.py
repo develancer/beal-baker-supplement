@@ -1,9 +1,12 @@
 """Replay the fixed-field descent and the outer conductor-864 searches."""
 import argparse
+from ast import literal_eval
+from fractions import Fraction
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 from runpy import run_path
 import shutil
 import subprocess
@@ -13,6 +16,20 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 FIXED = run_path(str(ROOT / "fixed_rows_reference.py"))
 TRACE_PRIMES = run_path(str(ROOT / "c_sweep.py"))["trace_primes"]()
+LEAN_PROOF = ROOT.parent / "formal/BakerBeal.lean"
+INTEGER_LIST = r"\[\s*-?[0-9]+(?:\s*,\s*-?[0-9]+)*\s*\]"
+VECTOR = "!" + INTEGER_LIST
+VECTOR_LIST = rf"!\[\s*{VECTOR}(?:\s*,\s*{VECTOR})*\s*\]"
+
+
+def lean_list(source, name, literal, *, prefix=""):
+    """Read one integer list or vector literal from a named Lean declaration."""
+    declaration = (rf"^(?:private )?def {re.escape(name)}(?: : [^\n]+?)? :="
+                   rf"[ \t]*{re.escape(prefix)}({literal})[ \t]*$")
+    matches = re.findall(declaration, source, re.MULTILINE)
+    if len(matches) != 1:
+        raise ValueError(f"Expected one literal Lean declaration for {name}.")
+    return json.loads(matches[0].replace("!", ""))
 
 
 def check_characteristic_five(output):
@@ -41,13 +58,56 @@ def check_b_class(output):
     assert certify == "unconditional_class_quotient=1"
 
 
-def check_b_local(output):
-    report = json.loads(output)
-    assert report["input_sha256"] == hashlib.sha256((ROOT / "b_input.json").read_bytes()).hexdigest()
-    assert report["irreducible_reduction_prime"] == 17 and report["trace_2_j_residues_mod_5"] == [1, 3]
-    assert report["ramified_w1_frobenius_degrees"] == [6, 6]
-    assert report["ramified_w2_frobenius_degrees"] == [3, 3, 3, 3]
-    assert report["dim_sigma_theta_sum"] == [8, 2, 9]
+def check_b_input(source, supplied):
+    """Match the exact integer polynomials and rational S-unit coefficients."""
+    assert supplied["field_polynomial"] == lean_list(source, "knownTerms", INTEGER_LIST) + [1], (
+        "Line field polynomial disagrees with Lean.")
+    polynomials = {"F0": "f0", "F1": "f1", "F2": "f2", "H6": "centerTerms",
+                   "a": "numeratorA", "b": "numeratorB", "g3": "curveTerms"}
+    assert supplied["polynomials"] == {
+        key: lean_list(source, name, INTEGER_LIST) for key, name in polynomials.items()
+    }, "Fibre and j-map polynomials disagree with Lean."
+    table, = re.findall(r"^def sUnitPolynomials : [^\n]+ := !\[\n(.*?)⟩\]$", source,
+                        re.MULTILINE | re.DOTALL)
+    rows = re.findall(rf"⟨(\d+), ({INTEGER_LIST})(?:⟩,|$)", table)
+    coefficients = [[Fraction(n, int(den)) for n in json.loads(ns)] for den, ns in rows]
+    assert coefficients == [[Fraction(coefficient) for coefficient in row]
+                            for row in supplied["generators"]], "S-unit polynomials disagree with Lean."
+
+
+def check_b_fibres(source, orbit_records):
+    """Match each verified fibre character to its root and ordered place."""
+    block, = re.findall(r"^private def localRoots : [^\n]+\n((?:  \| [^\n]+\n)+)",
+                        source, re.MULTILINE)
+    root_pattern = rf"^  \| (false|true), ([0-3]) => (\[{INTEGER_LIST}(?:, {INTEGER_LIST})*\])$"
+    roots = {(ramified == "true", int(slot)): json.loads(values)
+             for ramified, slot, values in re.findall(root_pattern, block, re.MULTILINE)}
+    assert len(roots) == 8, "Incomplete 864b1 root rosters in Lean."
+    table, = re.findall(r"^private def fibreTable : [^\n]+ := \[\n(.*?)\]$", source,
+                        re.MULTILINE | re.DOTALL)
+    columns = {disc: [json.loads(v[1:]) for v in re.findall(VECTOR, entry)]
+               for disc, entry in re.findall(r"^  \((\d+), ⟨(.*?)⟩\)", table,
+                                             re.MULTILINE | re.DOTALL)}
+    assert set(orbit_records) == set(columns) == {"1", "6", "11", "16", "21", "1728"}
+    factors = {
+        False: [lean_list(source, name, INTEGER_LIST) + [1] for name in ("knownLeft", "knownRight")],
+        True: [lean_list(source, name, INTEGER_LIST) + [1] for name in ("ramifiedLeft", "ramifiedRight")],
+    }
+    for disc, places in orbit_records.items():
+        ramified = disc == "1728"
+        size = 3 if ramified else 6
+        assert len(columns[disc]) == 4*size and len(places) == 2 and all(len(p) == 2 for p in places)
+        for slot, orbit in enumerate(orbit for place in places for orbit in place):
+            characters = columns[disc][slot*size:(slot+1)*size]
+            assert orbit["factor"] == factors[ramified][slot % 2], (
+                f"864b1 factor order disagrees with Lean at disc {disc}, slot {slot}.")
+            assert len(roots[ramified, slot]) == size
+            expected = sorted(zip(roots[ramified, slot], characters, strict=True))
+            actual = sorted(zip(orbit["roots"], orbit["classes"], strict=True))
+            assert actual == expected, f"864b1 root and character pairs disagree at disc {disc}, slot {slot}."
+
+
+def check_kummer_coordinates(source, report):
     generators, torsion = report["local_generator_rows"], report["local_torsion_rows"]
     assert len(generators) == 8 and len(torsion) == 2
     known, tangent, annihilator = (report[key] for key in ("known_point_class", "tangent", "tangent_annihilator"))
@@ -56,6 +116,29 @@ def check_b_local(output):
     assert all(sum(a*x for a, x in zip(annihilator, vector, strict=True)) % 5 == 0
                for vector in generators + torsion)
     assert sum(a*x for a, x in zip(annihilator, tangent, strict=True)) % 5 == report["tangent_pairing"] == 2
+    assert generators == lean_list(source, "generators", VECTOR_LIST), "Kummer generator rows disagree with Lean."
+    assert torsion == [lean_list(source, name, VECTOR) for name in ("torsion₁", "torsion₂")], (
+        "Local torsion vectors disagree with Lean.")
+    assert tangent == lean_list(source, "tangent", VECTOR), "Tangent vector disagrees with Lean."
+    assert annihilator == lean_list(source, "tangentSeparator", VECTOR, prefix="evaluate "), (
+        "Tangent annihilator disagrees with Lean.")
+
+
+def check_b_local(output):
+    report = json.loads(output)
+    input_bytes = (ROOT / "b_input.json").read_bytes()
+    assert report["input_sha256"] == hashlib.sha256(input_bytes).hexdigest()
+    assert report["irreducible_reduction_prime"] == 17 and report["trace_2_j_residues_mod_5"] == [1, 3]
+    assert report["ramified_w1_frobenius_degrees"] == [6, 6]
+    assert report["ramified_w2_frobenius_degrees"] == [3, 3, 3, 3]
+    assert report["dim_sigma_theta_sum"] == [8, 2, 9]
+    source = LEAN_PROOF.read_text(encoding="utf-8")
+    check_b_input(source, json.loads(input_bytes))
+    check_kummer_coordinates(source, report)
+    known = report["known_point_class"]
+    assert known == [x for name in ("knownLeftClass", "knownRightClass")
+                     for x in lean_list(source, name, VECTOR)], "Known 864b1 character disagrees with Lean."
+    check_b_fibres(source, report["orbit_records"])
     discs = report["discs"]
     assert set(discs) == {"1", "6", "11", "16", "21", "1728"}, "Incomplete set of 864b1 residue discs."
     for j, entry in discs.items():
@@ -92,6 +175,21 @@ def check_c_lower_range(output):
     assert all(type(score) is int and score < 0 for _, score in scores), (
         "Expected a negative score for every signed nodal survivor.")
     assert max(score for _, score in scores) == -1_836_735
+    source = LEAN_PROOF.read_text(encoding="utf-8")
+    assert survivors == lean_list(source, "cLowShortlist", INTEGER_LIST), (
+        "Lower 864c1 signed pivot roster disagrees with Lean.")
+
+
+def check_lean_support(source, results):
+    """Compare the two Lean prime masks with the ordinary trace replay."""
+    caps, = re.findall(r"^def OuterRow\.cap : [^\n]+\n((?:  \| \.[ac] => \d+\n)+)", source, re.MULTILINE)
+    tables, = re.findall(r"^def OuterRow\.rawTable : [^\n]+\n((?:  \| \.[ac] => \[[^\]]*\]\n)+)",
+                         source, re.MULTILINE)
+    caps = dict(re.findall(r"\.([ac]) => (\d+)", caps))
+    tables = dict(re.findall(r"\.([ac]) => (\[[^\]]*\])", tables))
+    for row, label in (("a", "11:864a1:2"), ("c", "11:864c1:2")):
+        expected = [(q, mask) for q, mask in results[label]["ordinary_support"] if q <= int(caps[row])]
+        assert literal_eval(tables[row]) == expected, f"{label} ordinary prime masks disagree with Lean."
 
 
 def check_heights(output):
@@ -107,6 +205,7 @@ def check_heights(output):
         assert [place["strict_height_cap_exponent"] for place in places] == caps[label]
         assert all(place["height_floor_exponent"] == floor and
                    place["checked_counts"] == ((cutoff - 3) * (cutoff - 2)) // 2 for place in places)
+    check_lean_support(LEAN_PROOF.read_text(encoding="utf-8"), results)
     return results
 
 
@@ -118,6 +217,7 @@ def check_a_range(output):
     assert report["filter_moduli"] == sorted(TRACE_PRIMES | {144})
     assert report["preliminary_candidates"] == 1 and report["after_node"] == []
     assert report["node_data"] == [[-11793830797,[7,1684832971],[1684832971]]]
+    assert report["last_target_trace"] == 57804
 
 
 def check_c_upper_range(output):
@@ -128,6 +228,7 @@ def check_c_upper_range(output):
     expected = TRACE_PRIMES - {13} | {577}
     assert len(filters) == len(expected) and set(filters) == expected, "Incomplete upper 864c1 prime filter roster."
     counts = ((709_977, 505_547_781, 5_266_781, 5_265_862), (508, 12_537, 131, 137))
+    survivors = []
     for entry, (prefixes, magnitudes, positive, negative) in zip(report["product_search"], counts, strict=True):
         assert (entry["prefixes"], entry["magnitudes"], entry["merged_by_sign"]) == (
             prefixes, magnitudes, {"positive": positive, "negative": negative})
@@ -135,6 +236,9 @@ def check_c_upper_range(output):
         assert merged == positive + negative and len(tested) == len(passed) == len(filters)
         assert tested == [merged, *passed[:-1]] and passed[-1] == len(entry["survivors"])
         assert all(0 <= after <= before for before, after in zip(tested, passed, strict=True))
+        survivors.extend(entry["survivors"])
+    assert survivors == [[490039210732009, [37, 67, 3067, 6761, 9533]]], (
+        "Expected the sole upper 864c1 survivor with its checked prime support.")
     assert report["nodal_rejections"] == [[490039210732009,3067,3,-3068]]
 
 

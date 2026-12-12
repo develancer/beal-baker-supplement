@@ -11,10 +11,10 @@ three placements.
 ## The finite domain
 
 The exact bounds in
-[`literal-baker-closure/replay.py`](../legacy/artifacts/m2/t1120-squarefree-radical-24/literal-baker-closure/replay.py)
+[`check_literal.py`](../inputs/bounds/check_literal.py)
 give the radical and pivot limits verified by `verify_bounds` for \(k\le32\).
 The case \(k=33\) uses the explicit five radicals in
-[`strategy-after-t1102/verify_bounds.py`](../legacy/artifacts/m2/strategy-after-t1102/verify_bounds.py).
+[`check_primorial.py`](../inputs/bounds/check_primorial.py).
 The search includes the upper endpoint of each bound, and uses the union of
 the placements' domains. Both bound routines use exact integer or rational
 arithmetic.
@@ -63,7 +63,7 @@ enumeration. The driver compares the two pivot counts for every radical.
 ## Local filters and exact checks
 
 [`normalized.cpp`](normalized.cpp) uses the modular table from
-[`forward.cpp`](../legacy/artifacts/m2/t1104-mixed-radicals/thirtytwo/forward/forward.cpp).
+[`normalized-filter.cpp`](../inputs/prime-product/normalized-filter.cpp).
 At a tested prime \(\ell\nmid N\), put the equation in the form
 \(a'^{5}+b'^{11}=c^3\), with \(b'=-b\) for a fifth-power total and \(a'=-a\)
 for an eleventh-power total. Then with \(u=a'^{5}/b'^{11}\) one has
@@ -77,7 +77,7 @@ lists run from 131 to 607 for \((1,31)\) and from 401 to 929 for the other
 rows, with 80 primes in each list before dropping the divisors of \(N\).
 
 [`direct.cpp`](direct.cpp) uses the independently constructed table from
-[`check.cpp`](../legacy/artifacts/m2/t1106-repeated-base-primes/independent/check.cpp).
+[`direct-filter.cpp`](../inputs/prime-product/direct-filter.cpp).
 For each tested prime it enumerates residues \(a,b,c\) satisfying each
 placement and \(abc\equiv N\), discarding triples with two or more zero
 residues by pairwise coprimality. It intersects the resulting placement
@@ -97,7 +97,7 @@ eleventh total they bisect either side of the turning point
 contains every solution. Once an integer root divides \(S\), the searches
 check \(c=S/a\) and coprimality. The direct engine uses GMP and the normalized
 engine calls the separate Python implementation in
-[`recovery.py`](../legacy/artifacts/m2/t1104-mixed-radicals/thirtytwo/forward/recovery.py).
+[`recover.py`](../inputs/prime-product/recover.py).
 The driver compares all exact witnesses and checks any reported witness by
 direct integer substitution. The local survivor counts may differ between
 the engines because their filters differ.

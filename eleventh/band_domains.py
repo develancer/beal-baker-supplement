@@ -14,10 +14,9 @@ from math import gcd, isqrt, prod
 from operator import mul
 from pathlib import Path
 
-M2 = Path(__file__).resolve().parent / "legacy/artifacts/m2"
-LOW = M2 / "t1174-baker-residual-inputs/low"
-MID = M2 / "t1120-squarefree-radical-24/smooth-carrier/adaptive-domain"
-GROUPS = MID / "full/domain-v1"
+HEIGHT_INPUTS = Path(__file__).resolve().parent / "inputs/heights"
+LOW = HEIGHT_INPUTS / "lower-carrier"
+MID = HEIGHT_INPUTS / "middle-carrier"
 
 
 def check(ok, description):
@@ -89,8 +88,7 @@ def lower_constrained_minimum(allowed, n, j, cutoff):
 
 
 def low_check():
-    saved = LOW / "run-v1/input"
-    result = json.loads((saved / "result.json").read_bytes())
+    result = json.loads((LOW / "domain.json").read_bytes())
     lower, upper = 2**176, 2**184
     bmax, q, global_limit = root(upper, 11), root(upper, 15), root(upper**103 // 2**30, 165)
     a_limit, c_limit = root(upper, 5), root(upper, 3)
@@ -109,7 +107,7 @@ def low_check():
     primes = primes_through(281)
     pivots, exclusions, quotas = [], Counter(), Counter()
     cutoff_control = None
-    with gzip_open(saved / "quota.tsv.gz", "rt") as rows:
+    with gzip_open(LOW / "quotas.tsv.gz", "rt") as rows:
         for b in range(1, bmax + 1):
             if gcd(b, 30) == 1:
                 exclusions["unit_modulo_30"] += 1
@@ -148,9 +146,9 @@ def low_check():
 
     check(exclusions == result["excluded_counts"] and quotas == result["quota_frequency"],
           "complete lower partition and quota summary")
-    check(serial(pivots) == (saved / "pivots.tsv").read_bytes(), "complete lower native pivot list")
+    check(serial(pivots) == (LOW / "pivots.tsv").read_bytes(), "complete lower native pivot list")
     bank = minimal_bank([p for p in primes if 7 <= p <= 113], q)
-    check(serial(bank, "\t") == (saved / "divisors.tsv").read_bytes(), "complete lower native divisor list")
+    check(serial(bank, "\t") == (LOW / "divisors.tsv").read_bytes(), "complete lower native divisor list")
     check((len(pivots), len(bank), 2*len(pivots)*len(bank)) == (
           result["pivots"], result["divisors"], result["carrier_labeled_overcover"]), "lower rectangle")
     check(cutoff_control is not None, "lower diagnostic base")
@@ -187,16 +185,16 @@ def minimal_bank(primes, limit):
 
 
 def load_groups(bank):
-    data = json.loads((GROUPS / "domain.json").read_bytes())
+    data = json.loads((MID / "domain.json").read_bytes())
     specs = data["groups"]
     check(data["height_open_closed"] == [2**184, 2**201] and
           (data["q"], data["index_support"]) == (11, 21), "middle interval and exponents")
     check([s["group"] for s in specs] == list(range(30)), "middle group identifiers")
-    check(serial(bank) == decompress((GROUPS / "banks.tsv.gz").read_bytes()), "all middle divisors")
+    check(serial(bank) == decompress((MID / "divisors.tsv.gz").read_bytes()), "all middle divisors")
     check(len(bank) == data["global_bank_rows"] == 13616, "middle bank size")
     assignment = {}
     groups = [[] for _ in specs]
-    with gzip_open(GROUPS / "groups.tsv.gz", "rt") as stream:
+    with gzip_open(MID / "groups.tsv.gz", "rt") as stream:
         for line in stream:
             index, b, cut = map(int, line.split())
             check(0 <= index < 30 and b not in assignment, ("middle assignment", index, b))
@@ -260,7 +258,7 @@ def middle_check():
     all_strict = 0
     unit_example = None
     maximal_cutoff_witness = None
-    with gzip_open(MID / "profile/run-v1/data/thresholds.tsv.gz", "rt") as stream:
+    with gzip_open(MID / "quotas.tsv.gz", "rt") as stream:
         for line in stream:
             data = tuple(map(int, line.split()))
             h, b = data[:2]

@@ -1,7 +1,7 @@
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wreturn-type"
 #define main recorded_normalized_main
-#include "../legacy/artifacts/m2/t1104-mixed-radicals/thirtytwo/forward/forward.cpp"
+#include "../inputs/prime-product/normalized-filter.cpp"
 #undef main
 #pragma GCC diagnostic pop
 

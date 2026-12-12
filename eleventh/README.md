@@ -11,6 +11,32 @@ Set `CXX` for another compiler or `ARITH_PREFIX` for a nonstandard
 library installation. See the [supplement README](../README.md) for the
 common environment.
 
+## Inputs and transcripts
+
+The [endpoint inputs](inputs/bounds) contain the tables read by the native
+replay and the programs that verify them. Lean proves the sixteen required
+high rows in `Eleventh.high_endpoints`. `make audit` compares their caps
+with the actual search parameters. [Worked prime-limit example](../reduction/inputs/bounds/README.md)
+
+The signed height searches use the shared
+[comparison data and segmented engine](../reduction/inputs/height). The
+carrier searches use [height-band inputs](inputs/heights) and [high-row
+inputs](inputs/carriers). The height-band inputs include the complete
+per-pivot quota tables. The [prime-product inputs](inputs/prime-product)
+contain the two modular filters and the separate root reconstruction.
+
+[The transcripts](transcripts) contain each recorded count stream once.
+The `original` and `alternate` outputs agreed byte for byte in all 46
+high tiles and in the lower carrier band. Each replayer runs or validates
+a separate checkpoint for the digit and Newton engines against the same
+archived count stream. The decoded stream and input digests retain the
+original values. Git tag `r9` retains the historical files and path layout,
+including both copies of each paired stream and the original lower
+domain generator.
+
+The complement checkpoints bind the source of the logarithm helper. A
+work directory created before this revision needs fresh complement checkpoints.
+
 ## Heights through $2^{201}$
 
 From the supplement's top-level directory, run
@@ -20,7 +46,12 @@ same searches individually. Each interval has a strict lower and an
 inclusive upper endpoint. The four lower segmented searches test all
 three totals and allow all gcds.
 
+The assembled Lean proof obtains the first band through $2^{120}$ from
+the $(3,5,11)$ instance of the [Section 2 single-cube census](../reduction/README.md#power-searches).
+The standalone band replay below also checks that interval.
+
 ~~~sh
+python3 -B bounds.py
 python3 -B older.py --bounds-only
 python3 -B band_domains.py
 python3 -B height_bands.py --low 0 120 --jobs 8 --work ../.replay/height
@@ -88,12 +119,12 @@ checked streams. Run `python3 -B test_height_bands.py` from this
 directory for the endpoint and witness regressions.
 
 The independent forward kernel for the upper primitive band is
-`../reduction/evidence/artifacts/m2/t1086-fifth-residual-height-184/forward/cubic.cpp`.
+`../reduction/inputs/height/forward/cubic.cpp`.
 Build it with the same C++20 and GMP setup. For example, with system GMP
 from this directory run
 
 ~~~sh
-c++ -O3 -std=c++20 ../reduction/evidence/artifacts/m2/t1086-fifth-residual-height-184/forward/cubic.cpp -lgmpxx -lgmp -o /tmp/beal-forward
+c++ -O3 -std=c++20 ../reduction/inputs/height/forward/cubic.cpp -lgmpxx -lgmp -o /tmp/beal-forward
 /tmp/beal-forward primitive-37 176 184 3 5 11 2 108496
 ~~~
 
@@ -103,7 +134,7 @@ slices of length at most 64, isolating the lower-endpoint pivot
 65536. The forward sieve has bracket totals 133,787,092,
 94,280,378 and 42,901,619. Its signed interval totals agree with
 the segmented calculation, and the forward witness list is empty.
-[Comparison data](legacy/artifacts/m2/t1086-fifth-residual-height-184/comparison.json)
+[Comparison data](../reduction/inputs/height/fifth-184.json)
 
 On x86-64 Linux, the first three bands took 4, 36 and 85 seconds
 with four workers. The upper primitive replay took 12 min 27 s
@@ -139,6 +170,12 @@ python3 -B verify.py --domains --native --work ../.replay/carriers --jobs 8
 python3 -B high_complements.py --all --work ../.replay/complements --jobs 8
 ~~~
 
+`bounds.py` checks the sixteen high rows in `formal/BakerBeal.lean`
+directly using rational log enclosures. It checks every placement, the
+height and multiplicity thresholds, the inclusive pivot and radical
+caps, and the five radicals in the 33-prime case. It uses only Python's
+standard library and the literal tables in the Lean source.
+
 `older.py --bounds-only` proves the strict height and radical endpoints,
 the multiplicity caps and the primorial tail using rational bounds. It
 binds the squarefree table used by the search to the exact table checked
@@ -151,6 +188,12 @@ the congruence and all exact completion tests cover the three placements.
 The prime-product searches count each $(R,b)$ once and apply the three
 positions in that visit. The counts below are common input-domain counts
 across placements. Each placement has an empty primitive witness list.
+
+Lean derives the pivot rosters in the high carrier rows and the lower
+noncoprime carrier band. In the high rows it needs divisors over primes
+from 7 through 89. The original high noncoprime replays include that
+domain inside their bank through 109. The table gives the full original
+replay scopes. [Pivot and prime-bank proofs](high-coprime.md#coverage-in-lean)
 
 | $D$ | $k$ | Carrier labels, $\gcd(b,30)=1$ | Remaining $b$ | Labels or $(R,b)$ pairs |
 |---:|---:|---:|---|---:|
@@ -179,7 +222,7 @@ reports their combined 12,942,575,636 labels. An explicit subset is
 identified in the terminal output. The native upper endpoint comes
 from the proved parameters in `domain/inputs.py`. The stored audit
 checks the serialized heights against the same parameters. For every
-row it checks the paired output against the fixed digest of the decoded
+row it checks the archived output against the fixed digest of the decoded
 divisor and pivot banks followed by all tile streams in order. With
 `--domains` it requires both completed domain constructions per row.
 With `--native` it requires successful comparisons for both engines on
@@ -197,8 +240,45 @@ The coprime and prime-product drivers report a terminal `result.json`
 for every row. The second carrier driver records a successful comparison
 per tile. Without `--native`, that driver audits the stored transcripts
 only. [Coprime carrier proof and bounds](high-coprime.md) ·
-[Eight stored carrier totals](records/expected.json) ·
+[Eight stored carrier totals](transcripts/carriers/expected.json) ·
 [Prime-product completeness and terminal counts](high_complements/README.md)
+
+Lean also checks the product rows \((D,k)=(1,33)\) and \((2,29)\).
+For a fixed product \(N=abc\), at an auxiliary prime \(p>103\) with
+\(p\nmid N\), dividing the signed equation by the eleventh power of
+the pivot \(b\) gives the necessary residue
+\(\pm N^{15}b^{-103}\in\{t^3(t+1)^5:t\in\mathbb F_p\}\).
+`LastProduct` verifies the resulting masks for both signs on the five
+radicals of the first row. `Double29` proves completeness of the 114
+radicals of the second row and uses the inverse of 103 modulo \(p-1\)
+to share one residue computation per prime. In each row Lean checks that
+the periodic masks have empty intersection across the full positive pivot
+interval for each radical and both signs. The assembled proof uses
+`Double29.productCheck` for every pivot at $(2,29)$. The manuscript's
+coprime carrier and noncoprime product runs remain available through
+`python3 -B high_coprime.py --row 2 29 --work ../.replay/coprime` and
+`python3 -B high_complements.py --row 2 29 --work ../.replay/complements`.
+For the first row, run
+`python3 -B high_complements.py --row 1 33 --work ../.replay/complements`.
+
+`Triple26` checks \((D,k)=(3,26)\) with the same signed equation.
+It derives all 625 squarefree radicals within the stated bound and
+checks the entire interval \(1\le b\le1{,}048{,}575\) for each actual
+product \(N=3R\), with both signs. The original C++ replay is
+`python3 -B high_complements.py --row 3 26 --work ../.replay/complements`.
+
+`Triple25` checks \((D,k)=(3,25)\) over the 16,383 squarefree radicals
+within the stated bound. It checks every unitary pivot for each product
+up to the same positive cap, with both signs. The original C++ replay
+visits 211,260,040 pivot pairs. Run it with
+`python3 -B high_complements.py --row 3 25 --work ../.replay/complements`.
+
+`Double28` checks \((D,k)=(2,28)\) over 16,343 radicals. It reuses the
+finite-field masks and checks both signs for every unitary pivot. The
+original noncoprime product replay visits 284,383,749 pairs, and the
+original coprime carrier replay checks 43,716,530 labels. Run
+`python3 -B high_complements.py --row 2 28 --work ../.replay/complements` and
+`python3 -B high_coprime.py --row 2 28 --work ../.replay/coprime`.
 
 From this directory, `python3 -B test_high_searches.py` exercises the
 required-row checks and a prime-product pilot invoked from a sibling directory.

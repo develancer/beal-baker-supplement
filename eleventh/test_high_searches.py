@@ -40,27 +40,28 @@ class FinalCarrierRowsTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "incomplete or duplicate completion roster"):
                     carrier.check_completed(altered, expected, "control")
 
-    def test_paired_counts_cannot_change_with_unaltered_totals(self):
+    def test_reference_counts_cannot_change_with_unaltered_totals(self):
         row = "2-25"
-        expected = json.loads((HERE / "records/expected.json").read_bytes())
+        expected = json.loads((carrier.TRANSCRIPTS / "expected.json").read_bytes())
         with TemporaryDirectory() as work:
             fixture = Path(work)
-            shutil.copytree(HERE / "records" / row, fixture / row)
+            shutil.copytree(carrier.TRANSCRIPTS / row, fixture / row)
             cell = fixture / row / "tile-000-000"
-            lines = decompress((cell / "original.gz").read_bytes()).splitlines(keepends=True)
+            records = cell / "counts.tsv.gz"
+            lines = decompress(records.read_bytes()).splitlines(keepends=True)
             a, b = [line.split() for line in lines[:2]]
             self.assertNotEqual(a[5:8], b[5:8])
             a[5:8], b[5:8] = b[5:8], a[5:8]
             lines[:2] = [b" ".join(fields) + b"\n" for fields in (a, b)]
             wrong = compress(b"".join(lines), mtime=0)
-            for name in ("original.gz", "alternate.gz"):
-                (cell / name).write_bytes(wrong)
-            with patch.object(carrier, "DATA", fixture), patch.object(carrier, "expected_rows", return_value=expected):
+            records.write_bytes(wrong)
+            with patch.object(carrier, "TRANSCRIPTS", fixture), patch.object(
+                    carrier, "expected_rows", return_value=expected):
                 with self.assertRaisesRegex(ValueError, "stored carrier bank and streams digest"):
                     carrier.audit_row(row)
 
     def test_incomplete_expectations_fail_before_search(self):
-        complete = json.loads((HERE / "records/expected.json").read_bytes())
+        complete = json.loads((carrier.TRANSCRIPTS / "expected.json").read_bytes())
         missing_row = {key: value for key, value in complete.items() if key != "1-30"}
         cases = (
             (missing_row, (), "missing ['1-30']"),
@@ -69,11 +70,12 @@ class FinalCarrierRowsTest(unittest.TestCase):
         with TemporaryDirectory() as work:
             fixture = Path(work)
             shutil.copy2(HERE / "verify.py", fixture)
-            for directory in ("domain", "records"):
-                shutil.copytree(HERE / directory, fixture / directory)
+            shutil.copytree(HERE / "domain", fixture / "domain")
+            transcripts = fixture / "transcripts/carriers"
+            transcripts.mkdir(parents=True)
             for rows, args, diagnostic in cases:
                 with self.subTest(rows=len(rows), args=args):
-                    (fixture / "records/expected.json").write_text(json.dumps(rows))
+                    (transcripts / "expected.json").write_text(json.dumps(rows))
                     result = run_driver(fixture, "verify.py", *args)
                     self.assertNotEqual(result.returncode, 0)
                     self.assertEqual(result.stdout, "")
@@ -81,7 +83,7 @@ class FinalCarrierRowsTest(unittest.TestCase):
                     self.assertIn(diagnostic, result.stderr)
 
     def test_stored_audit_rejects_truncated_expected_height(self):
-        complete = json.loads((HERE / "records/expected.json").read_bytes())
+        complete = json.loads((carrier.TRANSCRIPTS / "expected.json").read_bytes())
         complete["2-25"]["height_upper_exponent"] = 201
         with patch.object(carrier, "expected_rows", return_value=complete):
             with self.assertRaisesRegex(ValueError, "2-25 expected.json height exponent"):
@@ -89,8 +91,8 @@ class FinalCarrierRowsTest(unittest.TestCase):
 
     def test_stored_audit_rejects_each_inconsistent_domain_height_field(self):
         row = "2-25"
-        original = json.loads((HERE / f"records/{row}/domain.json").read_bytes())
-        expected = json.loads((HERE / "records/expected.json").read_bytes())
+        original = json.loads((carrier.DATA / row / "domain.json").read_bytes())
+        expected = json.loads((carrier.TRANSCRIPTS / "expected.json").read_bytes())
         changes = {
             "height_exponent": 201,
             "height_lower_exclusive": 2**204,

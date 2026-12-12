@@ -1,7 +1,7 @@
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wreturn-type"
 #define main recorded_repeated_main
-#include "../legacy/artifacts/m2/t1106-repeated-base-primes/independent/check.cpp"
+#include "../inputs/prime-product/direct-filter.cpp"
 #undef main
 #pragma GCC diagnostic pop
 

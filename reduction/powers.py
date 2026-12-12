@@ -20,18 +20,19 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-BASE = HERE / "evidence/artifacts/m2"
+INPUTS = HERE / "inputs"
+LOW = INPUTS / "low"
 INPUT = {
-    "odd": BASE/"t1070-three-prime-gap/independent/roots.cpp",
-    "fourth": BASE/"t1072-fourth-and-two-primes/independent/fourth.cpp",
-    "repeated": BASE/"t1073-repeated-primes-factor-lines/independent/invert.cpp",
-    "cube": BASE/"t1074-distinct-single-cube/independent/periodic.cpp",
-    "cube-reference": BASE/"t1074-distinct-single-cube/progressions.cpp",
+    "odd": LOW/"odd.cpp",
+    "fourth": LOW/"fourth.cpp",
+    "repeated": LOW/"repeated.cpp",
+    "cube": LOW/"cube.cpp",
+    "cube-reference": LOW/"cube-reference.cpp",
     "low-reference": HERE/"low_reference.cpp",
     "literal": HERE/"literal.cpp",
     "literal-reference": HERE/"literal_reference.cpp",
 }
-SEGMENTED = BASE/"t1086-fifth-residual-height-184/independent/segmented.cpp"
+SEGMENTED = INPUTS/"height/segmented.cpp"
 LITERAL_COMPARISON = HERE/"literal-counts.json"
 LITERAL_CENSUS = HERE/"literal-census.json"
 LITERAL_COUNTERS = ("signed_counts", "head", "tail", "roots", "root_brackets", "root_equalities")
@@ -43,7 +44,7 @@ LOW_CENSUS = {"odd": 10, "fourth": 46, "cube": 149}
 LOW_REFERENCE = HERE/"low_reference.py"
 LOW_REFERENCE_FAMILIES = ("odd", "fourth")
 LOW_CHECK = run_path(str(LOW_REFERENCE))
-REPEATED_COMPARISON = INPUT["repeated"].parents[1] / "comparison.json"
+REPEATED_COMPARISON = LOW / "repeated-comparison.json"
 REPEATED_COUNTERS = ("exact_equalities", "zero_rejections", "imprimitive_rejections")
 
 

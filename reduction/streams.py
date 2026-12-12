@@ -6,8 +6,10 @@ from runpy import run_path
 import tarfile
 
 HERE = Path(__file__).resolve().parent
-PROOF = HERE / "evidence/artifacts/m2/t1120-squarefree-radical-24/early-fifth-cube-height"
-tools = run_path(str(PROOF / "verify.py"))
+TRANSCRIPTS = HERE / "transcripts"
+UPPER_BANDS = TRANSCRIPTS / "upper-bands"
+SUMMARY = UPPER_BANDS / "full-summary-v1"
+tools = run_path(str(UPPER_BANDS / "verify.py"))
 require = tools["require"]
 
 
@@ -16,7 +18,7 @@ def main():
     abstract, omitted = tools["roster"]()
     require(len(abstract) == 436 and len(omitted) == 720, "batch roster")
     counts, equality, segments = [], [], 0
-    with tarfile.open(HERE/"literal-streams.tar.gz",mode="r|gz") as archive:
+    with tarfile.open(TRANSCRIPTS / "literal-streams.tar.gz",mode="r|gz") as archive:
         def entry(route):
             obj = archive.next()
             name = f"batch-{index:04}/{route}.stdout"
@@ -41,8 +43,8 @@ def main():
         require(archive.next() is None, "additional archived stream")
     counts_bytes = "".join(" ".join(map(str,row))+"\n" for row in counts).encode("ascii")
     totals = [sum(row[i] for row in counts) for i in (2,3,4)]
-    result = json.loads((PROOF/"full-summary-v1/result.json").read_bytes())
-    require(counts_bytes == (PROOF/"full-summary-v1/counts.tsv").read_bytes() and
+    result = json.loads((SUMMARY / "result.json").read_bytes())
+    require(counts_bytes == (SUMMARY / "counts.tsv").read_bytes() and
             sha256(counts_bytes).hexdigest() == result["ordered_counts_sha256"], "all ordered counts")
     require(result["complete"] is True and result["counts"] == totals and
             len(counts) == result["retained_labels"] == 10434 and segments == 325866, "search geometry")

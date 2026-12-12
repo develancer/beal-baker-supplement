@@ -1,144 +1,77 @@
 # The six pure septic fields
 
-[Extract the linked proof index](#proof-and-exact-arithmetic) · [Short version for the manuscript](manuscript.tex) · [Ordered-root cover](../fano-bridge.md) · [Original verification record](validation.json)
+The [written proof](proof.md) excludes the six fields \(\mathbb Q(\sqrt[7]{3\cdot5^b})\), \(1\le b\le6\), at every rational original parameter \(t\ne0,1\). Its [derivations](proof/README.md) cover the quotient models, rank bound, and whole-disc argument and can be read directly in Git. The [ordered-root cover](../fano-bridge.md) explains the specialization step, and the [manuscript summary](manuscript.tex) gives a shorter account.
 
-The proof excludes the pure fields \(\mathbb Q(\sqrt[7]{3\cdot5^b})\)
-for \(1\le b\le6\) at every rational original parameter \(t\ne 0,1\).
-It uses explicit Fano quartics, a rank bound from a full \(2\)-descent,
-and a \(29\)-adic calculation over both embeddings of \(\mathbb Q(\sqrt{-7})\).
-The proof explains the geometry, the exact source theorems used in the
-descent, and the computations required to account for every paired disc.
+## Prepare the arithmetic bank
 
-## Proof and exact arithmetic
-
-`archive.tar.zst` and `archive-extra.tar.zst` contain the exact equations and maps, the mathematical
-dependency files for the descent and the \(29\)-adic calculation, the
-producer and checker source programs, and their data. They preserve the relative layout
-expected by the pinned arithmetic engines. `assemble.py` records how
-they were constructed. A separate replay directory holds newly generated
-certificates and logs.
-
-The banks omit historical copies of publications, old toolchain files,
-and retrieval metadata. [The provenance manifest](provenance.json)
-records the exact omitted paths, their original byte counts and hashes,
-and the historical readers that used them solely as file fingerprints.
-`portable-reader.py` checks the source hash and exact guard text before
-making these fingerprints optional for the named absent files. A supplied
-copy still has to pass the original byte comparison. All arithmetic
-inputs retain their original bytes and checks. The archives have pinned
-SHA-256 digests. The member inventory records the size and SHA-256 of
-each of the 5,596 supplied file paths, including archived hardlinks, and
-the three aliases installed at extraction. These two files describe the
-distributed archives. The original verification record linked above gives
-the earlier runs and their archive versions. [Archive readback](archive-readback.json) · [Member inventory](bank-members.json.gz)
-
-The fake-descent checker uses the verbatim degree-eight table from GAP
-TransGrp 3.6.5, attributed to Conway, Hulpke and McKay. The data are
-covered by the Artistic License 2.0. [Upstream source](https://github.com/hulpke/transgrp) · [Upstream licensing notice](licenses/gap-transgrp-LICENSE.txt) · [Artistic License 2.0](licenses/Artistic-2.0.txt)
-
-Run the examples from this directory. They put the extracted banks and
-generated results in the supplement's ignored `.replay/` directory. To
-browse the proof without running the arithmetic, open
-the `bank/proof.md` path printed by the command. The links to the
-ordered-root cover and archived derivations resolve from that root.
+From the supplement root, fetch the Git LFS archive when you want to run the arithmetic.
 
 ```sh
-python3 replay.py --extract-only --work ../../../.replay/pure-inputs
+git lfs pull --include="septic/full/pure/bank.tar.zst"
 ```
 
-Use a Python 3.12 environment with SageMath and `gmpy2==2.3.0`, a normal
-Python 3.12 interpreter, PARI/GP with `bnfcertify(B,1)`, and `zstd`.
-The lab runs used SageMath 10.9 and GP 2.19.0. The script finds the tools
-on `PATH`. Use `--sage-python /path/to/sage-python` and `--gp /path/to/gp`
-to select a particular installation.
+Run the remaining examples from this directory. The first command checks and extracts the bank and prints the path to its proof index. It needs Python 3 and zstd.
 
 ```sh
-python3 replay.py --bank ../../../.replay/pure-inputs/bank --work ../../../.replay/pure-full --complete
+python3 -B replay.py --extract-only --work ../../../.replay/pure-inputs
 ```
 
-You can also omit `--bank`. On first use the driver checks both archive
-digests and extracts the files to `WORK/bank`. In either mode it checks
-the full extracted inventory before proceeding, including when
-`--extract-only` reuses `WORK/bank`. A valid prepared bank can be
-reused without the compressed files present. On explicit reuse with
-`--bank`, the driver compares the extracted reader pages with the
-current supplement and prints a refresh command if they differ. The
-replay can proceed after the arithmetic inventory passes. Run the
-printed `--extract-only` command to update the pages. If the bank has
-been renamed, the command specifies it with `--bank`. Keep the replay
-work directory outside the bank.
+`bank.tar.zst` occupies 1,394,389,172 bytes (1.30 GiB). The replayer checks its SHA-256, extracts into a temporary directory, reconstructs the gzip files with shared payloads, and compares all 5,599 files with the original [path and SHA-256 inventory](bank-members.json.gz). Only then does it install the bank. Preparing a bank once lets later replays verify and reuse it.
 
-Use `--upstream` with a task number from [the replay plan](upstream-plan.json)
-to run a specified earlier exact checker. The driver checks the plan's
-command arguments and output bindings against a fixed digest and compares
-its list of 61 stages in 52 packages with the original verification record.
-It checks each fresh output against the recorded certificate digest or the
-required arithmetic fields in [the terminal results](upstream-results.json).
-For each of the four checkers that queries a ledger, the driver
-loads that checker's SHA-256-bound `accepted-inputs.json` into a temporary
-read-only SQLite table. The paired-disc table has 149 rows. The original
-full-record comparisons run against these tables, which are removed when
-the checker exits. Each stage reads its frozen prerequisites from the bank
-and writes fresh results under `WORK`.
+The `r9` tag preserves the original two archives, which occupy 1,921,125,121 bytes (1.79 GiB). To use them with the current replayer, place both LFS file contents in the same directory and pass `--archive /path/to/archive.tar.zst`. The [original archive readback](provenance/archive-readback.json) and the [supplementary path list](provenance/archive-extra-paths.txt) describe that distribution. [Omitted historical source fingerprints](provenance.json) are bound to their exact paths and the source guards that used them.
 
-The rank calculations use exact certificate data and the independent
-ordinary class-group calculation. `--complete` checks that all required
-earlier stages and all nine main calculations have completed. The main
-calculations have the following roles.
+The fake-descent checker uses the verbatim degree-eight table from GAP TransGrp 3.6.5, attributed to Conway, Hulpke and McKay. [Upstream source](https://github.com/hulpke/transgrp) · [Copyright notice](licenses/gap-transgrp-LICENSE.txt) · [Artistic License 2.0](licenses/Artistic-2.0.txt)
+
+## Replay the arithmetic
+
+Use SageMath with `gmpy2==2.3.0` and PARI/GP with `bnfcertify(B,1)`. The reference runs used Python 3.12.3, SageMath 10.9 and GP 2.19.0. Use `--sage-python /path/to/sage-python` and `--gp /path/to/gp` to select executables.
+
+```sh
+python3 -B replay.py --bank ../../../.replay/pure-inputs/bank --work ../../../.replay/pure-full --complete
+```
+
+`--complete` runs all 61 upstream checks and the nine calculations below. Each stage reads its frozen inputs from the bank and writes certificates and logs in the separate work directory. [Replay plan](upstream-plan.json) · [Expected arithmetic outputs](upstream-results.json) · [Original verification record](validation.json)
 
 | Stage | Calculation |
 | --- | --- |
-| `resolvent` | Both Fano orbits and all resolvent coefficients using formal Newton iteration at infinity. |
-| `model` | The exact quartic smoothness tests and both directions of the original-parameter isomorphisms. |
-| `class-group` | The unconditional degree-16 class-group certificate used in the descent. |
-| `rank-at-5`, `rank-at-7`, `rank-at-2` | The local image restrictions giving the Selmer dimension bound of four. See **Global rank and the logarithm matrix** in the proof index and its links to the descent and three local arguments. |
-| `class-arithmetic`, `logarithms` | The translated charts, divisor logarithms, Smith and kernel computations, and two-log uniqueness test. See **Whole paired discs and rational original parameters** and the linked proof of integral forms and logarithm tails. |
-| `paired-discs` | Both 1,849-disc censuses and whole-output independent comparisons. Each orientation has five labelled known-point pairs and zero unresolved pairs. The proof index links the final point identifications and whole-disc argument. |
+| `resolvent` | Both Fano orbits and the full resolvent coefficients. |
+| `model` | Smoothness of the quartics and both compositions of the isomorphisms preserving the original parameter. |
+| `class-group` | Unconditional degree-16 class-group certificate. |
+| `rank-at-5`, `rank-at-7`, `rank-at-2` | Local image restrictions for the global Selmer dimension bound of four. |
+| `class-arithmetic`, `logarithms` | Translated charts, divisor logs, and the two-log uniqueness test. |
+| `paired-discs` | Both 1,849-disc censuses and independent whole-output comparisons. Each orientation has five labelled known-point pairs and zero unresolved pairs. |
 
-Use one or more `--stage` options to run selected computations. Each
-stage writes logs under `WORK/logs`. To repeat an interrupted stage or
-check an individual stage again, reuse the verified bank with a new work
-directory. The four paired-disc subprocesses start from the beginning
-of the selected stage. The top-level `make` commands keep one bank at
-`WORK/pure/bank` and allocate a fresh `WORK/pure/run-*/` directory for
-each full pure replay.
+Use `--stage NAME` for a single calculation or `--upstream NUMBER` for one upstream package. Repeat either option to select several calculations. Reuse the bank and give a fresh `--work` directory for a new run.
 
 ```sh
-python3 replay.py --bank ../../../.replay/pure-inputs/bank --work ../../../.replay/pure-discs --stage paired-discs
-python3 replay.py --bank ../../../.replay/pure-inputs/bank --work ../../../.replay/pure-discs-retry --stage paired-discs
+python3 -B replay.py --bank ../../../.replay/pure-inputs/bank --work ../../../.replay/pure-discs --stage paired-discs
 ```
 
-A retry can extract successfully after an interrupted extraction. A hard
-kill can leave a `bank-partial-*` directory in `WORK`, which can be removed
-after the killed process has stopped to reclaim space. Fresh results are compared on their
-uncompressed certificate bytes so gzip implementation differences are
-permitted. The two archives together occupy 1.79 GiB. The checked
-extraction took 3.7 seconds and occupied 2.10 GiB on the validation
-machine. Checking a reused bank took 3.0 seconds.
+The paired-disc output is in `WORK/paired-discs/full-checker/output/verification.json`. The verification compares each uncompressed certificate, allowing different gzip implementation details in newly generated outputs. The proof explains how the finite precision bounds imply statements on whole discs.
 
-With the distributed archives, SageMath 10.9 and Python 3.12.3, the
-second review's `--bank ... --stage paired-discs` run took 15 minutes
-37 seconds, including the bank check, and used 1.17 GiB of peak
-resident memory. The first review's `--stage paired-discs` run took
-11 minutes 42 seconds including extraction.
-The prototype command
-`python3 -B .work/review-septic-v1/compact-runner.py paired-discs class_group`
-took 16 minutes 3 seconds. It ran the paired-disc chain and PARI
-class-group certificate concurrently on an already extracted test
-bank. In recorded individual runs, `--stage resolvent` took 5 seconds,
-`--stage model` about 25 minutes, and `--stage class-group`
-6 minutes 23 seconds. The second review measured the 61 upstream
-checks in 28 minutes 17 seconds. `--complete` runs those checks and
-all the main stages in the table.
+## Paired discs in Lean
 
-The paired-disc certificates, checkpoints and logs added 396 MiB. Both
-fresh full certificates matched the archived uncompressed SHA-256
-`57112efc4fbd024a5051184dd1558df4d317a8589f41fea64c48729f9da1702f`.
-The independent check writes the final counts to
-`WORK/paired-discs/full-checker/output/verification.json`.
+`FanoDiscs.model` describes the two orders of the places above 29.
+Lean enumerates the projective residue points of both quartics and
+checks the 43 centres at each place. The ordered pairs number 1,849
+in each order. The kernel reconstructs the normalized equations from
+the finite jets and the kernel rows, then checks the raw and affine
+exclusions and all 78 terminal systems. An invertible two-by-two
+linear term gives uniqueness for the two selected equations at the
+computed precision. The third equation excludes 68 pairs. The
+remaining five pairs in each order are the named point discs.
 
-The quartic computation and the class-group certificate use GMP and
-PARI/GP respectively. The paired-disc and local-image stages have
-independent checker implementations. Checking the terminal tabulation
-alone would leave the global rank, the global meaning of the computed
-logarithms, and the passage from finite precision to whole discs open.
+`RationalFanoDiscTransfer` supplies the chart assignment for an actual
+specialized point, the correspondence between its maps and logarithms
+and the finite equations, and the known-disc identification for the
+original parameter. Lean checks the left kernels of the recorded
+logarithm matrices modulo the seventh power of 29. The written proof derives these inputs from the
+rank bound and the whole-disc uniqueness calculation. The native
+`paired-discs` stage derives the arithmetic from its verified bank
+and independently reproduces the two ordered lists. [Written proof and local calculation](proof.md)
+
+To rebuild the compact archive from a verified bank, use the command below. The distributed byte digest in `replay.py` corresponds to zstd 1.5.5. The original archive builder and size record document the earlier distribution.
+
+```sh
+python3 -B compact-bank.py --bank ../../../.replay/pure-inputs/bank --output ../../../.replay/bank.tar.zst
+```

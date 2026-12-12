@@ -18,7 +18,8 @@ import tempfile
 from domain.inputs import LOWER, ROWS, parameters
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE / "records"
+DATA = HERE / "inputs/carriers"
+TRANSCRIPTS = HERE / "transcripts/carriers"
 COLUMNS = ("labels", "coprime", "root_classes", "positive", "negative", "witnessed")
 METHODS = ("digit", "newton")
 TILE_SHAPES = {
@@ -46,12 +47,13 @@ def require(ok, message):
 
 @lru_cache(maxsize=1)
 def expected_rows():
-    rows = json.loads((DATA / "expected.json").read_bytes())
-    require(isinstance(rows, dict), "records/expected.json must contain a row object")
+    path = TRANSCRIPTS / "expected.json"
+    rows = json.loads(path.read_bytes())
+    require(isinstance(rows, dict), f"{path} must contain a row object")
     missing = sorted(set(ROWS) - rows.keys())
     extra = sorted(rows.keys() - set(ROWS))
     require(not missing and not extra,
-            f"records/expected.json row keys differ from the required carrier rows "
+            f"{path} row keys differ from the required carrier rows "
             f"(missing {missing}, unexpected {extra})")
     require(set(ROWS) == set(TILE_SHAPES) == set(ARCHIVED_ROWS) and len(ROWS) == len(TILE_SHAPES),
             "carrier case roster differs from the eight certified layouts")
@@ -102,7 +104,7 @@ def read_row(row):
             f"{row} domain.json height interval must equal the proved interval (2^{lower.bit_length()-1}, 2^{exponent}]")
     divisors, pivots = [decompress((directory / (name+".tsv.gz")).read_bytes()).splitlines(True)
                         for name in ("divisors", "pivots")]
-    cells = sorted(directory.glob("tile-*-*"))
+    cells = sorted((TRANSCRIPTS / row).glob("tile-*-*"))
     dcount, bcount = TILE_SHAPES[row]
     coords = list(product(range(dcount), range(bcount)))
     require([cell.name for cell in cells] == required_tiles(row), f"{row} incomplete partition")
@@ -155,8 +157,7 @@ def audit_row(row):
         divisor_bytes, pivot_bytes = b"".join(ds), b"".join(bs)
         binding = json.loads((cell/"slice.json").read_bytes())
         require(binding == {"d_part_sha256": digest(divisor_bytes), "b_part_sha256": digest(pivot_bytes)}, cell)
-        raw = decompress((cell/"original.gz").read_bytes())
-        require(raw == decompress((cell/"alternate.gz").read_bytes()), cell)
+        raw = decompress((cell/"counts.tsv.gz").read_bytes())
         archived.update(sha256(raw).digest())
         _, counts = carrier_count_rows(raw, divisor_bytes, pivot_bytes, cell)
         totals = [a + b for a, b in zip(totals, counts, strict=True)]
@@ -214,9 +215,8 @@ def control(work):
 def replay_cell(job):
     work, receipts, row, cell, method, executable_digest = job
     dest=work/(row+"-"+cell.name)
-    reference="original.gz" if method=="digit" else "alternate.gz"
     lower, upper = proved_height_interval(row)
-    expected = decompress((cell/reference).read_bytes())
+    expected = decompress((cell/"counts.tsv.gz").read_bytes())
     receipt = receipts / row / cell.name / (method+".json")
     binding = {
         "executable_sha256": executable_digest,
@@ -270,7 +270,7 @@ def main():
         counts=audit_row(row)
         total+=counts["labels"]
         print(row,counts,flush=True)
-    print(f"Paired stored transcripts cover {total} carrier labels for {scope}",flush=True)
+    print(f"Stored reference transcripts cover {total} carrier labels for {scope}",flush=True)
     if args.domains:
         from concurrent.futures import ProcessPoolExecutor
         required = set(product(rows, METHODS))

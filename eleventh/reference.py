@@ -13,8 +13,7 @@ import json
 import subprocess
 import sys
 
-from domain.inputs import squarefree_rows
-from older import task
+from domain.inputs import LITERAL_ENDPOINTS, squarefree_rows
 from verify import HERE, require
 
 
@@ -171,7 +170,7 @@ def parameters(D,k):
         require(len(records)==3,"squarefree row")
         return (max(r["radical_thousandths"] for r in records)*P-1)//1000,max(r["b_cap"] for r in records),max(r["height_exponent"] for r in records)
     if D==2:
-        table=json.loads((HERE/"parameters/literal-replay.stdout").read_bytes())
+        table=json.loads(LITERAL_ENDPOINTS.read_bytes())
         return (max(table["D2_radical_thousandths"][str(k)])*P-1)//1000,table["D2_b_inclusive"][str(k)],290
     if D==3:
         return (4 if k==25 else 2)*P,2**20-1,219
@@ -188,7 +187,8 @@ def baker_possible(height,factors):
     """A positive upper enclosure is retained conservatively, including any tie."""
     import runpy
     if not hasattr(baker_possible,"logs"):
-        baker_possible.logs=runpy.run_path(str(task(1104)/"thirtytwo/cutoffs.py"))["logs"]
+        cutoffs = HERE.parent / "reduction/inputs/bounds/cutoffs.py"
+        baker_possible.logs = runpy.run_path(str(cutoffs))["logs"]
     R=prod(factors)
     k=len(factors)
     return height<Fraction(6*R,5*factorial(k))*baker_possible.logs(R)[1]**k

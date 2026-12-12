@@ -23,7 +23,7 @@ from verify import COLUMNS, METHODS, build_engines, control
 
 ROWS = tuple((d, k) for d, end in ((1, 30), (2, 29)) for k in range(25, end+1))
 PLACEMENTS = ("fifth", "eleventh", "cube")
-COMPARISON = HERE / "high-coprime-counts.json"
+COMPARISON = HERE / "transcripts/carriers/coprime.json"
 TOTAL_LABELS = 3_965_315_718
 CUTOFF = 89
 PIVOT_TILE = 60000

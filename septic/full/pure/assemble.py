@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path, PurePosixPath
 import subprocess
@@ -80,7 +81,7 @@ def inventory(repo):
     return selected
 
 
-def make_archive(repo, target, inventory):
+def make_archive(repo, target, inventory, gzip_headers=None):
     if target.exists():
         raise FileExistsError(target)
     temporary = target.with_name(target.name+'.partial')
@@ -89,6 +90,12 @@ def make_archive(repo, target, inventory):
         zstd = subprocess.Popen(['zstd', '-q', '-6', '-T2', '-c'], stdin=subprocess.PIPE, stdout=output)
         try:
             with tarfile.open(fileobj=zstd.stdin, mode='w|', format=tarfile.PAX_FORMAT) as pack:
+                if gzip_headers is not None:
+                    encoded = json.dumps(gzip_headers, separators=(',', ':')).encode()
+                    obj = tarfile.TarInfo('gzip-headers.json')
+                    obj.mode = 0o644
+                    obj.size = len(encoded)
+                    pack.addfile(obj, io.BytesIO(encoded))
                 for name, binding in sorted(inventory.items()):
                     path = resolve_inside(repo, name)
                     with path.open('rb') as item:

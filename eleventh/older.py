@@ -8,25 +8,18 @@ from runpy import run_path
 import subprocess
 import sys
 
-from domain.inputs import squarefree_rows
-from height_bands import (EXPECTED_WITNESSES, bound_bytes, floor_root,
+from domain.inputs import BOUNDS, CARRIER_HEIGHTS, LITERAL_ENDPOINTS, squarefree_rows
+from height_bands import (EXPECTED_WITNESSES, REDUCTION_HEIGHT, bound_bytes, floor_root,
                           stored_carrier_bands, upper_primitive_reference)
-from verify import HERE, require
+from verify import require
 
-LEGACY=HERE/"legacy"
-M2=LEGACY/"artifacts/m2"
 INITIAL_COMPARISON_SHA256 = "3f998adf82038ff541000bf9f0972ba76e1a10bd43e10afc2dd6a5df62f995af"
 BAND_COMPARISONS = (
-    (1080, 120, 152, "fd6d72da71499b415fb990c4eafb74112729161489e4d1ea52b2b851a51e97ff"),
-    (1082, 152, 159, "da3987c662dacdfa151a54c92326509620bb010f2a0d689033131bdedef67f29"),
-    (1084, 159, 176, "20bc0b1c6f8d45589f56cc24b15121dba42cd39e66427a9b8ad40145abad4dc4"),
+    (120, 152, "fd6d72da71499b415fb990c4eafb74112729161489e4d1ea52b2b851a51e97ff"),
+    (152, 159, "da3987c662dacdfa151a54c92326509620bb010f2a0d689033131bdedef67f29"),
+    (159, 176, "20bc0b1c6f8d45589f56cc24b15121dba42cd39e66427a9b8ad40145abad4dc4"),
 )
 
-
-def task(i):
-    choices = list(M2.glob(f"t{i}-*"))
-    require(len(choices) == 1, f"T{i}: unique proof directory required")
-    return choices[0]
 
 def read(path):
     return json.loads(path.read_bytes())
@@ -34,13 +27,13 @@ def read(path):
 
 def bounds():
     squarefree_rows()
-    numerical=task(1120)/"literal-baker-closure/replay.py"
+    numerical=BOUNDS/"check_literal.py"
     actual=subprocess.check_output([sys.executable,"-B",numerical])
-    require(json.loads(actual)==read(HERE/"parameters/literal-replay.stdout"),"literal endpoint replay")
-    actual=subprocess.check_output([sys.executable,"-B",task(1174)/"high-bounds/remaining.py"])
-    require(json.loads(actual)==read(HERE/"parameters/remaining.stdout"),"row endpoint replay")
+    require(json.loads(actual)==read(LITERAL_ENDPOINTS),"literal endpoint replay")
+    actual=subprocess.check_output([sys.executable,"-B",BOUNDS/"check_heights.py"])
+    require(json.loads(actual)==read(CARRIER_HEIGHTS),"row endpoint replay")
     s=Fraction(103,165)
-    helpers=run_path(str(M2/"strategy-after-t1102/verify_bounds.py"))
+    helpers=run_path(str(BOUNDS/"check_primorial.py"))
     helpers["height_cutoff"](s,290,33)
     helpers["height_cutoff"](s,176,21,Fraction(2,11))
     helpers["height_cutoff"](s,184,22,Fraction(2,11))
@@ -96,10 +89,10 @@ def check_signed_comparison(data, lo, hi):
 
 
 def low_records():
-    path = task(1074) / "comparison.json"
+    path = REDUCTION_HEIGHT / "single-cube-120.json"
     check_initial_comparison(json.loads(bound_bytes(path, INITIAL_COMPARISON_SHA256)))
-    for t, lo, hi, digest in BAND_COMPARISONS:
-        path = task(t) / "comparison.json"
+    for lo, hi, digest in BAND_COMPARISONS:
+        path = REDUCTION_HEIGHT / f"fifth-{hi}.json"
         check_signed_comparison(json.loads(bound_bytes(path, digest)), lo, hi)
     row = upper_primitive_reference()
     require((row["raw_pivots"], row["source_pivots"], row["witnesses"]) == (108494, 28931, []),

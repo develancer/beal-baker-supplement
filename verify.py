@@ -26,7 +26,7 @@ REGRESSIONS = (
 
 def run(*words, env, validate=None):
     command = [str(word) for word in words]
-    print("\n" + " ".join(command), flush=True)
+    print("\n" + shlex.join(command), flush=True)
     if validate is None:
         subprocess.run(command, cwd=ROOT, env=env, check=True)
         return
@@ -95,6 +95,14 @@ def check_quintic_345(output):
         raise ValueError('The (3,4,5) quintic case list is incomplete.')
 
 
+def check_fns_levels(output):
+    lines = output.splitlines()
+    levels = (3, 6, 9, 18, 27, 54, 96, 288, 864)
+    if ([row.split(',', 1)[0] for row in lines[:-1]] != [f'[{level}' for level in levels]
+            or lines[-1:] != ['22 rational forms, 2 quadratic orbits, and 1 surplus 288d1 form.']):
+        raise ValueError('The Frey newform enumeration output is incomplete.')
+
+
 def check_lower_bands(completed):
     boundaries = (0, 120, 152, 159, 176, 184)
     expected = [(lo, hi, lo == 176) for lo, hi in zip(boundaries, boundaries[1:])]
@@ -135,26 +143,78 @@ def check_supplement(mode, jobs, work, fresh_searches):
     sage_python = env.get("SAGE_PYTHON")
     if not sage_python and prefix and (prefix / "bin/python").is_file():
         sage_python = str(prefix / "bin/python")
-    if mode in {"source-345", "replay"}:
+
+    def source_345():
         sources = reduction / "siksek-stoll"
         run(sys.executable, "-B", sources / "section5.py", env=env, validate=check_local_345)
         run(sys.executable, "-B", sources / "q_factors.py", env=env, validate=check_rational_345)
         sage_env = dict(env, SAGE_PYTHON=sage_python) if sage_python else env
         run(ROOT / "sage-python.sh", "-B", sources / "quintic.py", env=sage_env, validate=check_quintic_345)
-        if mode == "source-345":
-            return
 
     septic = Path("septic")
     fourth = Path("fourth")
     eleventh = Path("eleventh")
     septic_full = septic / "full"
+    sage_options = ["--sage-python", sage_python] if sage_python else []
+    prefix_gp = prefix / "bin/gp" if prefix else None
+    gp = env.get("GP") or (str(prefix_gp) if prefix_gp and prefix_gp.is_file() else "gp")
+    gp_septic = env.get("SEPTIC_GP") or gp
 
-    def septic_checks():
-        for item in ("independence.py", "check_linear.py", "verify.py"):
-            python(septic / item)
+    def septic_finite_checks(*, fixed_field):
+        python(septic / "independence.py")
+        if fixed_field:
+            # The fixed-field checker also runs the linear and character checks.
+            python(septic / "check.py", "--gp", gp_septic, *sage_options)
+        else:
+            python(septic / "check_linear.py")
+            python(septic / "verify.py")
         python(septic_full / "fano_branches.py")
 
-    def eleventh_band_checks():
+    def reduction_audit():
+        for item in ("envelope.py", "streams.py", "census.py"):
+            python(reduction / item)
+
+    def eleventh_inputs(*, bounds_only):
+        python(eleventh / "bounds.py")
+        python(eleventh / "older.py", *(["--bounds-only"] if bounds_only else []))
+        if not bounds_only:
+            python(eleventh / "reference.py")
+
+    def quick():
+        reduction_audit()
+        python(reduction / "inputs/modular/even/lean_scope.py")
+        eleventh_inputs(bounds_only=False)
+        python(eleventh / "verify.py")
+        septic_finite_checks(fixed_field=False)
+
+    def modular_checks():
+        run(gp, "-q", "-f", reduction / "inputs/modular/cartan/levels.gp",
+            env=env, validate=check_fns_levels)
+        python(reduction / "modular.py", "all")
+
+    def reduction_checks():
+        source_345()
+        python(reduction / "envelope.py")
+        modular_checks()
+        python(reduction / "powers.py", "all", "--jobs", jobs, "--work", work / "powers")
+        python(reduction / "census.py", "--work", work / "powers")
+
+    def septic_checks():
+        septic_finite_checks(fixed_field=True)
+        python(septic_full / "irreducibility/check.py", *sage_options, "--jobs", jobs)
+        prefix_options = ["--prefix", prefix] if prefix else []
+        independent = ["--independent"] if fresh_searches else []
+        python(septic_full / "hunter/verify.py", "--full", "--work", work / "hunter",
+               "--jobs", jobs, "--gp", gp_septic, *sage_options, *prefix_options, *independent)
+        replay_pure(work / "pure", "--complete", "--gp", gp_septic, *sage_options, env=env)
+
+    def fourth_checks():
+        fourth_work = Path(tempfile.mkdtemp(prefix="fourth-", dir=work))
+        python(fourth / "verify.py", "--gp", env.get("FOURTH_GP") or gp, *sage_options,
+               "--output", fourth_work / "logs")
+
+    def eleventh_band_checks(*, bounds_only=True):
+        eleventh_inputs(bounds_only=bounds_only)
         python(eleventh / "band_domains.py")
         height_options = ["--jobs", jobs, "--work", work / "height-bands"]
         completed = []
@@ -167,65 +227,52 @@ def check_supplement(mode, jobs, work, fresh_searches):
         check_lower_bands(completed)
         python(eleventh / "height_bands.py", "--middle", *height_options)
 
-    if mode == "eleventh-bands":
-        python(eleventh / "older.py", "--bounds-only")
-        eleventh_band_checks()
-        return
+    def eleventh_checks():
+        eleventh_band_checks(bounds_only=False)
+        python(eleventh / "verify.py", "--domains", "--native", "--jobs", jobs,
+               "--work", work / "high-carriers")
+        python(eleventh / "high_coprime.py", "--work", work / "high-coprime", "--jobs", jobs)
+        python(eleventh / "high_complements.py", "--all", "--work", work / "high-complements",
+               "--jobs", jobs)
 
-    if mode != "septic":
-        for item in ("envelope.py", "streams.py", "census.py"):
-            python(reduction / item)
-        python(eleventh / "older.py")
-        python(eleventh / "reference.py")
-        python(eleventh / "verify.py")
-    septic_checks()
-    if mode == "quick":
-        return
+    def arithmetic():
+        reduction_audit()
+        eleventh_inputs(bounds_only=False)
+        septic_finite_checks(fixed_field=True)
+        modular_checks()
+        python(reduction / "powers.py", "all", "--pilot", "--jobs", jobs)
+        fourth_checks()
+        python(eleventh / "verify.py", "--pilot")
 
-    sage_options = ["--sage-python", sage_python] if sage_python else []
-    prefix_gp = prefix / "bin/gp" if prefix else None
-    gp = env.get("GP") or (str(prefix_gp) if prefix_gp and prefix_gp.is_file() else "gp")
-    gp_septic = env.get("SEPTIC_GP") or gp
-    gp_fourth = env.get("FOURTH_GP") or gp
-    python(septic / "check.py", "--gp", gp_septic, *sage_options)
-    if mode in {"replay", "septic"}:
-        python(septic_full / "irreducibility/check.py", *sage_options, "--jobs", jobs)
-        prefix_options = ["--prefix", prefix] if prefix else []
-        independent = ["--independent"] if fresh_searches else []
-        python(septic_full / "hunter/verify.py", "--full", "--work", work / "hunter",
-               "--jobs", jobs, "--gp", gp_septic, *sage_options, *prefix_options, *independent)
-        replay_pure(work / "pure", "--complete", "--gp", gp_septic, *sage_options, env=env)
-    if mode == "septic":
+    if mode == "replay":
+        run(ROOT / "formal/check.sh", env=env)
+        python(reduction / "powers.py", "all", "--pilot", "--jobs", jobs)
+        for check in (reduction_checks, septic_checks, fourth_checks, eleventh_checks):
+            check()
         return
-
-    python(reduction / "modular.py", "all")
-    python(reduction / "powers.py", "all", "--pilot", "--jobs", jobs)
-    fourth_work = Path(tempfile.mkdtemp(prefix="fourth-", dir=work))
-    python(fourth / "verify.py", "--gp", gp_fourth, *sage_options,
-           "--output", fourth_work / "logs")
-    python(eleventh / "verify.py", "--pilot")
-    if mode == "arithmetic":
-        return
-
-    run(ROOT / "formal/check.sh", env=env)
-    python(reduction / "powers.py", "all", "--jobs", jobs, "--work", work / "powers")
-    python(reduction / "census.py", "--work", work / "powers")
-    eleventh_band_checks()
-    python(eleventh / "verify.py", "--domains", "--native", "--jobs", jobs,
-           "--work", work / "high-carriers")
-    python(eleventh / "high_coprime.py", "--work", work / "high-coprime", "--jobs", jobs)
-    python(eleventh / "high_complements.py", "--all", "--work", work / "high-complements", "--jobs", jobs)
+    {
+        "quick": quick,
+        "arithmetic": arithmetic,
+        "source-345": source_345,
+        "reduction": reduction_checks,
+        "septic": septic_checks,
+        "fourth": fourth_checks,
+        "eleventh": eleventh_checks,
+        "eleventh-bands": eleventh_band_checks,
+    }[mode]()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--quick", dest="mode", action="store_const", const="quick",
-                       help="rational bounds, finite-field checks, controls and saved transcripts (default)")
+                       help="rational bounds, finite controls and the saved reduction and eleventh-power streams (default)")
     modes.add_argument("--arithmetic", dest="mode", action="store_const", const="arithmetic",
                        help="also run the modular tests, the two fixed-field descents and compiled controls")
     modes.add_argument("--replay", dest="mode", action="store_const", const="replay",
-                       help="check Lean, reproduce the septic proof, and rerun all exclusion searches")
+                       help="check Lean and rerun all four arithmetic sections")
+    modes.add_argument("--section", dest="mode", choices=("reduction", "septic", "fourth", "eleventh"),
+                       help="rerun the complete arithmetic for one section of the proof")
     modes.add_argument("--septic", dest="mode", action="store_const", const="septic",
                        help="reproduce only the complete septic proof arithmetic")
     modes.add_argument("--eleventh-bands", dest="mode", action="store_const", const="eleventh-bands",

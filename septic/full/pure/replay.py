@@ -31,6 +31,9 @@ HERE = Path(__file__).resolve().parent
 BANK_SHA256 = 'f2baa15e15941284218ed887311406fa9383ed4d8eaecc8a563c7c9e68686e1e'
 BANK_MARKER = '# Pure-field proof archive root\n'
 EXTRA_SHA256 = '98e4f94151473f3277d449c3e8a59ac7c08bd82a9c84870cb6859135c5f0f44f'
+COMPACT_SHA256 = '7573a9aa1fdf80b5639bbf6de22c89860dda4dd9f075b9a8a2f8879f3c0afa41'
+GZIP_MAGIC = b'\x1f\x8b\x08\x00'
+GZIP_HEADER_SIZE = 10
 MEMBERS_SHA256 = 'e796fc89a7417dc489768c0beb4d6e7dc4e579cef7a85b295c0c9d64282dc595'
 UPSTREAM_PLAN_SHA256 = 'bc7f7315b9d8a168be4bcca030a9fe76d3ddd61fb413239c5a03746700ed3429'
 VALIDATION_SHA256 = '5679b6775b9e31ac9ad5d10f2084e789a83aa84a89b6d39ac5c3df4b5637064a'
@@ -129,10 +132,7 @@ def prepare(source, name):
     return str(child.absolute())
 
 
-def verify_bank(bank):
-    # The inventory is derived from the two pinned tar streams, including their
-    # hardlinks and the three aliases installed below. Hash the stored bytes,
-    # including the gzip headers, before passing any paths to Sage or GP.
+def bank_inventory():
     compressed = (HERE/'bank-members.json.gz').read_bytes()
     need(hashlib.sha256(compressed).hexdigest() == MEMBERS_SHA256,
          'bank member inventory digest does not match the distributed proof input')
@@ -140,6 +140,13 @@ def verify_bank(bank):
     need(inventory['archives'] == {'archive.tar.zst': BANK_SHA256,
                                     'archive-extra.tar.zst': EXTRA_SHA256},
          'bank member inventory is for different archives')
+    return inventory
+
+
+def verify_bank(bank):
+    # The original inventory also binds the files restored by the compact archive.
+    # Compare complete gzip bytes before passing any paths to Sage or GP.
+    inventory = bank_inventory()
     members = inventory['members']
     directories = set(inventory['empty_directories'])
     for member in members:
@@ -178,6 +185,8 @@ def verify_bank(bank):
 
 def bank_pages():
     proof = (HERE/'proof.md').read_bytes()
+    for reader_path, archive_path in read_json(HERE/'proof/sources.json').items():
+        proof = proof.replace(f']({reader_path}'.encode(), f']({archive_path}'.encode())
     proof = proof.replace(b'](../fano-bridge.md)', b'](fano-bridge.md)')
     return {'archive-sha256.txt': ARCHIVE_MARKER.encode(),
             'AGENTS.md': BANK_MARKER.encode(), 'proof.md': proof,
@@ -211,6 +220,49 @@ def print_bank_refresh(bank):
     print(f'Refresh them with {shlex.join(command)}', flush=True)
 
 
+def restore_gzip_members(bank, members):
+    recipe = bank/'gzip-headers.json'
+    rows = read_json(recipe)
+    names_written = [name for _, _, names in rows for name in names]
+    destinations = set(names_written)
+    need(len(destinations) == len(names_written), 'duplicate gzip destination')
+    for source_name, header_hex, names in rows:
+        source = bank/source_name
+        header = bytes.fromhex(header_hex)
+        need(len(header) == GZIP_HEADER_SIZE and header.startswith(GZIP_MAGIC),
+             f'invalid gzip header for {names}')
+        need(source_name in members and source_name not in destinations and source.resolve() == source
+             and stat.S_ISREG(source.lstat().st_mode),
+             f'invalid gzip source: {source_name}')
+        need(names, f'missing gzip destinations for {source_name}')
+        expected_size = members[source_name][0]
+        for name in names:
+            path = bank/name
+            need(name in members and members[name][0] == expected_size
+                 and path.resolve() == path and not path.exists(),
+                 f'invalid gzip destination: {name}')
+        target = bank/names[0]
+        with source.open('rb') as raw:
+            old_header = raw.read(GZIP_HEADER_SIZE)
+            need(len(old_header) == GZIP_HEADER_SIZE and old_header.startswith(GZIP_MAGIC)
+                 and source.stat().st_size == expected_size,
+                 f'wrong gzip source size or header: {source_name}')
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open('xb') as out:
+                out.write(header)
+                shutil.copyfileobj(raw, out)
+        for name in names[1:]:
+            alias = bank/name
+            alias.parent.mkdir(parents=True, exist_ok=True)
+            os.link(target, alias)
+    recipe.unlink()
+
+
+def unpack(archives, bank):
+    for archive in archives:
+        subprocess.run(['tar', '--zstd', '-xf', archive, '-C', bank], check=True, timeout=1800)
+
+
 def extract_bank(archive, work):
     root = work.resolve()
     root.mkdir(parents=True, exist_ok=True)
@@ -220,23 +272,27 @@ def extract_bank(archive, work):
         install_bank_pages(bank)
         return bank
     archive = archive.resolve()
-    need(byte_hash(archive) == BANK_SHA256,
-         'archive digest does not match the distributed proof input')
-    extra = archive.with_name('archive-extra.tar.zst')
-    need(byte_hash(extra) == EXTRA_SHA256,
-         'additional archive digest does not match the distributed proof input')
+    digest = byte_hash(archive)
+    need(digest in (COMPACT_SHA256, BANK_SHA256),
+         'archive digest differs from the distributed bank. Check that the Git LFS data are present.')
 
     with tempfile.TemporaryDirectory(prefix='bank-partial-', dir=root) as temporary:
         partial = Path(temporary)/'bank'
         partial.mkdir()
-        for path in (archive, extra):
-            subprocess.run(['tar', '--zstd', '-xf', path, '-C', partial], check=True, timeout=1800)
-        for name, binding in read_json(HERE/'bank-aliases.json').items():
-            source = partial/binding['source']
-            need(canonical_hash(source) == binding['canonical_sha256'], 'archive candidate alias differs')
-            alias = partial/name
-            alias.parent.mkdir(parents=True, exist_ok=True)
-            os.link(source, alias)
+        if digest == COMPACT_SHA256:
+            unpack((archive,), partial)
+            restore_gzip_members(partial, bank_inventory()['members'])
+        else:
+            extra = archive.with_name('archive-extra.tar.zst')
+            need(byte_hash(extra) == EXTRA_SHA256,
+                 'additional archive digest does not match the distributed proof input')
+            unpack((archive, extra), partial)
+            for name, binding in read_json(HERE/'bank-aliases.json').items():
+                source = partial/binding['source']
+                need(canonical_hash(source) == binding['canonical_sha256'], 'archive candidate alias differs')
+                alias = partial/name
+                alias.parent.mkdir(parents=True, exist_ok=True)
+                os.link(source, alias)
         verify_bank(partial)
         install_bank_pages(partial)
         partial.rename(bank)
@@ -390,7 +446,7 @@ class Replay:
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     source = p.add_mutually_exclusive_group()
-    source.add_argument('--archive', type=Path, help='automatically extract and reuse this input bank (default: archive.tar.zst)')
+    source.add_argument('--archive', type=Path, help='extract and reuse this input bank (default: bank.tar.zst)')
     source.add_argument('--bank', type=Path, help='reuse a bank prepared by --extract-only')
     p.add_argument('--work', type=Path, required=True, help='fresh replay directory for the chosen stages')
     p.add_argument('--sage-python', default=str(HERE.parents[2] / 'sage-python.sh'),
@@ -422,7 +478,7 @@ def main():
             bank = args.bank.resolve()
             verify_bank(bank)
         else:
-            bank = extract_bank(args.archive or HERE/'archive.tar.zst', args.work)
+            bank = extract_bank(args.archive or HERE/'bank.tar.zst', args.work)
         need(not args.work.resolve().is_relative_to(bank), 'place --work outside the input bank')
         if args.bank:
             if args.extract_only:

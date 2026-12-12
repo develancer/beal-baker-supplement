@@ -148,6 +148,10 @@ def main():
             placements.append(placement)
         results[label] = {'supplemented_through': last_prime, 'removed_masks': patches,
                           'first_excluded_k': excluded_count, 'placements': placements}
+        if curve in (0, 2):
+            results[label]['ordinary_support'] = [
+                (q, mask) for q, mask in masks[label] if q >= 5 and q != 11 and mask
+            ]
     print(dumps(results, sort_keys=True, separators=(',', ':')))
 
 

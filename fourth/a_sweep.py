@@ -17,18 +17,22 @@ WHEEL_MODULI = (144, 5, 7, 11, 13, 17)
 WHEEL_PERIOD = prod(WHEEL_MODULI)
 
 
+def gp_records(program):
+    gp = os.environ.get("GP") or shutil.which("gp")
+    proc = subprocess.run([gp, "-q", "-f"], input=program, text=True, capture_output=True, check=True)
+    if proc.stderr.strip():
+        raise ValueError(proc.stderr)
+    return list(map(json.loads, proc.stdout.splitlines()))
+
+
 def node_checks(values, short):
-    gp=os.environ.get("GP") or shutil.which("gp")
     numbers="["+",".join(map(str,values))+"]"
     test=("C=ellinit("+short+"); V="+numbers+";\n"
           "{for(i=1,#V, qs=factor(abs(V[i]))[,1]; "
           "if(!vecmin(apply(isprime,qs)),error(\"unproved prime\")); "
           "bad=select(q->(ellap(C,q)-kronecker(-6,q)*(q+1))%11,qs); "
           "print([V[i],Vec(qs),Vec(bad)]))};\nquit(0);\n")
-    proc=subprocess.run([gp,"-q","-f"],input=test,text=True,capture_output=True,check=True)
-    if proc.stderr.strip():
-        raise ValueError(proc.stderr)
-    return list(map(json.loads,proc.stdout.splitlines()))
+    return gp_records(test)
 
 
 def upper_a():
@@ -104,10 +108,15 @@ def search(name,cap,dyadic_ternary,scalar_row,short):
     checks=node_checks(values,short)
     assert [row[0] for row in checks]==values
     missing=[row[0] for row in checks if not row[2]]
-    print(json.dumps({"lower_exclusive": lower, "cap": upper, "wheel": coverage,
-                      "filter_moduli": sorted(rules),
-                      "preliminary_candidates":len(values),"after_node":missing,
-                      "node_data":checks}),flush=True)
+    report = {"lower_exclusive": lower, "cap": upper, "wheel": coverage,
+              "filter_moduli": sorted(rules), "preliminary_candidates": len(values),
+              "after_node": missing, "node_data": checks}
+    if name == "864a1":
+        # Independently recompute the trace proved by TerminalTrace.exact_trace in Lean.
+        trace = gp_records(f"C=ellinit({short}); print(ellap(C,1684832971));\nquit(0);\n")
+        assert trace == [57804]
+        report["last_target_trace"] = trace[0]
+    print(json.dumps(report), flush=True)
     return missing
 
 

@@ -1,12 +1,114 @@
 """Check that aggregate success requires the specified component coverage."""
 
+from contextlib import redirect_stdout
+from io import StringIO
 import json
+import sys
 import unittest
+from unittest.mock import patch
 
-from verify import check_lower_bands, check_quintic_345, check_rational_345
+from verify import check_fns_levels, check_lower_bands, check_quintic_345, check_rational_345, main
 
 
 class WorkflowCoverage(unittest.TestCase):
+    def test_septic_commands_run_once(self):
+        independence = 'septic/independence.py'
+        fano = 'septic/full/fano_branches.py'
+        fixed_field = 'septic/check.py'
+        hunter = 'septic/full/hunter/verify.py'
+        quick = [independence, 'septic/check_linear.py', 'septic/verify.py', fano]
+        arithmetic = [independence, fixed_field, fano]
+        full = [*arithmetic, 'septic/full/irreducibility/check.py', hunter]
+        sage_and_gp = ('--gp', 'septic-gp', '--sage-python', 'sage-python')
+
+        for flags, expected in (
+            ([], quick),
+            (['--quick'], quick),
+            (['--arithmetic'], arithmetic),
+            (['--septic'], full),
+            (['--section', 'septic'], full),
+            (['--replay'], full),
+            (['--replay', '--fresh-searches'], full),
+        ):
+            with self.subTest(flags=flags):
+                with (
+                    patch.object(sys, 'argv', ['verify.py', *flags]),
+                    patch.dict('os.environ', {'SEPTIC_GP': 'septic-gp', 'SAGE_PYTHON': 'sage-python'},
+                               clear=True),
+                    patch('verify.run') as run,
+                    patch('verify.replay_pure') as pure,
+                    redirect_stdout(StringIO()),
+                ):
+                    main()
+
+                commands = [tuple(map(str, call.args[2:])) for call in run.call_args_list
+                            if call.args[:2] == (sys.executable, '-B')
+                            and str(call.args[2]).startswith('septic/')]
+                self.assertEqual([command[0] for command in commands], expected)
+                for command in commands:
+                    if command[0] == fixed_field:
+                        self.assertEqual(command[1:], sage_and_gp)
+                    if command[0] == hunter:
+                        self.assertIn('--full', command)
+                        self.assertEqual('--independent' in command, '--fresh-searches' in flags)
+                if hunter in expected:
+                    pure.assert_called_once()
+                    self.assertEqual(pure.call_args.args[1:], ('--complete', *sage_and_gp))
+                else:
+                    pure.assert_not_called()
+
+    def test_full_replay_checks_each_saved_input_once(self):
+        bounds = "eleventh/bounds.py"
+        older = "eleventh/older.py"
+        reference = "eleventh/reference.py"
+        carriers = "eleventh/verify.py"
+        even_scope = "reduction/inputs/modular/even/lean_scope.py"
+        census = "reduction/census.py"
+        levels = ("test-gp", "-q", "-f", "reduction/inputs/modular/cartan/levels.gp")
+        for mode, carrier_flags in (
+            ("--quick", ()),
+            ("--arithmetic", ("--pilot",)),
+            ("--replay", ("--domains", "--native")),
+        ):
+            with (
+                self.subTest(mode=mode),
+                patch.object(sys, "argv", ["verify.py", mode]),
+                patch.dict("os.environ", {"GP": "test-gp"}, clear=True),
+                patch("verify.run") as run,
+                patch("verify.replay_pure"),
+                redirect_stdout(StringIO()),
+            ):
+                main()
+                commands = [tuple(map(str, call.args[2:])) for call in run.call_args_list
+                            if call.args[:2] == (sys.executable, "-B")]
+                for script in ("reduction/envelope.py", census, bounds, older, reference, carriers):
+                    self.assertEqual(sum(call[0] == script for call in commands), 1, script)
+                streams = ("reduction/streams.py",)
+                self.assertEqual(commands.count(streams), int(mode != "--replay"))
+                self.assertIn((older,), commands)
+                self.assertEqual((even_scope,) in commands, mode == "--quick")
+                gp_checks = [call for call in run.call_args_list if tuple(map(str, call.args)) == levels]
+                self.assertEqual(len(gp_checks), int(mode != "--quick"))
+                if mode != "--quick":
+                    self.assertIs(gp_checks[0].kwargs["validate"], check_fns_levels)
+                    self.assertIn(("reduction/modular.py", "all"), commands)
+                carrier_call = next(call[1:] for call in commands if call[0] == carriers)
+                if mode == "--replay":
+                    self.assertEqual(carrier_call[:2], carrier_flags)
+                    census_call = next(call for call in commands if call[0] == census)
+                    self.assertEqual(census_call[1], "--work")
+                else:
+                    self.assertEqual(carrier_call, carrier_flags)
+
+    def test_newform_output_requires_all_levels_and_the_summary(self):
+        levels = (3, 6, 9, 18, 27, 54, 96, 288, 864)
+        rows = [f'[{level}, 0, 0, []]' for level in levels]
+        summary = '22 rational forms, 2 quadratic orbits, and 1 surplus 288d1 form.'
+        check_fns_levels('\n'.join([*rows, summary]))
+        for shortened in ([], rows, [*rows[:-1], summary]):
+            with self.subTest(lines=len(shortened)), self.assertRaisesRegex(ValueError, 'incomplete'):
+                check_fns_levels('\n'.join(shortened))
+
     def test_completed_lower_bands(self):
         bands = [(0, 120, False), (120, 152, False), (152, 159, False),
                  (159, 176, False), (176, 184, True)]

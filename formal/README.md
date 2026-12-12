@@ -1,69 +1,73 @@
-# Formal supplement
+# Lean proof and its inputs
 
-[BakerBeal.lean](BakerBeal.lean) contains the proof terms in one source file. It imports mathlib. The project pins Lean 4.32.2 and mathlib revision `905b95818eb32af7874a58b427f50c1711a5e96c`. [The dependency manifest](lake-manifest.json) pins the transitive packages.
-
-## Verification
-
-With the mathlib cache prepared in this directory, run the following command. It uses `lake` on `PATH` and compiles the source with Lean's kernel trust level zero and warnings treated as errors.
-
-```sh
-./check.sh
-```
-
-To reuse a prepared copy of these dependencies elsewhere, set `MATHLIB_WORKSPACE`. To select a specific Lake executable, set `LAKE`. The two settings can be used independently.
-
-```sh
-MATHLIB_WORKSPACE=/path/to/pinned/project LAKE=/path/to/lake ./check.sh
-```
-
-For an independent checkout, install the toolchain named in `lean-toolchain` and prepare this directory as a standard Lake project. The first command obtains the compiled mathlib cache for the pinned manifest. The second runs offline once the dependencies are present.
+[BakerBeal.lean](BakerBeal.lean) is the sole Lean proof source. It imports the mathlib revision in [lakefile.toml](lakefile.toml). The Lean toolchain and the transitive package revisions are pinned in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json).
 
 ```sh
 lake exe cache get
 ./check.sh
 ```
 
-With the pinned Lake environment active, the checker invokes the ordinary Lean command
+With the cache prepared, the check runs offline. It rechecks the source with `lake env lean -j 1 --trust=0 -DwarningAsError=true -DElab.async=false BakerBeal.lean`. It prints the principal types and enforces the axiom allowlist `propext`, `Quot.sound`, `Classical.choice` on both proofs. `MATHLIB_WORKSPACE` can point at an already prepared project with the same pinned packages. `LAKE` can select an executable by absolute path.
 
-```sh
-lake env lean --trust=0 -DwarningAsError=true BakerBeal.lean
-```
+With the pinned dependencies prepared, the check took 1 hour 18 minutes 39 seconds and peaked at 11.1 GiB of resident memory on the x86-64 Linux verification host.
 
-The checker prints the types of the principal implications and the axiom sets of the main proof terms. Lean's core axioms may occur as `propext`, `Quot.sound` and `Classical.choice`. The finite arithmetic lemmas use kernel-checked reduction or proof-producing tactics.
+## Statements
 
-## The statement checked in Lean
+`BakerBeal.pointwise_bound` is Theorem 1.1. Given the inputs below, for positive natural bases and natural exponents at least three, a primitive equality has
+\[
+ C^z \ge \frac65 R\frac{(\log R)^k}{k!},\quad R=\operatorname{rad}(ABC),\quad k=\omega(R).
+\]
+Here `Primitive A B C` means `Nat.gcd (Nat.gcd A B) C = 1`. The positivity condition admits bases equal to one. The unit-base reduction uses the stated consequence of Mihăilescu's theorem.
 
-The principal declarations are `BakerBeal.pointwise_bound_of_signed_septic` for the paper's lower bound on the height of any admissible primitive equality, and `BakerBeal.common_prime_of_signed_septic` for the Beal implication. The bases are positive natural numbers and the exponents are natural numbers at least three. Primitivity means `Nat.gcd (Nat.gcd A B) C = 1`.
+`BakerBeal.common_prime` is Corollary 1.2. It also takes `PublishedExplicitBaker`, the strict inequality in the other direction for every coprime positive sum of radical greater than two. The proof checks that the powered terms are coprime and have the same radical as the bases. [Preprint, Theorem 1.1 and Corollary 1.2](https://hexagonmath.org/pdf/2612.00637v3#page=2) · [Chim, Shorey and Sinha, Conjecture 1.2, equation (3)](https://doi.org/10.5486/PMD.2019.8397)
 
-Both declarations take the following propositions proved in the written and computational parts as inputs. The common-prime implication also takes `PublishedExplicitBaker`, which asserts the strict exact Baker inequality for every positive coprime sum `a + b = c` with `radical (a * b * c) > 2`.
+`ProofInputs` is the record of source and arithmetic propositions. The kernel verifies the implication with those propositions as arguments. The arithmetic replays check the indicated parts of the written proofs externally. The source theorems and transfers that connect those calculations to the propositions are identified below.
 
-| Lean input | Where the paper supplies it |
+## Section 2
+
+| Field of `ProofInputs` | Input and replay |
 | --- | --- |
-| `SmallHeightExhaustion` | A positive primitive tuple of height `H < 2^120` fails the strict Baker bound. Section 2's signed results and finite census give the stronger exclusion through the inclusive endpoint. |
-| `OnOriginalSignatures (fun r s t => ¬ Signatures.MarkedExclusion r s t)` | Section 2 excludes the required marked divisor configurations. A mark denotes a divisor of an exponent at a specified position. |
-| `OnOriginalSignatures (fun r s t => ¬ Five r s t)` | Section 2 excludes the five auxiliary original signatures, including the two sharper rational logarithm bounds. |
-| `ExcludedSignature 3 4 11` | Section 4 and its appendix use the published modular reduction, exact signed searches, and a descent over one field. |
-| `SignedSepticExclusion` | Section 3 and its supplement exclude every signed nonzero pairwise coprime solution to `X^5 + Y^3 = Z^7`. |
-| `ExcludedSignature 3 5 11` | Section 5 establishes the exhaustive height and radical domains and supplies signed integer searches. |
+| `published` | Consecutive powers from Mihăilescu. Theorem 2 of Chen–Siksek for two cubes, with the remaining exponent at most \(10^9\). Darmon–Merel for the three equal-power equations, with modularity for the cubic output. Theorem 1.1 of Siksek–Stoll, the five possible absolute squared bases from Poonen–Schaefer–Stoll, the fourth-plus-fourth cases from Bruin and Bennett–Ellenberg–Ng, and Fermat's Last Theorem for equal odd marks. The paper gives the references and exact transfers. `make source-345` checks the local and partial Selmer computations in the cited proof. [§2.2](https://hexagonmath.org/pdf/2612.00637v3#page=5) · [Companion calculation](../reduction/siksek-stoll/README.md) |
+| `lowPowerSearches` | Four primitive marked families, all three placements, nonunit bases and inclusive height \(2^{120}\). The assembled proof supplies the low \((3,4,q)\) family from the modular exclusions at \(q=11,13\) and at primes \(17\le q\le120\). Use `reduction/powers.py low` to reproduce all five original families. |
+| `primeFourthCube` | At \(p=17\), `Seventeenth.Assignment` supplies the fixed local and trace data and the geometric 17-torsion isomorphism. Lean checks the six auxiliary primes and derives the two twists of 27a1. `Seventeenth.CartanIntegrality` uses the published nonsplit Cartan rational-point theorem. Lean computes the twisted Frey invariant and derives the divisibility contradiction. For 19 through 151, `HighPrime.ModularAssignment` supplies one FNS target and one twist satisfying the local types at 2 and 3 and the traces at the listed auxiliary primes through 109. Lean checks the finite trace rules, the signed CRT search and the exact integer root caps. `reduction/modular.py high` independently reproduces the manuscript's signed intervals. [Frey assignment](../reduction/fns-assignment.md) · [Larger primes](../reduction/README.md#prime-exponents-17-through-151) |
+| `fourthCubeThirteenth` | `Thirteenth.ModularAssignment` supplies one target curve and one twist for each signed primitive solution. Its conditions are the FNS local type at 2 and 3 and the good or nodal trace comparison at primes from 5 through 2003 other than 13. Lean derives the four surviving rows, their signed residues and the prime positions on all three bases. It then proves the twelve height bounds, checks the integer root brackets and excludes the four signed intervals by CRT. The Python replay independently regenerates the data. [Frey assignment](../reduction/fns-assignment.md) · [Certificate entries and replay](../reduction/README.md#exponent-13) |
+| `literalThirteenth` | Original \((3,5,13)\) through \(2^{178}\), inclusive. Both this search and the original \((3,5,14)\) census through \(2^{147}\) are available through `reduction/powers.py literal` and `reduction/census.py --work DIR` on its checkpoints. |
 
-Every `ExcludedSignature` covers the three placements of the sum, positive bases, primitive gcd and the strict Baker inequality at the maximum powered term. The main theorem statements admit a base equal to one. The transfer `baker_on_primitive_powered_terms` proves that the powered summands are coprime and their radical exceeds two.
+Lean checks every sign and exponent-divisor transfer used in the reduction, the repeated-fourth argument, Fermat at exponents three and four, the cap of 151 on original exponents under Baker's inequality, the ratio and two auxiliary height cutoffs, and the exhaustion of the ordered signature box. It also checks the moment inequalities and the bounded pivot transfers for original exponents 22 and 26 and for the large prime inputs. [Reduction replay](../reduction/README.md)
 
-`residualReduction_of_signature_inputs` takes the strict reciprocal bound `(3 : ℚ)/5 < 1/r + 1/s + 1/t` and the negations of `Signatures.MarkedExclusion r s t` and `Five r s t`, each under `OnOriginalSignatures`. The proof uses `height_input_of_small_exhaustion` to obtain the height-and-radical input from `SmallHeightExhaustion` and `Dyadic.radical_ratio_from_120`. It then uses `reciprocal_input_of_height` to obtain the reciprocal premise.
+`Reduction.excluded_double_third` doubles the third exponent of an exclusion by squaring the corresponding base. It uses `BakerPlacement.reduce`, which preserves primitivity, the powered terms and the radical. The main proof obtains \((3,4,22)\) from \((3,4,11)\), \((3,4,26)\) from \((3,4,13)\), and \((3,5,14)\) from the signed septic exclusion.
 
-For Lemma 2.2, `Dyadic.radical_ratio_from_120` proves `H^3 < R^5` under the strict Baker inequality. For `2^120 ≤ H < 2^200` the proof checks 71 dyadic intervals for the exponent `⌊log₂(R⁸)⌋`, indexed by the prime support size. At `H ≥ 2^200` it applies the twelfth moment directly through `radical_ratio_from_200`. The Python calculation at threshold `(120, 3/5)` verifies the same height bound using 33 exact enclosures of logarithmic maxima, one for each support size from 1 through 33. [Rational envelope checker](../reduction/envelope.py)
+`Reduction.EvenFourthCube.excluded` also checks the manuscript’s direct exponent-26 sieve from one fixed Frey row with its mod-72 condition and the good or nodal trace comparisons at the selected primes. It uses the same twelfth-power scaling as the exponent-13 checks to verify the trace masks, then pulls them back to the original base for both signs and checks the 32 CRT exclusions. The native even-exponent replay independently checks both original intervals. [Direct sieve and input checks](../reduction/README.md#the-even-exponents)
 
-The signed input uses three explicit integer Bézout coprimality hypotheses. The kernel checks the sign and permutation bridge in `signed_septic_of_positive_placement` and `excluded_357_of_signed_septic`. The two fixed-field inputs `FixedFieldClassification` and `FixedFieldAffineDescent` also give a conditional Lean deduction of the signed input. Section 3 supplies the classification with the pure fields excluded, and the exceptional descent supplies the affine input.
+## Section 3
 
-## Individual proof terms
-
-| Namespace | Declarations and scope |
+| Field of `SepticInputs` | Input and replay |
 | --- | --- |
-| `BakerBeal.Height` | `integer_power_bound_of_explicit_baker`, `twelfth_moment_of_baker`, `fourth_moment_of_baker` prove respectively `H²⁰ < 2¹⁰¹⁰R²⁹`, `H¹² < 2¹²⁰R¹⁹` and `H⁴ < 2⁹⁹R⁶`. `exponent_le_1558_of_explicit_baker` bounds a nonunit base's exponent when the other two exponents are at least three. `exponent_le_151_of_baker` uses complementary floors three and four. |
-| `BakerBeal.Dyadic` | `radical_ratio_from_120` proves the height estimate for every positive radical, including the threshold `H = 2^120`. |
-| `BakerBeal.Envelope` | `logEnvelope_attains_maximum` proves the two-branch logarithmic maximum, and `explicit_inequality_incompatible` gives the score contradiction. The supplement evaluates the scores for the two higher thresholds used to eliminate auxiliary signatures. |
-| `BakerBeal.Quota` | `fixed_base_prime_quota_forced` gives the prime-count implication from a sorted bank, a prefix-product cutoff and the base-product ceiling. |
-| `BakerBeal.Signatures` | `eight_of_reciprocal` derives the eight sorted triples from the strict reciprocal inequality and exclusion of the marked divisibilities. It derives `x<5`, `y<8`, `z<60` and checks all triples in the resulting box. |
-| `BakerBeal` | `reciprocal_of_radical_power` deduces the original reciprocal inequality by integer powers and clearing denominators. `residualReduction_of_signature_inputs` proves the eight-to-three reduction, including all permutations. `beal_iff_common_prime` identifies the iterated-gcd and common-prime conclusions. |
-| `BakerBeal.Carrier` | `covers_all_three_placements` constructs a minimal squarefree carrier and proves the correct sign alternatives and strict opposite-coordinate bound. `proper_divisor_le` proves the pruning rule for every proper divisor. `representative_unique` proves uniqueness in one fixed residue class. `eleventh_residues_mod_31` proves the pivot sieve at 31. `cubic_eleventh_roots` and `fifth_eleventh_roots` prove the unique Bézout parametrizations of the unit roots used in the independent computation. |
-| `BakerBeal.Isogeny` | `lift_local_torsion` proves that the common torsion character lifts to a single global correction. `first_depth_character` proves the induction to the first formal depth under the stated local and global conditions. |
-| `BealLab.Jaswal357` | `fixed_field_local_patterns` proves the local row constraints from the specialization isomorphism in the fixed septic field. `four_coordinate_obstruction` and `fixed_field_affine_exclusion` prove the respective character contradictions. `dvr_nonunit_symbol` treats the angular component at a zero residue. The associated fixed-field computations and global descent are detailed in the [septic supplement](../septic/README.md). |
+| `irreducibility` | The local routing at 7 and the global descents for factors of degrees 2, 4 and 1 over \(\mathbb Q\). The degree-two descent supplies the root in the quadratic field of discriminant −35 and the two possible abscissae on the auxiliary rational system. Lean verifies the change of variables, evaluates the endpoints for both conjugate signs and proves the 5-adic valuation contradiction. The degree-four input supplies the possible abscissae and square condition at 23. Lean proves the finite square obstruction. For the linear factor, Lean checks the normalized gluing units of the special fibre at 3 and excludes both Abel class cosets. The source supplies the reduction maps, the image of the whole disc and the coset coverage. Use `septic/full/irreducibility/check.py` with SageMath. [Written descents and certificates](../septic/full/irreducibility/proof.md) |
+| `fieldRoster` | The local and archimedean types and containment of each irreducible specialization in one of seven fields. Use `septic/full/hunter/verify.py --full --work DIR` for the normalized generator search and the global and local field tests. [Hunter coverage and commands](../septic/full/hunter/README.md) · [Putz, Theorem 3.50](https://research.vu.nl/ws/portalfiles/portal/367784086/Thesis_CasperPutz.pdf#page=125) |
+| `rationalFanoParameters` | `RationalFanoDiscTransfer` specializes a fixed plane to an ordered disc pair above 29 and identifies the finite equations as the equations of that pair's jets. The source also identifies the parameter in each of the known whole discs. Lean checks the projective residue points, reconstructs the equations from the jets and checks all 3,698 pairs, including the affine inconsistency certificates and the uniqueness and residual tests at the computed precision. It checks the full left kernel of the recorded logarithm matrices. `make septic` runs the full pure-field replay, including the quotient models, rank bound and independent paired-disc calculation. [Pure-field proof and replay](../septic/full/pure/README.md#paired-discs-in-lean) |
+| `classEquations` | In the exceptional field, the global class of the scaled root difference has coordinates in the sixteen-generator basis. Their norm and valuations give the 26 equations, and the two ordered character matrices give the local logs. `septic/check.py` certifies the class-group quotient, reproduces the generator and character calculations, and compares the tables with Lean. [Exceptional-field proof and commands](../septic/exceptional.md) |
+
+Lean checks the sign and permutation bridge, separability, the mutual maps between Putz's and Jaswal's models, and the fixed-plane construction from the conjugates of a pure radical and its Gauss sum. For the exceptional case it checks the residue ring identifications, the local pattern restrictions, the classification of all 125 solutions of the 26 equations over \(\mathbb F_5\), and the incompatibility of the resulting characters.
+
+## Section 4 and Appendix A
+
+`Fourth.Inputs.assignment` and `frobenius_trace` are the residual modular assignment and the comparison of good and nodal traces, with the ordinary clause at 11. The comparison is an isomorphism of the two geometric 11-torsion groups that commutes with the Galois action. Lean checks the finite trace sieve from nineteen to four rows and the characteristic-five restrictions. [FNS source and arithmetic](../fourth/README.md)
+
+`outer_a.ternary_type` supplies the ternary line for \(864\mathrm a1\) from FNS Tables 2 and 3. `outer_c.scalar_181` supplies the good reduction comparison after the common quadratic twist, restricted to 11-torsion fixed by fifth Frobenius. The finite calculation checks the sixth-power class on the Frey axis and the incompatible torsion counts over the degree-five field. Lean derives the prime supports and strict height bounds in both rows and proves the five-or-six-prime restriction and loss bound for the upper C interval.
+
+For the signed searches, `Fourth.ASieve.signed_search_iff` checks the A interval and its sole preterminal value. `Fourth.CLowSieve.low_sieve` derives the 27-value C shortlist, and `Fourth.OuterHeight.c_low_score` eliminates every value on it. `Fourth.CHighSix.no_six` handles the six-prime part of the upper C interval. `Fourth.CHighFive.high_sieve` gives the sole five-prime value in the upper interval. Lean derives the terminal nodal contradictions.
+
+At 577, `At577.FrobeniusGeometricInputs` supplies the identification of 11-torsion abscissae with roots of the target division polynomial, the equivariant good-reduction transfer, and the Frobenius characteristic polynomial on Frey 121-torsion. Lean checks the fifth iterate of Frobenius on the division-polynomial roots, the resulting tenth Frobenius action on the actual point group, the scalar matrix modulo 11 and the trace congruence modulo 121. The finite residue check gives the necessary power of the eleventh base. [Outer-row data, source inputs and replays](../fourth/README.md#lean-certificates)
+
+`central` supplies the specialization of the Frey line field, the global class space and Kummer maps, and the first formal depth on the surviving branches. Lean checks the defining polynomial and its reductions, all 132 lifts modulo 25, the pairing of the six residue discs and the class of each local root. It derives the unique surviving pair among the 378 representatives. It computes the unit, torsion and tangent coordinates and proves the rank-eight restriction argument and the first-depth contradiction. Lean checks the distinguished five-torsion over the rationals and at both places above 5, the 15,680-point count over each degree-six residue field, the Vélu coefficients, and the split-node arithmetic at 11. It verifies the Kummer function identity and its first unit digit and the cubic jet of multiplication by five from the formal-log identity. PARI/GP certifies the class-group quotient and independently replays the isogeny and formal-group calculations. SageMath independently recomputes the finite data. [Central-row inputs and replays](../fourth/README.md#the-central-row-in-lean)
+
+## Section 5
+
+`Eleventh.high_endpoints` proves the height, radical and multiplicity bounds on the sixteen rows above \(2^{201}\). Lean establishes the score inequalities from rational logarithm enclosures and checks every endpoint. It also checks the weighted placement bounds, the universal bounds \(k\le33\) and \(H<2^{284}\), the lower support thresholds in the two middle bands and the five possible radicals for \(k=33\). `eleventh/bounds.py` independently checks the endpoints, compares the ten relaxed prime cutoff pairs, and checks that the active high replay parameters agree with the Lean rows. `eleventh/older.py --bounds-only` verifies the separate input tables used by the runners. [Origin and use of the prime cutoffs](../reduction/inputs/bounds/README.md)
+
+`Eleventh.first_height_band_of_cube_search` obtains the band through \(2^{120}\) from the \((3,5,11)\) instance of the Section 2 single-cube census. `Eleventh.Searches` gives the remaining bounded search inputs. In \(2^{176}<H\le 2^{184}\) on the noncoprime branch and in the remaining high carrier rows, Lean proves that an actual pivot passes `LowerCarrierPivot` or `HighCarrierPivot`. It derives the smallest possible complementary prime product and proves the placement bounds that define the two predicates.
+
+`LowerCarrierSearch` and `HighCarrierSearch` supply the signed root exclusions on those explicit domains. Lean proves the complementary prime-product thresholds with the banks \([7,113]\) and \([7,89]\). The native high noncoprime replays used the larger bank \([7,109]\). `eleventh/bounds.py` compares the full pivot rosters and checks that every required divisor occurs in the original searches. The carrier input for \(2^{184}<H\le 2^{201}\) supplies coverage with the searched bank for each pivot group. [Carrier domains and bank proofs](../eleventh/high-coprime.md#coverage-in-lean)
+
+`Double28.productCheck` and `Double29.productCheck` cover every pivot in their respective rows. Lean also supplies the product checks at \((D,k)=(1,33),(3,26),(3,25)\). The remaining external product inputs cover \((1,31),(1,32),(2,27)\). `make eleventh` reproduces all the original height, carrier and product searches. [Search scopes and commands](../eleventh/README.md)

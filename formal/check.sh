@@ -37,4 +37,4 @@ if [[ "$version" != "$expected" ]]; then
     exit 2
 fi
 # Prevent a stale BakerBeal.olean from satisfying the check.
-exec "$lake_bin" env lean --trust=0 -DwarningAsError=true "$proof_dir/BakerBeal.lean"
+exec "$lake_bin" env lean -j 1 --trust=0 -DwarningAsError=true -DElab.async=false "$proof_dir/BakerBeal.lean"

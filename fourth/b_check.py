@@ -96,6 +96,7 @@ def main():
     assert len(generators) == 8
 
     classes = {j: [] for j in (*rational_discs, ramified_center)}
+    orbit_records = {j: [] for j in classes}
     known_class, local_generator_rows, t_columns, tangent = [], [], [], []
     mod25_polynomials = PolynomialRing(Zmod(25), "q")
     for place, irreducible in enumerate(completions):
@@ -166,8 +167,15 @@ def main():
             degree = 3 if j == ramified_center else 6
             factors = list(residual_polynomials(polynomial).factor())
             assert len(factors) == 2 and all(g.degree() == degree and n == 1 for g,n in factors)
-            row = []
-            for factor, _ in factors:
+            # The first and second factors label the two orbit slots in Lean.
+            # The étale slots use the order of the field's two defining factors.
+            if j == ramified_center:
+                ordered = sorted((g for g, _ in factors), key=lambda g: int(g[0]))
+            else:
+                assert {g for g, _ in factors} == set(completions)
+                ordered = completions
+            row, records = [], []
+            for factor in ordered:
                 roots = factor.change_ring(field).roots(multiplicities=False)
                 assert len(roots) == degree
                 orbit = []
@@ -179,7 +187,13 @@ def main():
                     _, local_class = point_class(hensel(polynomial, r), j)
                     orbit.append(local_class)
                 row.append(orbit)
+                records.append({
+                    "factor": list(map(int, factor.list())),
+                    "roots": [digits(r.polynomial().list()) for r in roots],
+                    "classes": orbit,
+                })
             classes[j].append(row)
+            orbit_records[j].append(records)
         assert sum(r == local_known for orbit in classes[1][place] for r in orbit) == 1
 
     global_rows = [a+b for a,b in zip(*local_generator_rows, strict=True)]
@@ -218,6 +232,7 @@ def main():
         "known_point_class": known_class, "tangent": tangent,
         "tangent_annihilator": tangent_annihilator, "tangent_pairing": 2,
         "discs": disc_results,
+        "orbit_records": orbit_records,
     }, sort_keys=True, indent=2))
 
 

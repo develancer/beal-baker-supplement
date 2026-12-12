@@ -65,7 +65,7 @@ class CarrierStreamTest(unittest.TestCase):
 
 class StoredHeightEvidenceTest(unittest.TestCase):
     def test_entire_witness_list_must_match(self):
-        comparison = older.task(1080) / "comparison.json"
+        comparison = bands.REDUCTION_HEIGHT / "fifth-152.json"
         original = json.loads(comparison.read_bytes())
         older.check_signed_comparison(original, 120, 152)
         target = next(item for item in original["targets"] if item["s"] == 3)
@@ -79,30 +79,27 @@ class StoredHeightEvidenceTest(unittest.TestCase):
             with self.subTest(records=len(records)), self.assertRaisesRegex(ValueError, error):
                 older.check_signed_comparison(original, 120, 152)
 
-    def test_both_empty_lower_streams_fail_even_with_recomputed_digest(self):
+    def test_empty_lower_stream_fails_even_with_recomputed_digest(self):
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
-            (root / "input").symlink_to(bands.LOW / "input", target_is_directory=True)
-            (root / "full").mkdir()
-            for name in ("original.stdout", "alternate.stdout"):
-                (root / "full" / name).write_bytes(b"")
-            with patch.object(bands, "LOW", root), patch.object(bands, "LOW_STREAM_SHA256", sha256(b"").hexdigest()):
+            (root / "counts.tsv").write_bytes(b"")
+            with patch.object(bands, "LOW_TRANSCRIPTS", root), patch.object(
+                    bands, "LOW_STREAM_SHA256", sha256(b"").hexdigest()):
                 with self.assertRaisesRegex(ValueError, "carrier count row coverage"):
                     bands.stored_carrier_bands()
 
     def test_missing_middle_group_fails_even_with_recomputed_digest(self):
-        original = bands.MID / "run-v1"
+        original = bands.MID_TRANSCRIPTS
         rows = decompress((original / "counts.tsv.gz").read_bytes()).splitlines(keepends=True)
         shortened = b"".join(line for line in rows if not line.startswith(b"29 "))
         digest = sha256(shortened).hexdigest()
-        summary = json.loads((original / "result.json").read_bytes())
+        summary = json.loads((original / "summary.json").read_bytes())
         summary["counts_decoded_sha256"] = digest
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
-            (root / "run-v1").mkdir()
-            (root / "run-v1/counts.tsv.gz").write_bytes(compress(shortened, compresslevel=1, mtime=0))
-            (root / "run-v1/result.json").write_text(json.dumps(summary))
-            with patch.object(bands, "MID", root), patch.object(bands, "MID_STREAM_SHA256", digest):
+            (root / "counts.tsv.gz").write_bytes(compress(shortened, compresslevel=1, mtime=0))
+            (root / "summary.json").write_text(json.dumps(summary))
+            with patch.object(bands, "MID_TRANSCRIPTS", root), patch.object(bands, "MID_STREAM_SHA256", digest):
                 with self.assertRaisesRegex(ValueError, "middle archived group coverage"):
                     bands.stored_carrier_bands()
 
